@@ -8,8 +8,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="981.0" prefWidth="442.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="981.0" prefWidth="442.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Label layoutX="11.0" layoutY="14.0" prefHeight="99.0" prefWidth="420.0" text="Volunteer Home">
          <font>
@@ -191,7 +190,7 @@
             <Font name="Agency FB" size="18.0" />
          </font>
       </Label>
-      <Button layoutX="106.0" layoutY="683.0" mnemonicParsing="false" prefHeight="54.0" prefWidth="233.0" text="View More Requests">
+      <Button layoutX="100.0" layoutY="691.0" mnemonicParsing="false" prefHeight="54.0" prefWidth="242.0" text="View More Requests">
          <font>
             <Font name="Agency FB Bold" size="18.0" />
          </font>
@@ -201,7 +200,7 @@
             <Font name="Agency FB Bold" size="25.0" />
          </font>
       </Label>
-      <Button alignment="BOTTOM_CENTER" layoutX="96.0" layoutY="794.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="94.0" text="Quick Accept" />
-      <Button alignment="BOTTOM_CENTER" layoutX="238.0" layoutY="794.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="94.0" text="Call Volunteer" />
+      <Button alignment="BOTTOM_CENTER" layoutX="100.0" layoutY="794.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="94.0" text="Quick Accept" />
+      <Button alignment="BOTTOM_CENTER" layoutX="247.0" layoutY="794.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="94.0" text="Call Volunteer" />
    </children>
 </Pane>

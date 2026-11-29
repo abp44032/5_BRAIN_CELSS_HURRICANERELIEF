@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1016.0" prefWidth="442.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label layoutX="11.0" layoutY="6.0" prefHeight="99.0" prefWidth="420.0" text="My Profile">
+         <font>
+            <Font name="Agency FB Bold" size="46.0" />
+         </font>
+      </Label>
+      <Label layoutX="19.0" layoutY="462.0" text="Emergency Contacts">
+         <font>
+            <Font name="Agency FB Bold" size="25.0" />
+         </font>
+      </Label>
+      <TextField layoutX="65.0" layoutY="308.0" prefHeight="38.0" prefWidth="357.0" text="Full Name">
+         <font>
+            <Font name="Agency FB" size="20.0" />
+         </font></TextField>
+      <TextField alignment="TOP_LEFT" layoutX="18.0" layoutY="502.0" prefHeight="64.0" prefWidth="410.0" />
+      <Button layoutX="62.0" layoutY="711.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="318.0" text="Save Changes">
+         <font>
+            <Font name="Agency FB Bold" size="20.0" />
+         </font>
+      </Button>
+      <TextArea layoutX="19.0" layoutY="149.0" prefHeight="90.0" prefWidth="404.0" />
+      <Circle fill="DODGERBLUE" layoutX="62.0" layoutY="194.0" radius="39.0" stroke="BLACK" strokeType="INSIDE" />
+      <Label layoutX="118.0" layoutY="163.0" prefHeight="31.0" prefWidth="302.0" text="FirstName LastName">
+         <font>
+            <Font name="Agency FB Bold" size="25.0" />
+         </font>
+      </Label>
+      <Label layoutX="118.0" layoutY="194.0" prefHeight="31.0" prefWidth="302.0" text="\@username">
+         <font>
+            <Font name="Agency FB Bold" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="19.0" layoutY="273.0" text="Personal &amp; Location Info">
+         <font>
+            <Font name="Agency FB Bold" size="25.0" />
+         </font>
+      </Label>
+      <TextField layoutX="65.0" layoutY="354.0" prefHeight="38.0" prefWidth="357.0" text="email@example.com">
+         <font>
+            <Font name="Agency FB" size="20.0" />
+         </font>
+      </TextField>
+      <TextField layoutX="65.0" layoutY="403.0" prefHeight="38.0" prefWidth="357.0" text="Current Address">
+         <font>
+            <Font name="Agency FB" size="20.0" />
+         </font>
+      </TextField>
+      <Circle fill="DODGERBLUE" layoutX="36.0" layoutY="324.0" radius="19.0" stroke="BLACK" strokeType="INSIDE" />
+      <Circle fill="DODGERBLUE" layoutX="36.0" layoutY="373.0" radius="19.0" stroke="BLACK" strokeType="INSIDE" />
+      <Circle fill="DODGERBLUE" layoutX="36.0" layoutY="422.0" radius="19.0" stroke="BLACK" strokeType="INSIDE" />
+      <Label layoutX="23.0" layoutY="508.0" prefHeight="31.0" prefWidth="302.0" text="FirstName LastName">
+         <font>
+            <Font name="Agency FB Bold" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="23.0" layoutY="534.0" prefHeight="31.0" prefWidth="302.0" text="(123) 456-7891">
+         <font>
+            <Font name="Agency FB Bold" size="20.0" />
+         </font>
+      </Label>
+      <Button layoutX="62.0" layoutY="574.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="318.0" text="Add Emergency Contact">
+         <font>
+            <Font name="Agency FB Bold" size="20.0" />
+         </font>
+      </Button>
+      <Button layoutX="62.0" layoutY="781.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="318.0" text="Log Out">
+         <font>
+            <Font name="Agency FB Bold" size="20.0" />
+         </font>
+      </Button>
+   </children>
+</Pane>
