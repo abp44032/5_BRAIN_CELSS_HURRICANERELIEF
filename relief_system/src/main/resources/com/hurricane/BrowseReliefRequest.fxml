@@ -179,5 +179,6 @@
             <Font name="Agency FB" size="18.0" />
          </font>
       </Label>
+      <fx:include layoutY="900.0" source="NavBar.fxml" />
    </children>
 </Pane>

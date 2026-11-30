@@ -202,5 +202,6 @@
       </Label>
       <Button alignment="BOTTOM_CENTER" layoutX="100.0" layoutY="794.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="94.0" text="Quick Accept" />
       <Button alignment="BOTTOM_CENTER" layoutX="247.0" layoutY="794.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="94.0" text="Call Volunteer" />
+      <fx:include layoutY="915.0" source="NavBar.fxml" />
    </children>
 </Pane>
