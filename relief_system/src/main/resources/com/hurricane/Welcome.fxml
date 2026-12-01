@@ -18,8 +18,8 @@
             <Image url="@../../../../../../../../图片/Screenshots/Screenshot%202026-11-18%20225008.png" />
          </image>
       </ImageView>
-      <TextField layoutX="12.0" layoutY="452.0" prefHeight="35.0" prefWidth="407.0" style="-fx-border-color: #1E4D7B;" text="e.g. jsmith" />
-      <TextField layoutX="12.0" layoutY="518.0" prefHeight="35.0" prefWidth="407.0" style="-fx-border-color: #1E4D7B;" text="Your Password" />
+      <TextField layoutX="12.0" layoutY="452.0" prefHeight="35.0" prefWidth="407.0" style="-fx-border-color: #1E4D7B; -fx-border-radius: 6;" text="e.g. jsmith" />
+      <TextField layoutX="12.0" layoutY="518.0" prefHeight="35.0" prefWidth="407.0" style="-fx-border-color: #1E4D7B; -fx-border-radius: 6;" text="Your Password" />
       <Button layoutX="15.0" layoutY="567.0" mnemonicParsing="false" prefHeight="57.0" prefWidth="400.0" style="-fx-background-color: #5486BA;" text="Log in" textFill="#0a2540">
          <font>
             <Font name="System Bold" size="14.0" />
