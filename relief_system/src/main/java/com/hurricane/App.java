@@ -14,10 +14,15 @@ import java.io.IOException;
 public class App extends Application {
 
     private static Scene scene;
+    public static String role;
 
     @Override
     public void start(Stage stage) throws IOException {
+<<<<<<< HEAD
         scene = new Scene(loadFXML("splash"), 640, 480); 
+=======
+        scene = new Scene(loadFXML("Welcome"), 640, 480);
+>>>>>>> 417aa129e56e395fce5e169efa2f12d0712bb2a1
         stage.setScene(scene);
         stage.show();
     }
