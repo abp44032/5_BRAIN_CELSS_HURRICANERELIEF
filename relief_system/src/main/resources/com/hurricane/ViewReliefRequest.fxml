@@ -70,7 +70,7 @@
                   <Font name="Agency FB Bold" size="25.0" />
                </font>
             </Label>
-            <TextArea layoutX="13.0" layoutY="452.0" prefHeight="200.0" prefWidth="413.0" text="map&#10;" />
+            <WebView fx:id="mapView" layoutX="13.0" layoutY="452.0" prefHeight="200.0" prefWidth="413.0" />
             <Label layoutX="11.0" layoutY="669.0" text="Request Details">
                <font>
                   <Font name="Agency FB Bold" size="25.0" />
