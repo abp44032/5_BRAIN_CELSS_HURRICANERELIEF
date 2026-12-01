@@ -1,3 +1,4 @@
+
 package com.controllers;
 
 import java.io.IOException;
@@ -15,16 +16,17 @@ public class LoginController {
     @FXML
     private Button btn_login;
 
-    @FXML 
+    @FXML
     private TextField txt_password;
 
-    @FXML 
+    @FXML
     private TextField txt_username;
 
-    @FXML 
-    void back (ActionEvent event) throws IOException {
+    @FXML
+    void back(ActionEvent event) throws IOException {
         App.setRoot("home");
     }
+
     @FXML
     void login (ActionEvent event) throws IOException {
         String username = txt_username.getText();
