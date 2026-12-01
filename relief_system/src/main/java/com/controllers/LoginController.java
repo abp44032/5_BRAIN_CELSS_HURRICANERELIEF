@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 
 import com.hurricane.App;
+import com.model.EmergencyReliefApplication;
 
 public class LoginController {
 
@@ -25,9 +26,19 @@ public class LoginController {
         App.setRoot("home");
     }
     @FXML
-    void login (ActionEvent event) {
+    void login (ActionEvent event) throws IOException {
         String username = txt_username.getText();
         String password = txt_password.getText();
         System.out.println("Your name is: " + username + " and your password is: " + password);
-}
+
+        EmergencyReliefApplication app = new EmergencyReliefApplication();
+        if(app.login(username, password)) {
+            App.role = app.getCurrentUser().getRole();
+            if (App.role.equals("VOLUNTEER")) {
+                App.setRoot("VolunteerHome");
+            } else {
+                App.setRoot("VictimHome");
+            }
+        }
+    }
 }
