@@ -28,13 +28,6 @@ public class LoginController {
     }
 
     @FXML
-<<<<<<< HEAD
-    void login(ActionEvent event) {
-        String username = txt_username.getText();
-        String password = txt_password.getText();
-
-        System.out.println("Your name is: " + username);
-=======
     void login (ActionEvent event) throws IOException {
         String username = txt_username.getText();
         String password = txt_password.getText();
@@ -49,6 +42,5 @@ public class LoginController {
                 App.setRoot("VictimHome");
             }
         }
->>>>>>> 417aa129e56e395fce5e169efa2f12d0712bb2a1
     }
 }
