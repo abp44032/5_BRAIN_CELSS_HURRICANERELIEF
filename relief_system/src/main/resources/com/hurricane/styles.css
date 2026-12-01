@@ -1,0 +1,23 @@
+.button {
+    -fx-background-color: #16877F;
+    -fx-text-fill: #FFFFFF;
+
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+
+    -fx-padding: 14px 24px;
+    -fx-min-height: 48px;
+
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(18, 48, 71, 0.12),
+        8, 0, 0, 3
+    );
+}
