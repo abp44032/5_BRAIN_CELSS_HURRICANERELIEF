@@ -12,123 +12,387 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <ScrollPane fitToWidth="true"
+            fitToHeight="false"
+            hbarPolicy="NEVER"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.controllers.CreateReliefRequestController">
 
     <content>
-        <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1023.0" prefWidth="442.0" style="-fx-background-color: #F6F8FB;">
+        <Pane prefHeight="1023.0"
+              prefWidth="440.0"
+              minWidth="440.0"
+              style="-fx-background-color: #F6F8FB;"
+              stylesheets="@styles.css">
 
             <children>
-            <ImageView fitHeight="180.0" fitWidth="471.0" layoutX="-11.0" layoutY="-9.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../../../../../../图片/Screenshots/Screenshot%202026-12-01%20084521.png" />
-               </image>
-            </ImageView>
 
-                <!-- Assistance type -->
-                <Label layoutX="20.0" layoutY="170.0" text="What do you need?" textFill="#0A2540">
+                <!-- ================= HEADER ================= -->
+
+                <Pane layoutX="0.0"
+                      layoutY="0.0"
+                      prefWidth="440.0"
+                      prefHeight="216.0">
+
+                    <clip>
+                        <Rectangle width="440.0" height="216.0"/>
+                    </clip>
+
+                    <children>
+
+                        <ImageView fitWidth="440.0"
+                                   fitHeight="153.0"
+                                   preserveRatio="false">
+                            <image>
+                                <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                            </image>
+                        </ImageView>
+
+                        <ImageView fitWidth="440.0"
+                                   fitHeight="147.0"
+                                   preserveRatio="false">
+                            <image>
+                                <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                            </image>
+                        </ImageView>
+
+                        <ImageView fitWidth="440.0"
+                                   fitHeight="141.0"
+                                   preserveRatio="false">
+                            <image>
+                                <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                            </image>
+                        </ImageView>
+
+                        <ImageView fitWidth="440.0"
+                                   fitHeight="136.0"
+                                   preserveRatio="false">
+                            <image>
+                                <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                            </image>
+                        </ImageView>
+
+                        <ImageView fitWidth="440.0"
+                                   fitHeight="130.0"
+                                   preserveRatio="false">
+                            <image>
+                                <Image url="@images/hurricane%20image%20Header.png"/>
+                            </image>
+                        </ImageView>
+
+                        <Label layoutX="20.0"
+                               layoutY="35.0"
+                               prefWidth="400.0"
+                               prefHeight="55.0"
+                               text="Request help"
+                               styleClass="create-header-title"/>
+
+                        <Label layoutX="20.0"
+                               layoutY="83.0"
+                               prefWidth="390.0"
+                               prefHeight="30.0"
+                               text="Volunteers nearby will see this"
+                               styleClass="create-header-subtitle"/>
+
+                    </children>
+                </Pane>
+
+                <!-- ============== ASSISTANCE TYPE ============== -->
+
+                <Label layoutX="20.0"
+                       layoutY="220.0"
+                       text="What do you need?"
+                       textFill="#0A2540">
                     <font>
-                        <Font name="Agency FB Bold" size="20.0" />
-                    </font>
-                </Label>
-            <MenuButton layoutX="17.0" layoutY="198.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="412.0" style="-fx-border-color: #1E4D7B; -fx-border-radius: 6; -fx-background-radius: 6;" text="Select type of assistance">
-              <items>
-                <MenuItem mnemonicParsing="false" text="Medical" />
-                <MenuItem mnemonicParsing="false" text="Fire Protection" />
-                  <MenuItem mnemonicParsing="false" text="EMS" />
-              </items>
-            </MenuButton>
-
-                <!-- Severity -->
-                <Label layoutX="20.0" layoutY="249.0" text="How serious is it?" textFill="#0A2540">
-                    <font>
-                        <Font name="Agency FB Bold" size="22.0" />
-                    </font>
-                </Label>
-
-                <Label layoutX="20.0" layoutY="278.0" text="Severity" textFill="#0A2540">
-                    <font>
-                        <Font name="Agency FB" size="17.0" />
-                    </font>
-                </Label>
-
-                <Button layoutX="22.0" layoutY="301.0" prefHeight="39.0" prefWidth="121.0" style="-fx-background-color: WHITE; -fx-border-color: #1E4D7B; -fx-background-radius: 14; -fx-border-radius: 14; -fx-text-fill: #1E4D7B;" text="Low" />
-
-                <Button layoutX="171.0" layoutY="301.0" prefHeight="39.0" prefWidth="112.0" style="-fx-background-color: #173E70; -fx-background-radius: 14;" text="Medium" textFill="WHITE" />
-
-                <Button layoutX="312.0" layoutY="301.0" prefHeight="38.0" prefWidth="111.0" style="-fx-background-color: WHITE; -fx-border-color: #1E4D7B; -fx-background-radius: 14; -fx-border-radius: 14; -fx-text-fill: #1E4D7B;" text="High !" textFill="#0a2540" />
-
-                <!-- Urgency -->
-                <Label layoutX="20.0" layoutY="350.0" text="Urgency" textFill="#0A2540">
-                    <font>
-                        <Font name="Agency FB" size="17.0" />
-                    </font>
-                </Label>
-
-                <Button layoutX="22.0" layoutY="373.0" prefHeight="42.0" prefWidth="123.0" style="-fx-background-color: WHITE; -fx-border-color: #1E4D7B; -fx-background-radius: 14; -fx-border-radius: 14; -fx-text-fill: #1E4D7B;" text="Low" />
-
-                <Button layoutX="171.0" layoutY="373.0" prefHeight="40.0" prefWidth="115.0" style="-fx-background-color: WHITE; -fx-border-color: #1E4D7B; -fx-background-radius: 14; -fx-border-radius: 14; -fx-text-fill: #1E4D7B;" text="Medium" />
-
-                <Button layoutX="314.0" layoutY="373.0" prefHeight="39.0" prefWidth="109.0" style="-fx-background-color: #173E70; -fx-background-radius: 14;" text="High !" textFill="WHITE" />
-
-                <!-- Location -->
-                <Label layoutX="22.0" layoutY="426.0" text="Where?" textFill="#0A2540">
-                    <font>
-                        <Font name="Agency FB Bold" size="22.0" />
-                    </font>
-                </Label>
-            <HBox alignment="CENTER_LEFT" layoutX="19.0" layoutY="453.0" prefHeight="44.0" prefWidth="412.0" style="-fx-border-color: #1E4D7B; -fx-border-width: 1.5; -fx-border-radius: 7; -fx-background-color: #F2F2F2; -fx-background-radius: 7;">
-               <children>
-      
-                                  <TextField editable="false" prefHeight="36.0" style="-fx-border-color: transparent; -fx-border-radius: 7; -fx-border-width: 1.5; -fx-background-color: transparent;" text="⌖  123 Assembly St, Columbia, SC                                      " HBox.hgrow="ALWAYS" />
-                  <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#ChangeAddress" prefHeight="58.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: #0d3156; -fx-cursor: hand; -fx-padding: 0 10 0 10; -fx-font-weight: bold;" text="Change" />
-               </children>
-               <opaqueInsets>
-                  <Insets />
-               </opaqueInsets>
-            </HBox>
-
-                <!-- People and pets -->
-                <Label layoutX="21.0" layoutY="513.0" text="People who need help:" textFill="#0A2540">
-                    <font>
-                        <Font name="Agency FB" size="17.0" />
-                    </font>
-                </Label>
-
-                <Button layoutX="295.0" layoutY="509.0" prefHeight="30.0" prefWidth="42.0" style="-fx-background-color: WHITE; -fx-border-color: #1E4D7B; -fx-background-radius: 14; -fx-border-radius: 14; -fx-text-fill: #1E4D7B;" text="−" />
-
-                <Label layoutX="359.0" layoutY="513.0" text="3" textFill="#0A2540">
-                    <font>
-                        <Font name="Agency FB Bold" size="18.0" />
-                    </font>
-                </Label>
-
-                <Button layoutX="377.0" layoutY="509.0" prefHeight="30.0" prefWidth="30.0" style="-fx-background-color: WHITE; -fx-border-color: #1E4D7B; -fx-background-radius: 14; -fx-border-radius: 14; -fx-text-fill: #1E4D7B;" text="+" />
-
-                <Button layoutX="20.0" layoutY="555.0" prefHeight="34.0" prefWidth="190.0" style="-fx-background-color: WHITE; -fx-border-color: #1E4D7B; -fx-background-radius: 14; -fx-border-radius: 14; -fx-text-fill: #1E4D7B;" text="Add person details" />
-
-                <Button layoutX="232.0" layoutY="555.0" prefHeight="34.0" prefWidth="192.0" style="-fx-background-color: WHITE; -fx-border-color: #1E4D7B; -fx-background-radius: 14; -fx-border-radius: 14; -fx-text-fill: #1E4D7B;" text="Add pet details" />
-
-                <!-- Description -->
-                <Label layoutX="20.0" layoutY="611.0" text="What is happening?" textFill="#0A2540">
-                    <font>
-                        <Font name="Agency FB Bold" size="22.0" />
+                        <Font name="Agency FB Bold" size="22.0"/>
                     </font>
                 </Label>
 
-                <TextArea layoutX="20.0" layoutY="641.0" prefHeight="110.0" prefWidth="404.0" promptText="Describe your situation so we can further assist you." style="-fx-border-color: #1E4D7B; -fx-border-radius: 7; -fx-border-width: 1.5;" wrapText="true" />
+                <MenuButton layoutX="18.0"
+                            layoutY="248.0"
+                            mnemonicParsing="false"
+                            prefHeight="55.0"
+                            prefWidth="404.0"
+                            text="Select type of assistance"
+                            style="-fx-border-color: #1E4D7B;
+                                   -fx-border-width: 1.5;
+                                   -fx-border-radius: 10;
+                                   -fx-background-radius: 10;
+                                   -fx-background-color: white;
+                                   -fx-font-size: 16;
+                                   -fx-alignment: CENTER_LEFT;
+                                   -fx-padding: 0 15 0 15;
+                                   -fx-text-fill: #777777;">
 
-                <!-- Keep existing navigation bar -->
-                <fx:include layoutY="950.0" source="NavBar.fxml" />
-            <Button alignment="CENTER" layoutX="15.0" layoutY="774.0" mnemonicParsing="false" onAction="#createAccount" prefHeight="58.0" prefWidth="416.0" style="-fx-background-color: #5486BACC; -fx-border-color: #1E4D7B; -fx-background-radius: 13; -fx-border-radius: 13; -fx-text-fill: #0a2540; -fx-font-size: 18; -fx-font-family: Agency FB; -fx-font-weight: bold;" text="Submit Request" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB Bold" size="20.0" />
-               </font>
-            </Button>
+                    <items>
+                        <MenuItem text="Medical"/>
+                        <MenuItem text="Fire Protection"/>
+                        <MenuItem text="EMS"/>
+                    </items>
+                </MenuButton>
+
+                <!-- ================= SEVERITY ================= -->
+
+                <Label layoutX="20.0"
+                       layoutY="315.0"
+                       text="How serious is it?"
+                       textFill="#0A2540">
+                    <font>
+                        <Font name="Agency FB Bold" size="25.0"/>
+                    </font>
+                </Label>
+
+                <Label layoutX="22.0"
+                       layoutY="349.0"
+                       text="Severity"
+                       textFill="#0A2540">
+                    <font>
+                        <Font name="Agency FB" size="19.0"/>
+                    </font>
+                </Label>
+
+                <Button layoutX="20.0"
+                        layoutY="378.0"
+                        prefWidth="122.0"
+                        prefHeight="48.0"
+                        text="Low"
+                        style="-fx-background-color: white;
+                               -fx-border-color: #1E4D7B;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #1E4D7B;
+                               -fx-font-size: 16;"/>
+
+                <Button layoutX="159.0"
+                        layoutY="378.0"
+                        prefWidth="122.0"
+                        prefHeight="48.0"
+                        text="Medium"
+                        textFill="WHITE"
+                        style="-fx-background-color: #173E70;
+                               -fx-background-radius: 20;
+                               -fx-font-size: 16;"/>
+
+                <Button layoutX="298.0"
+                        layoutY="378.0"
+                        prefWidth="122.0"
+                        prefHeight="48.0"
+                        text="High !"
+                        textFill="#0A2540"
+                        style="-fx-background-color: white;
+                               -fx-border-color: #1E4D7B;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-font-size: 16;"/>
+
+                <!-- ================= URGENCY ================= -->
+
+                <Label layoutX="22.0"
+                       layoutY="440.0"
+                       text="Urgency"
+                       textFill="#0A2540">
+                    <font>
+                        <Font name="Agency FB" size="19.0"/>
+                    </font>
+                </Label>
+
+                <Button layoutX="20.0"
+                        layoutY="468.0"
+                        prefWidth="122.0"
+                        prefHeight="48.0"
+                        text="Low"
+                        style="-fx-background-color: white;
+                               -fx-border-color: #1E4D7B;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #1E4D7B;
+                               -fx-font-size: 16;"/>
+
+                <Button layoutX="159.0"
+                        layoutY="468.0"
+                        prefWidth="122.0"
+                        prefHeight="48.0"
+                        text="Medium"
+                        style="-fx-background-color: white;
+                               -fx-border-color: #1E4D7B;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #1E4D7B;
+                               -fx-font-size: 16;"/>
+
+                <Button layoutX="298.0"
+                        layoutY="468.0"
+                        prefWidth="122.0"
+                        prefHeight="48.0"
+                        text="High !"
+                        textFill="WHITE"
+                        style="-fx-background-color: #173E70;
+                               -fx-background-radius: 20;
+                               -fx-font-size: 16;"/>
+
+                <!-- ================= LOCATION ================= -->
+
+                <Label layoutX="20.0"
+                       layoutY="535.0"
+                       text="Where?"
+                       textFill="#0A2540">
+                    <font>
+                        <Font name="Agency FB Bold" size="25.0"/>
+                    </font>
+                </Label>
+
+                <HBox layoutX="18.0"
+                      layoutY="567.0"
+                      prefWidth="404.0"
+                      prefHeight="55.0"
+                      alignment="CENTER_LEFT"
+                      style="-fx-border-color: #1E4D7B;
+                             -fx-border-width: 1.5;
+                             -fx-border-radius: 10;
+                             -fx-background-color: #F2F2F2;
+                             -fx-background-radius: 10;">
+
+                    <children>
+
+                        <TextField editable="false"
+                                   text="⌖  123 Assembly St, Columbia, SC"
+                                   prefHeight="45.0"
+                                   style="-fx-background-color: transparent;
+                                          -fx-border-color: transparent;
+                                          -fx-font-size: 15;"
+                                   HBox.hgrow="ALWAYS"/>
+
+                        <Button mnemonicParsing="false"
+                                onAction="#ChangeAddress"
+                                text="Change"
+                                style="-fx-background-color: transparent;
+                                       -fx-text-fill: #0D3156;
+                                       -fx-font-size: 16;
+                                       -fx-font-weight: bold;
+                                       -fx-cursor: hand;"/>
+
+                    </children>
+                </HBox>
+
+                <!-- ============== PEOPLE NEEDING HELP ============== -->
+
+                <Label layoutX="20.0"
+                       layoutY="645.0"
+                       text="People who need help:"
+                       textFill="#0A2540">
+                    <font>
+                        <Font name="Agency FB" size="19.0"/>
+                    </font>
+                </Label>
+
+                <Button layoutX="290.0"
+                        layoutY="636.0"
+                        prefWidth="48.0"
+                        prefHeight="42.0"
+                        text="−"
+                        style="-fx-background-color: white;
+                               -fx-border-color: #1E4D7B;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #1E4D7B;
+                               -fx-font-size: 20;"/>
+
+                <Label layoutX="359.0"
+                       layoutY="642.0"
+                       text="3"
+                       textFill="#0A2540">
+                    <font>
+                        <Font name="Agency FB Bold" size="22.0"/>
+                    </font>
+                </Label>
+
+                <Button layoutX="383.0"
+                        layoutY="636.0"
+                        prefWidth="40.0"
+                        prefHeight="42.0"
+                        text="+"
+                        style="-fx-background-color: white;
+                               -fx-border-color: #1E4D7B;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #1E4D7B;
+                               -fx-font-size: 20;"/>
+
+                <!-- PERSON AND PET DETAILS -->
+
+                <Button layoutX="18.0"
+                        layoutY="695.0"
+                        prefWidth="194.0"
+                        prefHeight="45.0"
+                        text="Add person details"
+                        style="-fx-background-color: white;
+                               -fx-border-color: #1E4D7B;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #1E4D7B;
+                               -fx-font-size: 15;"/>
+
+                <Button layoutX="228.0"
+                        layoutY="695.0"
+                        prefWidth="194.0"
+                        prefHeight="45.0"
+                        text="Add pet details"
+                        style="-fx-background-color: white;
+                               -fx-border-color: #1E4D7B;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #1E4D7B;
+                               -fx-font-size: 15;"/>
+
+                <!-- ===== DESCRIPTION ===== -->
+
+                <Label layoutX="20.0"
+                       layoutY="760.0"
+                       text="What is happening?"
+                       textFill="#0A2540">
+                    <font>
+                        <Font name="Agency FB Bold" size="25.0"/>
+                    </font>
+                </Label>
+
+                <TextArea layoutX="18.0"
+                          layoutY="793.0"
+                          prefWidth="404.0"
+                          prefHeight="110.0"
+                          promptText="Describe your situation so we can further assist you."
+                          wrapText="true"
+                          style="-fx-border-color: #1E4D7B;
+                                 -fx-border-radius: 10;
+                                 -fx-border-width: 1.5;
+                                 -fx-background-radius: 10;
+                                 -fx-font-size: 15;"/>
+
+                <!-- ===== SUBMIT ===== -->
+
+                <Button layoutX="15.0"
+                        layoutY="916.0"
+                        mnemonicParsing="false"
+                        onAction="#createAccount"
+                        prefWidth="410.0"
+                        prefHeight="65.0"
+                        text="Submit Request"
+                        textFill="#0A2540"
+                        style="-fx-background-color: #5486BA;
+                               -fx-border-color: #1E4D7B;
+                               -fx-background-radius: 15;
+                               -fx-border-radius: 15;
+                               -fx-font-size: 20;
+                               -fx-font-family: 'Agency FB';
+                               -fx-font-weight: bold;"/>
+
+                <!-- ===== NAVIGATION BAR ===== -->
+
+                <fx:include layoutY="950.0"
+                            source="NavBar.fxml"/>
 
             </children>
         </Pane>
