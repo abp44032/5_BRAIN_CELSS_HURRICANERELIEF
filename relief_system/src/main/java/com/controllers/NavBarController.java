@@ -1,31 +1,92 @@
 package com.controllers;
 
 import java.io.IOException;
+
 import com.hurricane.App;
+
 import javafx.fxml.FXML;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class NavBarController {
+
+    @FXML private ImageView homeIcon;
+    @FXML private ImageView plusIcon;
+    @FXML private ImageView listIcon;
+    @FXML private ImageView locationIcon;
+    @FXML private ImageView profileIcon;
+
+    // Remember which navigation tab is selected
+    private static String activeTab = "home";
+
+    @FXML
+    private void initialize() {
+        updateIcons();
+    }
+
     private boolean isVolunteer() {
         return "VOLUNTEER".equals(App.role);
     }
 
-    @FXML private void gotoHome() throws IOException {
+    private void updateIcons() {
+
+        setIcon(homeIcon, "Home.png", "activeHome.png",
+                "home");
+
+        setIcon(plusIcon, "Plus.png", "activePlus.png",
+                "plus");
+
+        setIcon(listIcon, "List.png", "activeList.png",
+                "list");
+
+        setIcon(locationIcon, "location_on.png",
+                "activeLocation Icon.png", "location");
+
+        setIcon(profileIcon, "person.png", "activeperson.png",
+                "profile");
+    }
+
+    private void setIcon(ImageView icon, String inactiveImage,
+                         String activeImage, String tab) {
+
+        String imageName = activeTab.equals(tab)
+                ? activeImage
+                : inactiveImage;
+
+        String imagePath = "/com/hurricane/images/" + imageName;
+
+        icon.setImage(new Image(
+                getClass().getResource(imagePath).toExternalForm()
+        ));
+    }
+
+    @FXML
+    private void gotoHome() throws IOException {
+        activeTab = "home";
         App.setRoot(isVolunteer() ? "VolunteerHome" : "VictimHome");
     }
 
-    @FXML private void gotoCreateRequest() throws IOException {
+    @FXML
+    private void gotoCreateRequest() throws IOException {
+        activeTab = "plus";
         App.setRoot("CreateReliefRequest");
     }
 
-    @FXML private void gotoViewRequests() throws IOException {
+    @FXML
+    private void gotoViewRequests() throws IOException {
+        activeTab = "list";
         App.setRoot(isVolunteer() ? "BrowseReliefRequest" : "ViewReliefRequest");
     }
 
-    @FXML private void gotoBrowseShelters() throws IOException {
+    @FXML
+    private void gotoBrowseShelters() throws IOException {
+        activeTab = "location";
         App.setRoot("BrowseShelters");
     }
 
-    @FXML private void gotoProfile() throws IOException {
+    @FXML
+    private void gotoProfile() throws IOException {
+        activeTab = "profile";
         App.setRoot(isVolunteer() ? "VolunteerProfile" : "VictimProfile");
     }
 }
