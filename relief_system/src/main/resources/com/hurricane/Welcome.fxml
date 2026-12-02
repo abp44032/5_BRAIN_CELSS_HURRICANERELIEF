@@ -10,95 +10,56 @@
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.shape.Rectangle?>
 
-<Pane styleClass="welcome-root"
-      stylesheets="@styles.css"
-      maxHeight="-Infinity"
-      maxWidth="-Infinity"
-      minHeight="-Infinity"
-      minWidth="-Infinity"
-      prefHeight="956.0"
-      prefWidth="440.0"
-      xmlns="http://javafx.com/javafx/26"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.controllers.WelcomeController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="956.0" prefWidth="440.0" styleClass="welcome-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.WelcomeController">
 
     <children>
 
         <!-- HURRICANE HEADER -->
-        <Pane layoutX="0.0"
-              layoutY="0.0"
-              prefWidth="440.0"
-              prefHeight="216.0">
+        <Pane layoutX="0.0" layoutY="0.0" prefHeight="216.0" prefWidth="440.0">
 
             <clip>
-                <Rectangle width="440.0" height="216.0"/>
+                <Rectangle height="216.0" width="440.0" />
             </clip>
 
             <children>
 
                 <!-- Light blue wave -->
-                <ImageView layoutX="0.0"
-                           layoutY="0.0"
-                           fitWidth="440.0"
-                           fitHeight="153.0"
-                           preserveRatio="false">
+                <ImageView fitHeight="153.0" fitWidth="440.0" layoutX="0.0" layoutY="0.0" preserveRatio="false">
                     <image>
-                        <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                        <Image url="@images/light%20blue%20Create%20Account%20Header.png" />
                     </image>
                 </ImageView>
 
                 <!-- Ocean blue wave -->
-                <ImageView layoutX="0.0"
-                           layoutY="0.0"
-                           fitWidth="440.0"
-                           fitHeight="147.0"
-                           preserveRatio="false">
+                <ImageView fitHeight="147.0" fitWidth="440.0" layoutX="0.0" layoutY="0.0" preserveRatio="false">
                     <image>
-                        <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                        <Image url="@images/ocean%20blue%20Create%20Account%20Header.png" />
                     </image>
                 </ImageView>
 
                 <!-- Deep blue wave -->
-                <ImageView layoutX="0.0"
-                           layoutY="0.0"
-                           fitWidth="440.0"
-                           fitHeight="141.0"
-                           preserveRatio="false">
+                <ImageView fitHeight="141.0" fitWidth="440.0" layoutX="0.0" layoutY="0.0" preserveRatio="false">
                     <image>
-                        <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                        <Image url="@images/deep%20blue%20Create%20Account%20Header.png" />
                     </image>
                 </ImageView>
 
                 <!-- Dark navy wave -->
-                <ImageView layoutX="0.0"
-                           layoutY="0.0"
-                           fitWidth="440.0"
-                           fitHeight="136.0"
-                           preserveRatio="false">
+                <ImageView fitHeight="136.0" fitWidth="440.0" layoutX="0.0" layoutY="0.0" preserveRatio="false">
                     <image>
-                        <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                        <Image url="@images/dark%20navy%20Create%20Account%20Header.png" />
                     </image>
                 </ImageView>
 
                 <!-- Hurricane photo -->
-                <ImageView layoutX="0.0"
-                           layoutY="0.0"
-                           fitWidth="440.0"
-                           fitHeight="130.0"
-                           preserveRatio="false">
+                <ImageView fitHeight="130.0" fitWidth="440.0" layoutX="0.0" layoutY="0.0" preserveRatio="false">
                     <image>
-                        <Image url="@images/hurricane%20image%20Header.png"/>
+                        <Image url="@images/hurricane%20image%20Header.png" />
                     </image>
                 </ImageView>
 
                 <!-- Header title -->
-                <Label layoutX="0.0"
-                       layoutY="42.0"
-                       prefWidth="440.0"
-                       prefHeight="56.0"
-                       alignment="CENTER"
-                       text="Hurricane Relief"
-                       styleClass="header-title"/>
+                <Label alignment="CENTER" layoutX="0.0" layoutY="42.0" prefHeight="56.0" prefWidth="440.0" styleClass="header-title" text="Hurricane Relief" />
 
             </children>
         </Pane>
@@ -106,111 +67,52 @@
 
 
         <!-- IMMEDIATE DANGER WARNING -->
-        <Rectangle layoutX="12.0"
-                   layoutY="173.0"
-                   width="413.0"
-                   height="107.0"
-                   arcWidth="25.0"
-                   arcHeight="25.0"
-                   styleClass="danger-card">
+        <Rectangle arcHeight="25.0" arcWidth="25.0" height="107.0" layoutX="12.0" layoutY="173.0" styleClass="danger-card" width="413.0">
             <effect>
-                <DropShadow height="0.0"
-                            offsetY="4.0"
-                            radius="8.875"
-                            width="18.0"
-                            color="#00000040"/>
+                <DropShadow color="#00000040" height="0.0" offsetY="4.0" radius="8.875" width="18.0" />
             </effect>
         </Rectangle>
 
         <!-- Warning heading -->
-        <Label layoutX="60.0"
-               layoutY="172.0"
-               prefWidth="300.0"
-               prefHeight="41.0"
-               text="In immediate danger?"
-               styleClass="danger-heading"/>
+        <Label layoutX="60.0" layoutY="172.0" prefHeight="41.0" prefWidth="300.0" styleClass="danger-heading" text="In immediate danger?" />
 
         <!-- Warning message -->
-        <Label layoutX="58.0"
-               layoutY="219.9"
-               prefHeight="49.84"
-               prefWidth="314.0"
-               wrapText="true"
-               text="Call 911 first. This app does not replace emergency services."
-               styleClass="danger-message"/>
+        <Label layoutX="58.0" layoutY="219.9" prefHeight="49.84" prefWidth="314.0" styleClass="danger-message" text="Call 911 first. This app does not replace emergency services." wrapText="true" />
 
         <!-- Warning icon -->
-        <ImageView fitHeight="35.0"
-           fitWidth="37.0"
-           layoutX="23.0"
-           layoutY="179.0"
-           pickOnBounds="true"
-           preserveRatio="true">
+        <ImageView fitHeight="35.0" fitWidth="37.0" layoutX="23.0" layoutY="179.0" pickOnBounds="true" preserveRatio="true">
             <image>
-               <Image url="@images/Red%20warning%20symbol.png"/>
+               <Image url="@images/Red%20warning%20symbol.png" />
             </image>
          </ImageView>
 
 
         <!-- WELCOME HEADING -->
-        <Label layoutX="15.0"
-               layoutY="365.0"
-               prefHeight="60.0"
-               prefWidth="400.0"
-               text="Welcome!"
-               styleClass="welcome-title"/>
+        <Label layoutX="15.0" layoutY="365.0" prefHeight="60.0" prefWidth="400.0" styleClass="welcome-title" text="Welcome!" />
 
 
         <!-- ACCOUNT SECTION -->
-        <Label layoutX="34.0"
-               layoutY="435.0"
-               text="Your Account"
-               styleClass="account-heading"/>
+        <Label layoutX="34.0" layoutY="435.0" styleClass="account-heading" text="Your Account" />
 
 
         <!-- USERNAME -->
-        <Label layoutX="34.0"
-               layoutY="472.0"
-               text="Username"
-               styleClass="field-label"/>
+        <Label layoutX="34.0" layoutY="472.0" styleClass="field-label" text="Username" />
 
-        <TextField layoutX="34.0"
-                   layoutY="497.0"
-                   prefHeight="60.0"
-                   prefWidth="372.0"
-                   promptText="e.g. jsmith"
-                   styleClass="welcome-input"/>
+        <TextField fx:id="txt_user_name" layoutX="34.0" layoutY="497.0" prefHeight="60.0" prefWidth="372.0" promptText="e.g. jsmith" styleClass="welcome-input" />
 
 
         <!-- PASSWORD -->
-        <Label layoutX="34.0"
-               layoutY="563.0"
-               text="Password"
-               styleClass="field-label"/>
+        <Label layoutX="34.0" layoutY="563.0" styleClass="field-label" text="Password" />
 
-        <TextField layoutX="34.0"
-                   layoutY="589.0"
-                   prefHeight="60.0"
-                   prefWidth="372.0"
-                   promptText="Your Password"
-                   styleClass="welcome-input"/>
+        <TextField fx:id="txt_password" layoutX="34.0" layoutY="589.0" prefHeight="60.0" prefWidth="372.0" promptText="Your Password" styleClass="welcome-input" />
 
 
         <!-- LOGIN BUTTON -->
-        <Button layoutX="34.0"
-                layoutY="660.0"
-                prefHeight="82.0"
-                prefWidth="372.0"
-                mnemonicParsing="false"
-                text="Log in"
-                styleClass="login-button">
+        <Button layoutX="34.0" layoutY="660.0" mnemonicParsing="false" onAction="#login" prefHeight="82.0" prefWidth="372.0" styleClass="login-button" text="Log in">
             <effect>
-                <DropShadow height="24.33"
-                            offsetY="4.0"
-                            radius="10.2475"
-                            width="18.66">
+                <DropShadow height="24.33" offsetY="4.0" radius="10.2475" width="18.66">
                     <color>
-                        <Color opacity="0.5"/>
+                        <Color opacity="0.5" />
                     </color>
                 </DropShadow>
             </effect>
@@ -218,21 +120,11 @@
 
 
         <!-- CREATE ACCOUNT BUTTON -->
-        <Button layoutX="34.0"
-                layoutY="760.0"
-                prefHeight="82.0"
-                prefWidth="372.0"
-                mnemonicParsing="false"
-                onAction="#gotoCreateAccount"
-                text="Create an account"
-                styleClass="create-account-button">
+        <Button layoutX="34.0" layoutY="760.0" mnemonicParsing="false" onAction="#createAccount" prefHeight="82.0" prefWidth="372.0" styleClass="create-account-button" text="Create an account">
             <effect>
-                <DropShadow height="19.5"
-                            offsetY="4.0"
-                            radius="8.875"
-                            width="18.0">
+                <DropShadow height="19.5" offsetY="4.0" radius="8.875" width="18.0">
                     <color>
-                        <Color opacity="0.5328746438026428"/>
+                        <Color opacity="0.5328746438026428" />
                     </color>
                 </DropShadow>
             </effect>
