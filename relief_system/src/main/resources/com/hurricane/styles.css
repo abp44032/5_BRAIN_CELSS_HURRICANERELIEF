@@ -21,3 +21,478 @@
         8, 0, 0, 3
     );
 }
+
+/* ==========================================
+   HURRICANE RELIEF APPLICATION
+   GLOBAL STYLES
+   ========================================== */
+
+/* WELCOME SCREEN */
+
+.welcome-root {
+    -fx-background-color: #F8FAFD;
+    -fx-font-family: "Arial";
+}
+
+/* Hurricane header title */
+.header-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* Welcome heading */
+.welcome-title {
+    -fx-font-size: 46px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #102D43;
+}
+
+/* Account section heading */
+.account-heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102D43;
+}
+
+/* Username and password labels */
+.field-label {
+    -fx-font-size: 17px;
+    -fx-text-fill: #102D43;
+}
+
+/* Username and password fields */
+.welcome-input {
+    -fx-background-color: white;
+    -fx-border-color: #AAB5C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 15px;
+    -fx-background-radius: 15px;
+    -fx-padding: 10px;
+    -fx-font-size: 16px;
+    -fx-text-fill: #102D43;
+}
+
+.welcome-input:focused {
+    -fx-border-color: #5486BA;
+    -fx-border-width: 2px;
+}
+
+/* Input placeholder text */
+.welcome-input .text {
+    -fx-fill: #102D43;
+}
+
+/* BUTTONS */
+
+/* Login button */
+.login-button {
+    -fx-background-color: #5486BA;
+    -fx-text-fill: #0A2540;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 17px;
+    -fx-border-radius: 17px;
+    -fx-border-color: #416F9D;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #6596C7;
+}
+
+.login-button:pressed {
+    -fx-background-color: #416F9D;
+}
+
+/* Create account button */
+.create-account-button {
+    -fx-background-color: white;
+    -fx-text-fill: #102D43;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 17px;
+    -fx-border-radius: 17px;
+    -fx-border-color: #102D43;
+    -fx-border-width: 2px;
+    -fx-cursor: hand;
+}
+
+.create-account-button:hover {
+    -fx-background-color: #EEF3F8;
+}
+
+.create-account-button:pressed {
+    -fx-background-color: #DCE6F0;
+}
+
+/* IMMEDIATE DANGER WARNING */
+
+/* Warning background */
+.danger-card {
+    -fx-fill: #E2C2C4;
+}
+
+/* Warning heading */
+.danger-heading {
+    -fx-text-fill: #A65255;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+/* Warning message */
+.danger-message {
+    -fx-text-fill: #A65255;
+    -fx-font-size: 16px;
+}
+
+/* ==========================================
+   SHARED APPLICATION STYLES
+   Reserved for upcoming screens
+   ========================================== */
+
+/* General application headings */
+.section-heading {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102D43;
+}
+
+/* General application buttons */
+.primary-button {
+    -fx-background-color: #5486BA;
+    -fx-text-fill: #0A2540;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #6596C7;
+}
+
+/* Secondary buttons */
+.secondary-button {
+    -fx-background-color: white;
+    -fx-text-fill: #102D43;
+    -fx-border-color: #102D43;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #EEF3F8;
+}
+
+/* General text fields */
+.text-input {
+    -fx-background-color: white;
+    -fx-border-color: #AAB5C0;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 10px;
+    -fx-font-size: 15px;
+}
+
+/* General navigation bar */
+.navbar {
+    -fx-background-color: white;
+    -fx-padding: 10px 15px;
+    -fx-spacing: 8px;
+    -fx-alignment: center;
+    -fx-border-color: transparent transparent #E5E7EB transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+/* Navigation buttons */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #344563;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #EEF2F8;
+    -fx-text-fill: #263B65;
+}
+
+/* CREATE ACCOUNT SCREEN */
+
+.create-account-root {
+    -fx-background-color: #F8FAFD;
+    -fx-font-family: "Arial";
+}
+
+.create-header-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.create-header-subtitle {
+    -fx-font-size: 17px;
+    -fx-text-fill: white;
+}
+
+.create-section-heading {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102D43;
+}
+
+.create-field-label {
+    -fx-font-size: 17px;
+    -fx-text-fill: #102D43;
+}
+
+.create-input {
+    -fx-background-color: white;
+    -fx-border-color: #AAB5C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 17px;
+    -fx-background-radius: 17px;
+    -fx-padding: 10px;
+    -fx-font-size: 16px;
+    -fx-text-fill: #102D43;
+}
+
+.create-input:focused {
+    -fx-border-color: #5486BA;
+    -fx-border-width: 2px;
+}
+
+.role-button {
+    -fx-background-color: #B7CDE2;
+    -fx-text-fill: #102D43;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-border-color: #7895AD;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(18,48,71,0.18), 7, 0, 0, 3);
+    -fx-cursor: hand;
+}
+
+.role-button:hover {
+    -fx-background-color: #A5C1DC;
+}
+
+.location-card {
+    -fx-effect: dropshadow(gaussian, rgba(18,48,71,0.08), 5, 0, 0, 2);
+}
+
+.location-icon {
+    -fx-font-size: 18px;
+}
+
+.location-heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102D43;
+}
+
+.location-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #102D43;
+}
+
+.location-button {
+    -fx-background-color: #B7CDE2;
+    -fx-text-fill: #102D43;
+    -fx-font-size: 15px;
+
+    -fx-pref-height: 28px;
+    -fx-min-height: 0px;
+    -fx-max-height: 28px;
+
+    -fx-padding: 0px 10px;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-border-color: #7895AD;
+    -fx-cursor: hand;
+}
+
+.location-button:hover {
+    -fx-background-color: #A5C1DC;
+}
+
+.manual-address-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #929292;
+}
+
+.create-submit-button {
+    -fx-background-color: #5486BA;
+    -fx-text-fill: #071D30;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 17px;
+    -fx-border-radius: 17px;
+    -fx-border-color: #416F9D;
+    -fx-cursor: hand;
+}
+
+.create-submit-button:hover {
+    -fx-background-color: #6596C7;
+}
+
+.create-submit-button:pressed {
+    -fx-background-color: #416F9D;
+}
+
+/* VICTIM HOME SCREEN */
+
+.victim-home-root {
+    -fx-background-color: #F8FAFD;
+    -fx-font-family: "Arial";
+}
+
+.victim-header-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.victim-header-subtitle {
+    -fx-font-size: 17px;
+    -fx-text-fill: white;
+}
+
+.evacuation-card {
+    -fx-fill: #E2C2C4;
+}
+
+.evacuation-heading {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #A65255;
+}
+
+.evacuation-message {
+    -fx-font-size: 17px;
+    -fx-text-fill: #A65255;
+}
+
+.request-help-button {
+    -fx-background-color: #5486BA;
+    -fx-text-fill: #0A2540;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-border-color: #1E4D7B;
+    -fx-cursor: hand;
+}
+
+.request-help-button:hover {
+    -fx-background-color: #6596C7;
+}
+
+.dashboard-heading {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0A2540;
+}
+
+.shelter-action {
+    -fx-background-color: #D9E9F4;
+    -fx-text-fill: #0A2540;
+    -fx-font-size: 16px;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-border-color: #7895AD;
+}
+
+.safe-action {
+    -fx-background-color: #E3EEDC;
+    -fx-text-fill: #0A2540;
+    -fx-font-size: 16px;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-border-color: #B8C9AC;
+}
+
+.call-action {
+    -fx-background-color: #E6E8EC;
+    -fx-text-fill: #0A2540;
+    -fx-font-size: 16px;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-border-color: #B9BEC5;
+}
+
+.active-request-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0A2540;
+}
+
+.accepted-pill {
+    -fx-fill: #D9E9F4;
+    -fx-stroke: #7895AD;
+}
+
+.accepted-text {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0A2540;
+}
+
+.active-request-message {
+    -fx-font-size: 16px;
+    -fx-text-fill: #34495A;
+}
+
+.view-details-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0A2540;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.quick-action-label {
+    -fx-font-family: "Arial";
+    -fx-font-size: 15px;
+    -fx-text-fill: #102D43;
+}
+
+.shelter-action {
+    -fx-background-color: #D9E9F4;
+    -fx-background-radius: 18px;
+    -fx-border-color: #7895AD;
+    -fx-border-radius: 18px;
+    -fx-border-width: 1px;
+    -fx-padding: 5px;
+    -fx-cursor: hand;
+}
+
+.safe-action {
+    -fx-background-color: #E3EEDC;
+    -fx-background-radius: 18px;
+    -fx-border-color: #C5D5BA;
+    -fx-border-radius: 18px;
+    -fx-border-width: 1px;
+    -fx-padding: 5px;
+    -fx-cursor: hand;
+}
+
+.call-action {
+    -fx-background-color: #E6E8EC;
+    -fx-background-radius: 18px;
+    -fx-border-color: #B9BEC5;
+    -fx-border-radius: 18px;
+    -fx-border-width: 1px;
+    -fx-padding: 5px;
+    -fx-cursor: hand;
+}

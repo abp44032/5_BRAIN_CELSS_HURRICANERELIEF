@@ -9,74 +9,234 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="956.0" prefWidth="440.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.WelcomeController">
-   <children>
-      <ImageView fitHeight="216.0" fitWidth="449.0" layoutX="-4.0" layoutY="-12.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../../../../../../图片/Screenshots/Screenshot%202026-11-18%20225008.png" />
-         </image>
-      </ImageView>
-      <TextField fx:id="txt_user_name" layoutX="12.0" layoutY="452.0" prefHeight="35.0" prefWidth="407.0" style="-fx-border-color: #1E4D7B; -fx-border-radius: 6;" text="e.g. jsmith" />
-      <TextField fx:id="txt_password" layoutX="12.0" layoutY="518.0" prefHeight="35.0" prefWidth="407.0" style="-fx-border-color: #1E4D7B; -fx-border-radius: 6;" text="Your Password" />
-      <Button layoutX="15.0" layoutY="567.0" mnemonicParsing="false" onAction="#login" prefHeight="57.0" prefWidth="400.0" style="-fx-background-color: #5486BA;" text="Log in" textFill="#0a2540">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-         <effect>
-            <DropShadow height="24.33" offsetY="4.0" radius="10.247499999999999" width="18.66">
-               <color>
-                  <Color opacity="0.5" />
-               </color>
-            </DropShadow>
-         </effect></Button>
-      <Button layoutX="15.0" layoutY="645.0" mnemonicParsing="false" onAction="#createAccount" prefHeight="57.0" prefWidth="400.0" style="-fx-background-color: #5486BA;" text="    Create an account" textFill="#0a2540">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-         <effect>
-            <DropShadow height="19.5" offsetY="4.0" radius="8.875" width="18.0">
-               <color>
-                  <Color opacity="0.5328746438026428" />
-               </color>
-            </DropShadow>
-         </effect></Button>
-      <Label layoutX="15.0" layoutY="308.0" prefHeight="35.0" prefWidth="139.0" text="Welcome!" textFill="#0a2540">
-         <font>
-            <Font name="Agency FB" size="46.0" />
-         </font>
-      </Label>
-      <Label layoutX="15.0" layoutY="382.0" prefHeight="35.0" prefWidth="139.0" text="Your Account" textFill="#0a2540">
-         <font>
-            <Font name="Agency FB" size="18.0" />
-         </font>
-      </Label>
-      <Label layoutX="15.0" layoutY="417.0" prefHeight="35.0" prefWidth="139.0" text="Username" textFill="#0a2540">
-         <font>
-            <Font name="Agency FB" size="17.0" />
-         </font>
-      </Label>
-      <Label layoutX="15.0" layoutY="483.0" prefHeight="35.0" prefWidth="139.0" text="Password" textFill="#0a2540">
-         <font>
-            <Font name="Agency FB" size="17.0" />
-         </font>
-      </Label>
-      <Rectangle arcHeight="40.0" arcWidth="50.0" fill="#a65255" height="118.0" layoutX="14.0" layoutY="159.0" opacity="0.37" stroke="#a65255" strokeType="INSIDE" strokeWidth="2.0" width="414.0" />
-      <Label alignment="TOP_LEFT" layoutX="57.0" layoutY="173.0" prefHeight="31.0" prefWidth="195.0" text="In immediate danger?   &#10;&#10;                           " textFill="#a65255">
-         <font>
-            <Font name="Agency FB Bold" size="22.0" />
-         </font>
-      </Label>
-      <Label alignment="TOP_LEFT" layoutX="57.0" layoutY="186.0" prefHeight="65.0" prefWidth="379.0" text="  &#10;Call 911 first. This app does not replace emergency &#10;services&#10;                           " textFill="#a65255">
-         <font>
-            <Font name="Agency FB" size="18.0" />
-         </font>
-      </Label>
-      <ImageView fitHeight="35.0" fitWidth="37.0" layoutX="20.0" layoutY="170.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../../../../../../图片/Screenshots/Screenshot%202026-11-19%20090331.png" />
-         </image>
-      </ImageView>
-   </children>
+<Pane styleClass="welcome-root"
+      stylesheets="@styles.css"
+      maxHeight="-Infinity"
+      maxWidth="-Infinity"
+      minHeight="-Infinity"
+      minWidth="-Infinity"
+      prefHeight="956.0"
+      prefWidth="440.0"
+      xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.WelcomeController">
+
+    <children>
+
+        <!-- HURRICANE HEADER -->
+        <Pane layoutX="0.0"
+              layoutY="0.0"
+              prefWidth="440.0"
+              prefHeight="216.0">
+
+            <clip>
+                <Rectangle width="440.0" height="216.0"/>
+            </clip>
+
+            <children>
+
+                <!-- Light blue wave -->
+                <ImageView layoutX="0.0"
+                           layoutY="0.0"
+                           fitWidth="440.0"
+                           fitHeight="153.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <!-- Ocean blue wave -->
+                <ImageView layoutX="0.0"
+                           layoutY="0.0"
+                           fitWidth="440.0"
+                           fitHeight="147.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <!-- Deep blue wave -->
+                <ImageView layoutX="0.0"
+                           layoutY="0.0"
+                           fitWidth="440.0"
+                           fitHeight="141.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <!-- Dark navy wave -->
+                <ImageView layoutX="0.0"
+                           layoutY="0.0"
+                           fitWidth="440.0"
+                           fitHeight="136.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <!-- Hurricane photo -->
+                <ImageView layoutX="0.0"
+                           layoutY="0.0"
+                           fitWidth="440.0"
+                           fitHeight="130.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/hurricane%20image%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <!-- Header title -->
+                <Label layoutX="0.0"
+                       layoutY="42.0"
+                       prefWidth="440.0"
+                       prefHeight="56.0"
+                       alignment="CENTER"
+                       text="Hurricane Relief"
+                       styleClass="header-title"/>
+
+            </children>
+        </Pane>
+        <!-- END HURRICANE HEADER -->
+
+
+        <!-- IMMEDIATE DANGER WARNING -->
+        <Rectangle layoutX="12.0"
+                   layoutY="173.0"
+                   width="413.0"
+                   height="107.0"
+                   arcWidth="25.0"
+                   arcHeight="25.0"
+                   styleClass="danger-card">
+            <effect>
+                <DropShadow height="0.0"
+                            offsetY="4.0"
+                            radius="8.875"
+                            width="18.0"
+                            color="#00000040"/>
+            </effect>
+        </Rectangle>
+
+        <!-- Warning heading -->
+        <Label layoutX="60.0"
+               layoutY="172.0"
+               prefWidth="300.0"
+               prefHeight="41.0"
+               text="In immediate danger?"
+               styleClass="danger-heading"/>
+
+        <!-- Warning message -->
+        <Label layoutX="58.0"
+               layoutY="219.9"
+               prefHeight="49.84"
+               prefWidth="314.0"
+               wrapText="true"
+               text="Call 911 first. This app does not replace emergency services."
+               styleClass="danger-message"/>
+
+        <!-- Warning icon -->
+        <ImageView fitHeight="35.0"
+           fitWidth="37.0"
+           layoutX="23.0"
+           layoutY="179.0"
+           pickOnBounds="true"
+           preserveRatio="true">
+            <image>
+               <Image url="@images/Red%20warning%20symbol.png"/>
+            </image>
+         </ImageView>
+
+
+        <!-- WELCOME HEADING -->
+        <Label layoutX="15.0"
+               layoutY="365.0"
+               prefHeight="60.0"
+               prefWidth="400.0"
+               text="Welcome!"
+               styleClass="welcome-title"/>
+
+
+        <!-- ACCOUNT SECTION -->
+        <Label layoutX="34.0"
+               layoutY="435.0"
+               text="Your Account"
+               styleClass="account-heading"/>
+
+
+        <!-- USERNAME -->
+        <Label layoutX="34.0"
+               layoutY="472.0"
+               text="Username"
+               styleClass="field-label"/>
+
+        <TextField layoutX="34.0"
+                   layoutY="497.0"
+                   prefHeight="60.0"
+                   prefWidth="372.0"
+                   promptText="e.g. jsmith"
+                   styleClass="welcome-input"/>
+
+
+        <!-- PASSWORD -->
+        <Label layoutX="34.0"
+               layoutY="563.0"
+               text="Password"
+               styleClass="field-label"/>
+
+        <TextField layoutX="34.0"
+                   layoutY="589.0"
+                   prefHeight="60.0"
+                   prefWidth="372.0"
+                   promptText="Your Password"
+                   styleClass="welcome-input"/>
+
+
+        <!-- LOGIN BUTTON -->
+        <Button layoutX="34.0"
+                layoutY="660.0"
+                prefHeight="82.0"
+                prefWidth="372.0"
+                mnemonicParsing="false"
+                text="Log in"
+                styleClass="login-button">
+            <effect>
+                <DropShadow height="24.33"
+                            offsetY="4.0"
+                            radius="10.2475"
+                            width="18.66">
+                    <color>
+                        <Color opacity="0.5"/>
+                    </color>
+                </DropShadow>
+            </effect>
+        </Button>
+
+
+        <!-- CREATE ACCOUNT BUTTON -->
+        <Button layoutX="34.0"
+                layoutY="760.0"
+                prefHeight="82.0"
+                prefWidth="372.0"
+                mnemonicParsing="false"
+                onAction="#gotoCreateAccount"
+                text="Create an account"
+                styleClass="create-account-button">
+            <effect>
+                <DropShadow height="19.5"
+                            offsetY="4.0"
+                            radius="8.875"
+                            width="18.0">
+                    <color>
+                        <Color opacity="0.5328746438026428"/>
+                    </color>
+                </DropShadow>
+            </effect>
+        </Button>
+
+    </children>
 </Pane>

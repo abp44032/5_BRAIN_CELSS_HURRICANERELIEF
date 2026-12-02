@@ -1,121 +1,267 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
 
+<ScrollPane fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            stylesheets="@styles.css"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.CreateAccountController">
 
-<ScrollPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.CreateAccountController">
-   <content>
-      <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="956.0" prefWidth="440.0">
-         <children>
-            <Label layoutX="14.0" layoutY="153.0" prefHeight="50.0" prefWidth="100.0" text="About You" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB Bold" size="22.0" />
-               </font>
-            </Label>
-            <Label layoutX="13.0" layoutY="203.0" text="First Name" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB" size="17.0" />
-               </font>
-            </Label>
-            <Label layoutX="220.0" layoutY="202.0" prefHeight="24.0" prefWidth="76.0" text="Last Name" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB" size="17.0" />
-               </font>
-            </Label>
-            <TextField layoutX="14.0" layoutY="225.0" prefHeight="35.0" prefWidth="128.0" style="-fx-border-color: #1E4D7B; -fx-border-radius: 6;" text="Enter your first name" />
-            <TextField layoutX="220.0" layoutY="225.0" prefHeight="35.0" prefWidth="128.0" style="-fx-border-color: #1E4D7B; -fx-border-radius: 6;" text="Enter your last name" />
-            <Label layoutX="13.0" layoutY="273.0" text="Email" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB" size="17.0" />
-               </font>
-            </Label>
-            <TextField layoutX="14.0" layoutY="297.0" prefHeight="41.0" prefWidth="403.0" style="-fx-border-color: #1E4D7B; -fx-border-radius: 6;" text="Enter your email" />
-            <Label layoutX="16.0" layoutY="349.0" text="Sign In" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB Bold" size="22.0" />
-               </font>
-            </Label>
-            <Label layoutX="14.0" layoutY="383.0" text="Username" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB" size="17.0" />
-               </font>
-            </Label>
-            <TextField layoutX="14.0" layoutY="404.0" prefHeight="41.0" prefWidth="403.0" style="-fx-border-color: #1E4D7B; -fx-border-radius: 6;" text="Choose a username" />
-            <Label layoutX="15.0" layoutY="450.0" text="Password" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB" size="17.0" />
-               </font>
-            </Label>
-            <TextField layoutX="14.0" layoutY="471.0" prefHeight="41.0" prefWidth="403.0" style="-fx-border-color: #1E4D7B; -fx-border-radius: 6;" text="At least 8 characters" />
-            <Label layoutX="16.0" layoutY="527.0" text="I'm joining as a..." textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB Bold" size="22.0" />
-               </font>
-            </Label>
-            <Button alignment="CENTER" layoutX="20.0" layoutY="564.0" mnemonicParsing="false" onAction="#pickVictim" prefHeight="50.0" prefWidth="181.0" style="-fx-border-radius: 13; -fx-background-color: #5486BA80; -fx-border-color: #1E4D7B; -fx-background-radius: 13;" text="Victim" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB Bold" size="18.0" />
-               </font>
-               <opaqueInsets>
-                  <Insets />
-               </opaqueInsets>
-            </Button>
-            <Button alignment="CENTER" layoutX="236.0" layoutY="564.0" mnemonicParsing="false" onAction="#pickVolunteer" prefHeight="50.0" prefWidth="181.0" style="-fx-background-color: #5486BA80; -fx-border-color: #1E4D7B; -fx-background-radius: 13; -fx-border-radius: 13;" text="Volunteer" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB Bold" size="18.0" />
-               </font>
-            </Button>
-            <Label layoutX="17.0" layoutY="627.0" text="Where You Are" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB Bold" size="22.0" />
-               </font>
-            </Label>
-            <Rectangle arcHeight="50.0" arcWidth="50.0" fill="WHITE" height="185.0" layoutX="16.0" layoutY="659.0" stroke="#1e4d7b" strokeType="INSIDE" width="409.0" />
-            <Label layoutX="40.0" layoutY="667.0" text="Use my current location" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB" size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="39.0" layoutY="691.0" text="Automatically identify current location" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB" size="15.0" />
-               </font>
-            </Label>
-            <Button alignment="CENTER" layoutX="67.0" layoutY="716.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="318.0" style="-fx-border-color: #1E4D7B; -fx-background-color: #5486BA80; -fx-border-radius: 16; -fx-background-radius: 16;" text="Use Current Location" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Button>
-            <Button alignment="CENTER" layoutX="67.0" layoutY="796.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="318.0" style="-fx-background-color: #5486BA80; -fx-border-color: #1E4D7B; -fx-border-radius: 16; -fx-background-radius: 16;" text="Enter Address Manually" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Button>
-            <Button alignment="CENTER" layoutX="13.0" layoutY="870.0" mnemonicParsing="false" onAction="#createAccount" prefHeight="58.0" prefWidth="416.0" style="-fx-background-color: #5486BACC; -fx-border-color: #1E4D7B; -fx-background-radius: 13; -fx-border-radius: 13;" text="Create Account" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB Bold" size="20.0" />
-               </font>
-            </Button>
-            <Label layoutX="213.0" layoutY="757.0" text="OR" textFill="#0a2540">
-               <font>
-                  <Font name="Agency FB Bold" size="22.0" />
-               </font>
-            </Label>
-            <ImageView fitHeight="212.0" fitWidth="442.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../../../../../../图片/Screenshots/Screenshot%202026-11-19%20093449.png" />
-               </image>
-            </ImageView>
-         </children>
-      </Pane>
-   </content>
+    <content>
+        <Pane prefHeight="956.0"
+              prefWidth="440.0"
+              minHeight="956.0"
+              styleClass="create-account-root">
+
+            <children>
+
+                <!-- HURRICANE HEADER -->
+                <Pane layoutX="0.0"
+                      layoutY="0.0"
+                      prefWidth="440.0"
+                      prefHeight="216.0">
+
+                    <clip>
+                        <Rectangle width="440.0" height="216.0"/>
+                    </clip>
+
+                    <children>
+                        <ImageView fitWidth="440.0" fitHeight="153.0"
+                                   preserveRatio="false">
+                            <image>
+                                <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                            </image>
+                        </ImageView>
+
+                        <ImageView fitWidth="440.0" fitHeight="147.0"
+                                   preserveRatio="false">
+                            <image>
+                                <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                            </image>
+                        </ImageView>
+
+                        <ImageView fitWidth="440.0" fitHeight="141.0"
+                                   preserveRatio="false">
+                            <image>
+                                <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                            </image>
+                        </ImageView>
+
+                        <ImageView fitWidth="440.0" fitHeight="136.0"
+                                   preserveRatio="false">
+                            <image>
+                                <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                            </image>
+                        </ImageView>
+
+                        <ImageView fitWidth="440.0" fitHeight="130.0"
+                                   preserveRatio="false">
+                            <image>
+                                <Image url="@images/hurricane%20image%20Header.png"/>
+                            </image>
+                        </ImageView>
+
+                        <Label layoutX="17.0"
+                               layoutY="29.0"
+                               prefWidth="450.0"
+                               prefHeight="55.0"
+                               text="Create your account"
+                               styleClass="create-header-title"/>
+
+                        <Label layoutX="17.0"
+                               layoutY="78.0"
+                               prefWidth="360.0"
+                               prefHeight="30.0"
+                               text="This should only take one minute."
+                               styleClass="create-header-subtitle"/>
+                    </children>
+                </Pane>
+                <!-- END HEADER -->
+
+                <!-- ABOUT YOU -->
+                <Label layoutX="17.0"
+                       layoutY="165.0"
+                       text="About You"
+                       styleClass="create-section-heading"/>
+
+                <!-- FIRST NAME -->
+                <Label layoutX="17.0"
+                       layoutY="193.0"
+                       text="First Name"
+                       styleClass="create-field-label"/>
+
+                <TextField fx:id="firstNameField"
+                           layoutX="17.0"
+                           layoutY="216.0"
+                           prefWidth="160.0"
+                           prefHeight="50.0"
+                           promptText="James"
+                           styleClass="create-input"/>
+
+                <!-- LAST NAME -->
+                <Label layoutX="245.0"
+                       layoutY="193.0"
+                       text="Last Name"
+                       styleClass="create-field-label"/>
+
+                <TextField fx:id="lastNameField"
+                           layoutX="245.0"
+                           layoutY="216.0"
+                           prefWidth="160.0"
+                           prefHeight="50.0"
+                           promptText="Smith"
+                           styleClass="create-input"/>
+
+                <!-- EMAIL -->
+                <Label layoutX="17.0"
+                       layoutY="272.0"
+                       text="Email"
+                       styleClass="create-field-label"/>
+
+                <TextField fx:id="emailField"
+                           layoutX="17.0"
+                           layoutY="295.0"
+                           prefWidth="393.0"
+                           prefHeight="50.0"
+                           promptText="jsmith@example.com"
+                           styleClass="create-input"/>
+
+                <!-- SIGN IN -->
+                <Label layoutX="17.0"
+                       layoutY="370.0"
+                       text="Sign in"
+                       styleClass="create-section-heading"/>
+
+                <!-- USERNAME -->
+                <Label layoutX="17.0"
+                       layoutY="397.0"
+                       text="Username"
+                       styleClass="create-field-label"/>
+
+                <TextField fx:id="usernameField"
+                           layoutX="17.0"
+                           layoutY="420.0"
+                           prefWidth="393.0"
+                           prefHeight="50.0"
+                           promptText="Choose a username"
+                           styleClass="create-input"/>
+
+                <!-- PASSWORD -->
+                <Label layoutX="17.0"
+                       layoutY="476.0"
+                       text="Password"
+                       styleClass="create-field-label"/>
+
+                <PasswordField fx:id="passwordField"
+                               layoutX="17.0"
+                               layoutY="499.0"
+                               prefWidth="393.0"
+                               prefHeight="50.0"
+                               promptText="At least 8 characters"
+                               styleClass="create-input"/>
+
+                <!-- ROLE SELECTION -->
+                <Label layoutX="17.0"
+                       layoutY="570.0"
+                       text="I'm joining as a..."
+                       styleClass="create-section-heading"/>
+
+                <Button layoutX="17.0"
+                        layoutY="602.0"
+                        prefWidth="180.0"
+                        prefHeight="50.0"
+                        text="Victim"
+                        onAction="#pickVictim"
+                        styleClass="role-button"/>
+
+                <Button layoutX="230.0"
+                        layoutY="602.0"
+                        prefWidth="180.0"
+                        prefHeight="50.0"
+                        text="Volunteer"
+                        onAction="#pickVolunteer"
+                        styleClass="role-button"/>
+
+                <!-- LOCATION -->
+                <Label layoutX="17.0"
+                       layoutY="672.0"
+                       text="Where You Are"
+                       styleClass="create-section-heading"/>
+
+                <Rectangle layoutX="17.0"
+                           layoutY="704.0"
+                           width="393.0"
+                           height="106.0"
+                           arcWidth="25.0"
+                           arcHeight="25.0"
+                           fill="WHITE"
+                           stroke="#AAB5C0"
+                           styleClass="location-card"/>
+
+                <ImageView layoutX="27.0"
+                           layoutY="714.0"
+                           fitWidth="23.0"
+                           fitHeight="23.0"
+                           preserveRatio="true">
+                     <image>
+                        <Image url="@images/location_on.png"/>
+                     </image>
+                </ImageView>
+
+                <Label layoutX="50.0"
+                       layoutY="714.0"
+                       text="Use my current location"
+                       styleClass="location-heading"/>
+
+                <Label layoutX="29.0"
+                       layoutY="742.0"
+                       text="Automatically identify current location"
+                       styleClass="location-subtitle"/>
+
+                <Button layoutX="29.0"
+                        layoutY="763.0"
+                        prefWidth="369.0"
+                        prefHeight="28.0"
+                        text="Use current location"
+                        styleClass="location-button"/>
+
+                <!-- MANUAL ADDRESS PROMPT -->
+                <Label layoutX="0.0"
+                       layoutY="817.0"
+                       prefWidth="440.0"
+                       alignment="CENTER"
+                       text="OR ENTER ADDRESS MANUALLY"
+                       styleClass="manual-address-text"/>
+
+                <!-- CREATE ACCOUNT -->
+                <Button layoutX="17.0"
+                        layoutY="864.0"
+                        prefWidth="393.0"
+                        prefHeight="68.0"
+                        mnemonicParsing="false"
+                        onAction="#createAccount"
+                        text="Create an account"
+                        styleClass="create-submit-button">
+                    <effect>
+                        <DropShadow offsetY="4.0"
+                                    radius="8.0"
+                                    color="#40000000"/>
+                    </effect>
+                </Button>
+
+            </children>
+        </Pane>
+    </content>
 </ScrollPane>
