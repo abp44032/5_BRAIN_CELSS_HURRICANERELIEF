@@ -1,92 +1,310 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Pos?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
+<Pane prefHeight="956.0"
+      prefWidth="440.0"
+      style="-fx-background-color: #F6F8FB;"
+      stylesheets="@styles.css"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1">
 
-<ScrollPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
-   <content>
-      <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1016.0" prefWidth="442.0">
-         <children>
-            <Label layoutX="11.0" layoutY="6.0" prefHeight="99.0" prefWidth="420.0" text="My Profile">
-               <font>
-                  <Font name="Agency FB Bold" size="46.0" />
-               </font>
-            </Label>
-            <Label layoutX="19.0" layoutY="462.0" text="Emergency Contacts">
-               <font>
-                  <Font name="Agency FB Bold" size="25.0" />
-               </font>
-            </Label>
-            <TextField layoutX="65.0" layoutY="308.0" prefHeight="38.0" prefWidth="357.0" text="Full Name">
-               <font>
-                  <Font name="Agency FB" size="20.0" />
-               </font>
-            </TextField>
-            <TextField alignment="TOP_LEFT" layoutX="18.0" layoutY="502.0" prefHeight="64.0" prefWidth="410.0" />
-            <Button layoutX="62.0" layoutY="711.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="318.0" text="Save Changes">
-               <font>
-                  <Font name="Agency FB Bold" size="20.0" />
-               </font>
-            </Button>
-            <TextArea layoutX="19.0" layoutY="149.0" prefHeight="90.0" prefWidth="404.0" />
-            <Circle fill="DODGERBLUE" layoutX="62.0" layoutY="194.0" radius="39.0" stroke="BLACK" strokeType="INSIDE" />
-            <Label layoutX="118.0" layoutY="163.0" prefHeight="31.0" prefWidth="302.0" text="FirstName LastName">
-               <font>
-                  <Font name="Agency FB Bold" size="25.0" />
-               </font>
-            </Label>
-            <Label layoutX="118.0" layoutY="194.0" prefHeight="31.0" prefWidth="302.0" text="\@username">
-               <font>
-                  <Font name="Agency FB Bold" size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="19.0" layoutY="273.0" text="Personal &amp; Location Info">
-               <font>
-                  <Font name="Agency FB Bold" size="25.0" />
-               </font>
-            </Label>
-            <TextField layoutX="65.0" layoutY="354.0" prefHeight="38.0" prefWidth="357.0" text="email@example.com">
-               <font>
-                  <Font name="Agency FB" size="20.0" />
-               </font>
-            </TextField>
-            <TextField layoutX="65.0" layoutY="403.0" prefHeight="38.0" prefWidth="357.0" text="Current Address">
-               <font>
-                  <Font name="Agency FB" size="20.0" />
-               </font>
-            </TextField>
-            <Circle fill="DODGERBLUE" layoutX="36.0" layoutY="324.0" radius="19.0" stroke="BLACK" strokeType="INSIDE" />
-            <Circle fill="DODGERBLUE" layoutX="36.0" layoutY="373.0" radius="19.0" stroke="BLACK" strokeType="INSIDE" />
-            <Circle fill="DODGERBLUE" layoutX="36.0" layoutY="422.0" radius="19.0" stroke="BLACK" strokeType="INSIDE" />
-            <Label layoutX="23.0" layoutY="508.0" prefHeight="31.0" prefWidth="302.0" text="FirstName LastName">
-               <font>
-                  <Font name="Agency FB Bold" size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="23.0" layoutY="534.0" prefHeight="31.0" prefWidth="302.0" text="(123) 456-7891">
-               <font>
-                  <Font name="Agency FB Bold" size="20.0" />
-               </font>
-            </Label>
-            <Button layoutX="62.0" layoutY="574.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="318.0" text="Add Emergency Contact">
-               <font>
-                  <Font name="Agency FB Bold" size="20.0" />
-               </font>
-            </Button>
-            <Button layoutX="62.0" layoutY="781.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="318.0" text="Log Out">
-               <font>
-                  <Font name="Agency FB Bold" size="20.0" />
-               </font>
-            </Button>
-            <fx:include layoutY="925.0" source="NavBar.fxml" />
-         </children>
-      </Pane>
-   </content>
-</ScrollPane>
+    <children>
+
+        <!-- Header -->
+        <Pane layoutX="0.0"
+              layoutY="0.0"
+              prefWidth="440.0"
+              prefHeight="216.0">
+
+            <clip>
+                <Rectangle width="440.0" height="216.0"/>
+            </clip>
+
+            <children>
+                <ImageView fitWidth="440.0" fitHeight="153.0" preserveRatio="false">
+                    <image>
+                        <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0" fitHeight="147.0" preserveRatio="false">
+                    <image>
+                        <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0" fitHeight="141.0" preserveRatio="false">
+                    <image>
+                        <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0" fitHeight="136.0" preserveRatio="false">
+                    <image>
+                        <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0" fitHeight="130.0" preserveRatio="false">
+                    <image>
+                        <Image url="@images/hurricane%20image%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <Label layoutX="20.0"
+                       layoutY="35.0"
+                       prefWidth="400.0"
+                       prefHeight="55.0"
+                       text="My Profile"
+                       styleClass="create-header-title"/>
+
+                <Label layoutX="20.0"
+                       layoutY="83.0"
+                       prefWidth="400.0"
+                       prefHeight="30.0"
+                       text="Manage your contact info &amp; emergency preferences"
+                       styleClass="create-header-subtitle"/>
+            </children>
+        </Pane>
+
+        <!-- Profile Card -->
+        <Rectangle layoutX="28.0"
+                   layoutY="238.0"
+                   width="384.0"
+                   height="88.0"
+                   arcWidth="20.0"
+                   arcHeight="20.0"
+                   fill="#C7D9EA"
+                   stroke="#C7D9EA">
+            <effect>
+                <DropShadow offsetY="3.0" radius="5.0" color="#30000000"/>
+            </effect>
+        </Rectangle>
+
+        <Circle layoutX="83.0"
+                layoutY="282.0"
+                radius="24.0"
+                fill="#0A2540"/>
+
+        <Label layoutX="68.0"
+               layoutY="270.0"
+               prefWidth="30.0"
+               text="JS"
+               textFill="WHITE">
+            <font>
+                <Font name="Agency FB Bold" size="18.0"/>
+            </font>
+        </Label>
+
+        <Label layoutX="121.0"
+               layoutY="253.0"
+               text="FirstName LastName"
+               textFill="#0A2540">
+            <font>
+                <Font name="Agency FB Bold" size="23.0"/>
+            </font>
+        </Label>
+
+        <Label layoutX="121.0"
+               layoutY="283.0"
+               text="@username"
+               textFill="#0A2540">
+            <font>
+                <Font name="Agency FB" size="18.0"/>
+            </font>
+        </Label>
+
+        <!-- Personal Information -->
+        <Label layoutX="28.0"
+               layoutY="349.0"
+               text="Personal &amp; Location Info"
+               textFill="#0A2540">
+            <font>
+                <Font name="Agency FB Bold" size="23.0"/>
+            </font>
+        </Label>
+
+        <!-- Full Name -->
+        <Rectangle layoutX="31.0" layoutY="389.0"
+                   width="378.0" height="43.0"
+                   arcWidth="22.0" arcHeight="22.0"
+                   fill="WHITE" stroke="#9AAFC0"/>
+
+        <Label layoutX="48.0" layoutY="398.0"
+               text="♙" textFill="#0A2540">
+            <font><Font size="20.0"/></font>
+        </Label>
+
+        <Label layoutX="82.0" layoutY="399.0"
+               text="Full Name" textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="15.0"/></font>
+        </Label>
+
+        <TextField layoutX="165.0" layoutY="393.0"
+                   prefWidth="180.0" prefHeight="34.0"
+                   text="FirstName LastName"
+                   style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12;"/>
+
+        <Label layoutX="371.0" layoutY="399.0"
+               text="Edit" textFill="#5486BA">
+            <font><Font name="Agency FB Bold" size="14.0"/></font>
+        </Label>
+
+        <!-- Email -->
+        <Rectangle layoutX="31.0" layoutY="444.0"
+                   width="378.0" height="43.0"
+                   arcWidth="22.0" arcHeight="22.0"
+                   fill="WHITE" stroke="#9AAFC0"/>
+
+        <Label layoutX="48.0" layoutY="453.0"
+               text="✉" textFill="#0A2540">
+            <font><Font size="18.0"/></font>
+        </Label>
+
+        <Label layoutX="82.0" layoutY="454.0"
+               text="Email" textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="15.0"/></font>
+        </Label>
+
+        <TextField layoutX="165.0" layoutY="448.0"
+                   prefWidth="180.0" prefHeight="34.0"
+                   text="email@example.com"
+                   style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12;"/>
+
+        <Label layoutX="371.0" layoutY="454.0"
+               text="Edit" textFill="#5486BA">
+            <font><Font name="Agency FB Bold" size="14.0"/></font>
+        </Label>
+
+        <!-- Address -->
+        <Rectangle layoutX="31.0" layoutY="499.0"
+                   width="378.0" height="43.0"
+                   arcWidth="22.0" arcHeight="22.0"
+                   fill="WHITE" stroke="#9AAFC0"/>
+
+        <Label layoutX="48.0" layoutY="508.0"
+               text="⌖" textFill="#0A2540">
+            <font><Font size="20.0"/></font>
+        </Label>
+
+        <Label layoutX="82.0" layoutY="509.0"
+               text="Address" textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="15.0"/></font>
+        </Label>
+
+        <TextField layoutX="165.0" layoutY="503.0"
+                   prefWidth="180.0" prefHeight="34.0"
+                   text="123 Assembly St, Columbia, SC"
+                   style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 11;"/>
+
+        <Label layoutX="371.0" layoutY="509.0"
+               text="Edit" textFill="#5486BA">
+            <font><Font name="Agency FB Bold" size="14.0"/></font>
+        </Label>
+
+        <!-- Emergency Contacts -->
+        <Label layoutX="28.0"
+               layoutY="575.0"
+               text="Emergency Contacts"
+               textFill="#0A2540">
+            <font>
+                <Font name="Agency FB Bold" size="23.0"/>
+            </font>
+        </Label>
+
+        <Rectangle layoutX="31.0"
+                   layoutY="610.0"
+                   width="378.0"
+                   height="67.0"
+                   arcWidth="18.0"
+                   arcHeight="18.0"
+                   fill="WHITE"
+                   stroke="#9AAFC0"/>
+
+        <Label layoutX="49.0"
+               layoutY="621.0"
+               text="♙"
+               textFill="#0A2540">
+            <font><Font size="22.0"/></font>
+        </Label>
+
+        <Label layoutX="83.0"
+               layoutY="618.0"
+               text="FirstName LastName"
+               textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="17.0"/></font>
+        </Label>
+
+        <Label layoutX="83.0"
+               layoutY="642.0"
+               text="(123) 456-7891"
+               textFill="#0A2540">
+            <font><Font name="Agency FB" size="15.0"/></font>
+        </Label>
+
+        <!-- Add Emergency Contact -->
+        <Button layoutX="61.0"
+                layoutY="690.0"
+                prefWidth="318.0"
+                prefHeight="44.0"
+                text="Add Emergency Contact"
+                style="-fx-background-color: #C7D9EA;
+                       -fx-background-radius: 20;
+                       -fx-border-color: #7898B5;
+                       -fx-border-radius: 20;
+                       -fx-text-fill: #0A2540;
+                       -fx-font-family: 'Agency FB';
+                       -fx-font-size: 17;
+                       -fx-font-weight: bold;"/>
+
+        <!-- Save Changes -->
+        <Button layoutX="61.0"
+                layoutY="778.0"
+                prefWidth="318.0"
+                prefHeight="65.0"
+                text="Save Changes"
+                style="-fx-background-color: #5486BA;
+                       -fx-background-radius: 15;
+                       -fx-border-color: #1E4D7B;
+                       -fx-border-radius: 15;
+                       -fx-text-fill: #0A2540;
+                       -fx-font-family: 'Agency FB';
+                       -fx-font-size: 20;
+                       -fx-font-weight: bold;">
+            <effect>
+                <DropShadow offsetY="3.0" radius="6.0" color="#30000000"/>
+            </effect>
+        </Button>
+
+        <!-- Log Out -->
+        <Button layoutX="61.0"
+                layoutY="850.0"
+                prefWidth="318.0"
+                prefHeight="40.0"
+                text="Log Out"
+                style="-fx-background-color: transparent;
+                       -fx-text-fill: #315F7C;
+                       -fx-font-family: 'Agency FB';
+                       -fx-font-size: 19;
+                       -fx-font-weight: bold;"/>
+
+        <!-- Bottom Navigation -->
+        <fx:include layoutX="0.0"
+                    layoutY="860.0"
+                    source="NavBar.fxml"/>
+
+    </children>
+</Pane>
