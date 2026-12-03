@@ -60,16 +60,16 @@
                     </image>
                 </ImageView>
 
-                <Label layoutX="20.0"
-                       layoutY="35.0"
-                       prefWidth="400.0"
+                <Label layoutX="17.0"
+                       layoutY="29.0"
+                       prefWidth="410.0"
                        prefHeight="55.0"
                        text="My Profile"
                        styleClass="create-header-title"/>
 
-                <Label layoutX="20.0"
-                       layoutY="83.0"
-                       prefWidth="400.0"
+                <Label layoutX="17.0"
+                       layoutY="78.0"
+                       prefWidth="490.0"
                        prefHeight="30.0"
                        text="Manage your contact info &amp; view your volunteer status"
                        styleClass="create-header-subtitle"/>

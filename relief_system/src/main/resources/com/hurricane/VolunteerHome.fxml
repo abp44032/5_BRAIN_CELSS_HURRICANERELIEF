@@ -74,11 +74,11 @@
                        prefWidth="450.0"
                        prefHeight="55.0"
                        text="Volunteer Home"
-                       style="-fx-font-family: 'System'; -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                       style="-fx-font-family: 'Georgia'; -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: white;"/>
 
                 <Label layoutX="17.0"
                        layoutY="78.0"
-                       prefWidth="405.0"
+                       prefWidth="490.0"
                        prefHeight="30.0"
                        text="Browse and accept relief requests to help others near you"
                        style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-text-fill: white;"/>
