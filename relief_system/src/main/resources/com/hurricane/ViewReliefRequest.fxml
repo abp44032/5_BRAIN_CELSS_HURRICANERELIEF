@@ -64,15 +64,15 @@
                     </image>
                 </ImageView>
 
-                <Label layoutX="20.0"
-                       layoutY="45.0"
+                <Label layoutX="17.0"
+                       layoutY="29.0"
                        prefWidth="400.0"
                        prefHeight="55.0"
                        text="Your Request"
                        styleClass="create-header-title"/>
 
-                <Label layoutX="22.0"
-                       layoutY="103.0"
+                <Label layoutX="17.0"
+                       layoutY="78.0"
                        prefWidth="400.0"
                        prefHeight="28.0"
                        text="Medical  ·  Medium severity  ·  Urgency High"
@@ -83,8 +83,8 @@
 
         <!-- STATUS -->
 
-        <Label layoutX="20.0"
-               layoutY="230.0"
+        <Label layoutX="17.0"
+               layoutY="163.0"
                text="Status"
                textFill="#0A2540">
             <font>
@@ -92,8 +92,8 @@
             </font>
         </Label>
 
-        <Rectangle layoutX="18.0"
-                   layoutY="257.0"
+        <Rectangle layoutX="17.0"
+                   layoutY="190.0"
                    width="404.0"
                    height="158.0"
                    arcWidth="22.0"
@@ -101,99 +101,153 @@
                    fill="WHITE"
                    stroke="#D5DDE5"/>
 
+       
+        
         <!-- STATUS TIMELINE -->
 
-        <Line startX="0.0"
-              startY="0.0"
-              endX="0.0"
-              endY="102.0"
-              layoutX="40.0"
-              layoutY="280.0"
-              stroke="#8FB5D8"
-              strokeWidth="3.0"/>
+        <!-- White Timeline Card -->
+        <Rectangle layoutX="18.0"
+                layoutY="190.0"
+                width="404.0"
+                height="165.0"
+                arcWidth="20.0"
+                arcHeight="20.0"
+                fill="WHITE"
+                stroke="#D9E0E5"
+                strokeWidth="1.2"/>
 
-        <Circle layoutX="40.0"
-                layoutY="280.0"
+        <!-- Connecting Lines -->
+        <Line fx:id="receivedAcceptedLine"
+            startX="0.0"
+            startY="0.0"
+            endX="0.0"
+            endY="16.0"
+            layoutX="40.0"
+            layoutY="221.0"
+            stroke="#8FB5D8"
+            strokeWidth="3.0"/>
+
+        <Line fx:id="acceptedProgressLine"
+            startX="0.0"
+            startY="0.0"
+            endX="0.0"
+            endY="16.0"
+            layoutX="40.0"
+            layoutY="261.0"
+            stroke="#8FB5D8"
+            strokeWidth="3.0"/>
+
+        <Line fx:id="progressCompletedLine"
+            startX="0.0"
+            startY="0.0"
+            endX="0.0"
+            endY="16.0"
+            layoutX="40.0"
+            layoutY="301.0"
+            stroke="#8FB5D8"
+            strokeWidth="3.0"/>
+
+        <!-- Status Circles -->
+
+        <!-- Received -->
+        <Circle fx:id="receivedCircle"
+                layoutX="40.0"
+                layoutY="209.0"
                 radius="12.0"
                 fill="#0A3555"
                 stroke="#0A3555"/>
 
-        <Circle layoutX="40.0"
-                layoutY="326.0"
+        <!-- Accepted -->
+        <Circle fx:id="acceptedCircle"
+                layoutX="40.0"
+                layoutY="249.0"
                 radius="12.0"
                 fill="#0A3555"
                 stroke="#0A3555"/>
 
-        <Circle layoutX="40.0"
-                layoutY="372.0"
+        <!-- In Progress -->
+        <Circle fx:id="progressCircle"
+                layoutX="40.0"
+                layoutY="289.0"
                 radius="12.0"
                 fill="#5486BA"
                 stroke="#5486BA"/>
 
-        <Circle layoutX="40.0"
-                layoutY="405.0"
+        <!-- Completed -->
+        <Circle fx:id="completedCircle"
+                layoutX="40.0"
+                layoutY="329.0"
                 radius="12.0"
                 fill="WHITE"
-                stroke="#8FB5D8"/>
+                stroke="#8FB5D8"
+                strokeWidth="1.2"/>
 
-        <Label layoutX="69.0"
-               layoutY="267.0"
-               text="Received"
-               textFill="#0A2540">
+        <!-- Status Labels -->
+
+        <Label fx:id="receivedLabel"
+            layoutX="69.0"
+            layoutY="197.0"
+            text="Received"
+            textFill="#0A2540">
             <font>
                 <Font name="Agency FB Bold" size="18.0"/>
             </font>
         </Label>
 
-        <Label layoutX="69.0"
-               layoutY="313.0"
-               text="Accepted by a Volunteer"
-               textFill="#0A2540">
+        <Label fx:id="acceptedLabel"
+            layoutX="69.0"
+            layoutY="237.0"
+            text="Accepted by a Volunteer"
+            textFill="#0A2540">
             <font>
                 <Font name="Agency FB Bold" size="18.0"/>
             </font>
         </Label>
 
-        <Label layoutX="69.0"
-               layoutY="359.0"
-               text="In Progress"
-               textFill="#0A2540">
+        <Label fx:id="progressLabel"
+            layoutX="69.0"
+            layoutY="277.0"
+            text="In Progress"
+            textFill="#0A2540">
             <font>
                 <Font name="Agency FB Bold" size="18.0"/>
             </font>
         </Label>
 
-        <Label layoutX="69.0"
-               layoutY="392.0"
-               text="Completed"
-               textFill="#8FB5D8">
+        <Label fx:id="completedLabel"
+            layoutX="69.0"
+            layoutY="317.0"
+            text="Completed"
+            textFill="#8FB5D8">
             <font>
                 <Font name="Agency FB Bold" size="18.0"/>
             </font>
         </Label>
+
+        <!-- Timestamps -->
 
         <Label layoutX="340.0"
-               layoutY="267.0"
-               text="9:02 AM"
-               textFill="#0A2540">
+            layoutY="197.0"
+            text="9:02 AM"
+            textFill="#0A2540">
             <font>
                 <Font name="Agency FB Bold" size="16.0"/>
             </font>
         </Label>
 
         <Label layoutX="340.0"
-               layoutY="313.0"
-               text="9:15 AM"
-               textFill="#0A2540">
+            layoutY="237.0"
+            text="9:15 AM"
+            textFill="#0A2540">
             <font>
                 <Font name="Agency FB Bold" size="16.0"/>
             </font>
         </Label>
 
         <Label layoutX="315.0"
-               layoutY="359.0"
-               text="ETA: 10 min"
-               textFill="#0A2540">
+            layoutY="277.0"
+            text="ETA: 10 min"
+            textFill="#0A2540">
             <font>
                 <Font name="Agency FB Bold" size="16.0"/>
             </font>
@@ -202,7 +256,7 @@
         <!-- VOLUNTEER MAP -->
 
         <Label layoutX="20.0"
-               layoutY="425.0"
+               layoutY="363.0"
                text="Ben is on the way"
                textFill="#0A2540">
             <font>
@@ -212,14 +266,14 @@
 
         <WebView fx:id="mapView"
                  layoutX="18.0"
-                 layoutY="455.0"
+                 layoutY="393.0"
                  prefWidth="404.0"
                  prefHeight="145.0"/>
 
         <!-- REQUEST DETAILS -->
 
         <Label layoutX="20.0"
-               layoutY="604.0"
+               layoutY="542.0"
                text="Request Details"
                textFill="#0A2540">
             <font>
@@ -228,9 +282,9 @@
         </Label>
 
         <Rectangle layoutX="18.0"
-                   layoutY="633.0"
+                   layoutY="570.0"
                    width="404.0"
-                   height="158.0"
+                   height="170.0"
                    arcWidth="18.0"
                    arcHeight="18.0"
                    fill="WHITE"
@@ -239,7 +293,7 @@
         <!-- PEOPLE DETAILS -->
 
         <Label layoutX="27.0"
-               layoutY="639.0"
+               layoutY="575.0"
                text="People Needing Assistance"
                textFill="#8B9AA8">
             <font>
@@ -248,7 +302,7 @@
         </Label>
 
         <Label layoutX="27.0"
-               layoutY="655.0"
+               layoutY="591.0"
                text="3 people  ·  no pets"
                textFill="#0A2540">
             <font>
@@ -261,13 +315,13 @@
               endX="386.0"
               endY="0.0"
               layoutX="27.0"
-              layoutY="679.0"
+              layoutY="615.0"
               stroke="#AAB5C0"/>
 
         <!-- LOCATION DETAILS -->
 
         <Label layoutX="27.0"
-               layoutY="682.0"
+               layoutY="618.0"
                text="Location"
                textFill="#8B9AA8">
             <font>
@@ -276,7 +330,7 @@
         </Label>
 
         <Label layoutX="27.0"
-               layoutY="698.0"
+               layoutY="634.0"
                text="123 Assembly St, Columbia SC"
                textFill="#0A2540">
             <font>
@@ -289,13 +343,13 @@
               endX="386.0"
               endY="0.0"
               layoutX="27.0"
-              layoutY="722.0"
+              layoutY="658.0"
               stroke="#AAB5C0"/>
 
         <!-- ASSISTANCE DETAILS -->
 
         <Label layoutX="27.0"
-               layoutY="725.0"
+               layoutY="661.0"
                text="Assistance Needed and Additional Information"
                textFill="#8B9AA8">
             <font>
@@ -304,7 +358,7 @@
         </Label>
 
         <Label layoutX="27.0"
-               layoutY="741.0"
+               layoutY="677.0"
                text="Need medication, road is flooded"
                textFill="#0A2540">
             <font>
@@ -317,13 +371,13 @@
               endX="386.0"
               endY="0.0"
               layoutX="27.0"
-              layoutY="765.0"
+              layoutY="701.0"
               stroke="#AAB5C0"/>
 
         <!-- VOLUNTEER UPDATE -->
 
         <Label layoutX="27.0"
-               layoutY="767.0"
+               layoutY="703.0"
                text="Volunteer Update"
                textFill="#8B9AA8">
             <font>
@@ -332,7 +386,7 @@
         </Label>
 
         <Label layoutX="27.0"
-               layoutY="781.0"
+               layoutY="717.0"
                text="Ben2026: On my way. Please bring ID."
                textFill="#0A2540">
             <font>
@@ -342,10 +396,10 @@
 
         <!-- ADD COMMENT -->
 
-        <Button layoutX="35.0"
-                layoutY="802.0"
-                prefWidth="370.0"
-                prefHeight="48.0"
+        <Button layoutX="15.0"
+                layoutY="790.0"
+                prefWidth="410.0"
+                prefHeight="55.0"
                 mnemonicParsing="false"
                 text="Add a Comment"
                 style="-fx-background-color: #5486BA;
