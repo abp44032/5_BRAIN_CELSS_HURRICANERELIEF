@@ -30,7 +30,6 @@
               layoutY="0.0"
               prefWidth="440.0"
               prefHeight="180.0">
-
             <clip>
                 <Rectangle width="440.0" height="180.0"/>
             </clip>
@@ -362,7 +361,7 @@
         <Button layoutX="15.0"
                 layoutY="790.0"
                 mnemonicParsing="false"
-                onAction="#createAccount"
+                onAction="#submitRequest"
                 prefWidth="410.0"
                 prefHeight="55.0"
                 text="Submit Request"
