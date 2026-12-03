@@ -1,14 +1,23 @@
 package com.model;
-
 import java.util.ArrayList;
 
 public class EmergencyReliefApplication {
 
+    private static EmergencyReliefApplication instance;
+
     private UserList userList;
     private User currentUser;
 
-    public EmergencyReliefApplication() {
+    private EmergencyReliefApplication() {
         userList = UserList.getInstance();
+    }
+
+    public static EmergencyReliefApplication getInstance() {
+        if (instance == null) {
+           instance = new EmergencyReliefApplication();
+        }
+
+        return instance;
     }
 
     /**
