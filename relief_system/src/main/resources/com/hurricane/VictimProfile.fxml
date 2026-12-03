@@ -102,8 +102,8 @@
                 fill="#0A2540"/>
 
         <Label fx:id="initialsLabel" 
-               layoutX="68.0"
-               layoutY="270.0"
+               layoutX="73.0"
+               layoutY="242.0"
                prefWidth="30.0"
                text="JS"
                textFill="WHITE">
@@ -114,7 +114,7 @@
 
         <Label fx:id="nameLabel" 
                layoutX="121.0"
-               layoutY="253.0"
+               layoutY="225.0"
                text="FirstName LastName"
                textFill="#0A2540">
             <font>
@@ -124,7 +124,7 @@
 
         <Label fx:id="usernameLabel" 
                layoutX="121.0"
-               layoutY="283.0"
+               layoutY="255.0"
                text="username"
                textFill="#0A2540">
             <font>
@@ -280,7 +280,7 @@
         <Button layoutX="61.0"
                 layoutY="690.0"
                 prefWidth="318.0"
-                prefHeight="44.0"
+                prefHeight="60.0"
                 onAction="#addEmergencyContact"
                 text="Add Emergency Contact"
                 style="-fx-background-color: #C7D9EA;
@@ -293,11 +293,11 @@
                        -fx-font-weight: bold;"/>
 
         <!-- Save Changes -->
-        <Button layoutX="61.0"
-                layoutY="778.0"
-                prefWidth="318.0"
+        <Button layoutX="15.0"
+                layoutY="780.0"
+                prefWidth="410.0"
                 onAction="#saveChanges"
-                prefHeight="65.0"
+                prefHeight="55.0"
                 text="Save Changes"
                 style="-fx-background-color: #5486BA;
                        -fx-background-radius: 15;
@@ -314,7 +314,7 @@
 
         <!-- Log Out -->
        <Button  layoutX="61.0"
-                layoutY="850.0"
+                layoutY="820.0"
                 prefWidth="318.0"
                 prefHeight="60.0"
                 text="Log Out"
