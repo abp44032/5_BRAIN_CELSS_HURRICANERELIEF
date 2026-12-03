@@ -9,7 +9,26 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.UUID;
+
+import com.hurricane.App;
+import com.model.EmergencyReliefApplication;
+import com.model.Location;
+import com.model.Pet;
+import com.model.ReliefRequest;
+import com.model.RequestStatus;
+import com.model.RequestType;
+import com.model.SeverityLevel;
+import com.model.UrgencyLevel;
+
+import javafx.scene.control.Alert;
+
+
 public class CreateReliefRequestController {
+
+    private EmergencyReliefApplication app;
 
     @FXML private ToggleButton lowSeverityButton;
     @FXML private ToggleButton mediumSeverityButton;
@@ -51,6 +70,8 @@ public class CreateReliefRequestController {
 
     @FXML
     public void initialize() {
+
+        app = EmergencyReliefApplication.getInstance();
 
         // Severity toggle group
         lowSeverityButton.setToggleGroup(severityGroup);
@@ -194,12 +215,89 @@ public class CreateReliefRequestController {
     }
 
     @FXML
-    private void createAccount() {
-        System.out.println("Submit request clicked");
-        System.out.println("Severity: " + getSeverity());
-        System.out.println("Urgency: " + getUrgency());
-        System.out.println("People needing help: " + getPeopleCount());
-        System.out.println("Description: " + descriptionArea.getText());
-        System.out.println("Assistance Type: " + getAssistanceType());
+private void submitRequest() {
+    if (selectedAssistanceType.isBlank()) {
+        showError("Please select the type of assistance you need.");
+        return;
     }
+
+    String address = locationField.getText().trim();
+
+    if (address.isBlank()) {
+        showError("Please enter your location.");
+        return;
+    }
+
+    if (descriptionArea.getText().trim().isBlank()) {
+        showError("Please describe what is happening.");
+        return;
+    }
+
+    RequestType type;
+
+    switch (selectedAssistanceType) {
+        case "Medical":
+            type = RequestType.MEDICAL;
+            break;
+        case "Fire Protection":
+            type = RequestType.FIRE_PROTECTION;
+            break;
+        case "EMS":
+            type = RequestType.EMS;
+            break;
+        default:
+            showError("Please choose a valid assistance type.");
+            return;
+    }
+
+    SeverityLevel severity = getSeverity().equals("Low")
+            ? SeverityLevel.LOW
+            : getSeverity().equals("Medium")
+            ? SeverityLevel.HIGH
+            : SeverityLevel.CRITICAL;
+
+    UrgencyLevel urgency = getUrgency().equals("Low")
+            ? UrgencyLevel.LOW
+            : getUrgency().equals("Medium")
+            ? UrgencyLevel.HIGH
+            : UrgencyLevel.CRITICAL;
+
+    Location location = new Location(address, "", "", "");
+
+    ReliefRequest request = new ReliefRequest(
+            UUID.randomUUID(),
+            RequestStatus.RECEIVED,
+            type,
+            severity,
+            urgency,
+            descriptionArea.getText().trim(),
+            peopleCount,
+            new ArrayList<Pet>(),
+            location,
+            ""
+    );
+
+    app.submitRequest(request);
+
+    Alert success = new Alert(Alert.AlertType.INFORMATION);
+    success.setTitle("Request Submitted");
+    success.setHeaderText(null);
+    success.setContentText("Your relief request was submitted successfully.");
+    success.showAndWait();
+
+    try {
+        App.setRoot("VictimHome");
+    } catch (IOException e) {
+        showError("The request was saved, but the home screen could not be opened.");
+    }
+}
+
+private void showError(String message) {
+    Alert alert = new Alert(Alert.AlertType.ERROR);
+    alert.setTitle("Missing Information");
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
+}
+
 }
