@@ -91,6 +91,11 @@ public class DataWriter extends DataConstants {
 		userDetails.put(USER_FIRSTNAME, user.getFirstName());
 		userDetails.put(USER_LASTNAME, user.getLastName());
         userDetails.put(USER_EMAIL, user.getEmail());
+        userDetails.put("emergencyContactName",
+                 user.getEmergencyContactName());
+
+        userDetails.put("emergencyContactPhone",
+                 user.getEmergencyContactPhone());
         userDetails.put(USER_PASSWORD_KEY, user.getPassword());
         userDetails.put(USER_SHARE_LOCATION, user.isShareLocation());
 

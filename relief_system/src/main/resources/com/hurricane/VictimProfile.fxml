@@ -246,25 +246,30 @@
             <font><Font size="22.0"/></font>
         </Label>
 
-        <Label layoutX="83.0"
-               layoutY="618.0"
-               text="FirstName LastName"
-               textFill="#0A2540">
-            <font><Font name="Agency FB Bold" size="17.0"/></font>
-        </Label>
+       <TextField fx:id="emergencyContactNameField"
+           layoutX="83.0"
+           layoutY="614.0"
+           prefWidth="230.0"
+           prefHeight="28.0"
+           promptText="Emergency contact name"
+           style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 17;"/>
+        
 
-        <Label layoutX="83.0"
-               layoutY="642.0"
-               text="(123) 456-7891"
-               textFill="#0A2540">
-            <font><Font name="Agency FB" size="15.0"/></font>
-        </Label>
+        <TextField fx:id="emergencyContactPhoneField"
+           layoutX="83.0"
+           layoutY="640.0"
+           prefWidth="230.0"
+           prefHeight="25.0"
+           promptText="Emergency contact phone"
+           style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 15;"/>
+           
 
         <!-- Add Emergency Contact -->
         <Button layoutX="61.0"
                 layoutY="690.0"
                 prefWidth="318.0"
                 prefHeight="44.0"
+                onAction="#addEmergencyContact"
                 text="Add Emergency Contact"
                 style="-fx-background-color: #C7D9EA;
                        -fx-background-radius: 20;
