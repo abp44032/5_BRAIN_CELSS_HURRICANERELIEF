@@ -264,12 +264,11 @@
             </font>
         </Label>
 
-        <WebView fx:id="mapView"
+        <WebView fx:id="webView"
                  layoutX="18.0"
                  layoutY="393.0"
                  prefWidth="404.0"
                  prefHeight="145.0"/>
-
         <!-- REQUEST DETAILS -->
 
         <Label layoutX="20.0"
