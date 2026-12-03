@@ -1,18 +1,27 @@
 package com.model;
-
 import java.util.ArrayList;
 
 public class EmergencyReliefApplication {
 
+    private static EmergencyReliefApplication instance;
+
     private UserList userList;
     private User currentUser;
 
-    public EmergencyReliefApplication() {
+    private EmergencyReliefApplication() {
         userList = UserList.getInstance();
     }
 
+    public static EmergencyReliefApplication getInstance() {
+        if (instance == null) {
+           instance = new EmergencyReliefApplication();
+        }
+
+        return instance;
+    }
+
     /**
-     * Logs a user into the emergny releif system.
+     * Logs a user into the emergency releif system.
      * @param username the username of the user
      * @param password the password of the user
      * @return true if successful login, otherwise false

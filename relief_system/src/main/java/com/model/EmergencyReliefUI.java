@@ -9,7 +9,7 @@ public class EmergencyReliefUI {
     private Scanner scanner;
 
     public EmergencyReliefUI() {
-        app = new EmergencyReliefApplication();
+        app = EmergencyReliefApplication.getInstance();
         scanner = new Scanner(System.in);
     }
 
