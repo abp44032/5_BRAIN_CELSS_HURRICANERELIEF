@@ -34,24 +34,7 @@ public class LoginController {
 
         EmergencyReliefApplication app = EmergencyReliefApplication.getInstance();
         if(app.login(username, password)) {
-            App.role = app.getCurrentUser().getRole();
-            if (App.role.equals("VOLUNTEER")) {
-                App.setRoot("VolunteerHome");
-            } else {
-                App.setRoot("VictimHome");
-            }
+            App.goToHome(app.getCurrentUser().getRole());
         }
-        /* 
-        System.out.println("Your name is: " + username + " and your password is: " + password);
-
-        EmergencyReliefApplication app = new EmergencyReliefApplication();
-        if(app.login(username, password)) {
-            App.role = app.getCurrentUser().getRole();
-            if (App.role.equals("VOLUNTEER")) {
-                App.setRoot("VolunteerHome");
-            } else {
-                App.setRoot("VictimHome");
-            }
-        }*/
     }
 }

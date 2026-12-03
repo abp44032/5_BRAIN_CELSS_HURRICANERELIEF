@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import com.model.User;
 
 /**
  * JavaFX App
@@ -28,6 +29,21 @@ public class App extends Application {
 
     public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
+    }
+
+    /**
+     * Sends the logged-in user to the home screen of their role
+     * Victims go to VictimHome, Volunteers go to VolunteerHome
+     * @param role user's role; victim or volunteer
+     * @throws IOException
+     */
+    public static void goToHome(String role) throws IOException {
+        App.role = role;
+        if(User.VOLUNTEER.equals(role)) {
+            setRoot("VolunteerHome");
+        } else {
+            setRoot("VictimHome");
+        }
     }
 
     private static Parent loadFXML(String fxml) throws IOException {

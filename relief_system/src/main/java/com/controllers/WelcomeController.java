@@ -8,6 +8,7 @@ import com.model.EmergencyReliefApplication;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
 
 public class WelcomeController {
 
@@ -17,31 +18,31 @@ public class WelcomeController {
     @FXML
     private TextField txt_user_name;
 
+    @FXML 
+    private Label lbl_error;
+
     @FXML
     void createAccount(ActionEvent event) throws IOException {
         App.setRoot("CreateAccount");
     }
 
-    // Currently sets default home screen to VolunteerHome for now
-    // (logging in with an existing user automatically sets the home screen to VolunteerHome) 
     @FXML
     void login(ActionEvent event) throws IOException {
         String username = txt_user_name.getText();
         String password = txt_password.getText();
 
+        if(username.isEmpty() || password.isEmpty()) {
+            lbl_error.setText("Enter your username and password.");
+            return;
+        }
+
         EmergencyReliefApplication app = EmergencyReliefApplication.getInstance();
         if(app.login(username, password)) {
-           App.setRoot("VolunteerHome");
-
-           /* need to fix the commented section below to go to the correct home screen based on the role of the user
-            * when logging in with an existing user, it doesn't work because the role (victim or volunteer) is not assigned
-
-           /*  App.role = app.getCurrentUser().getRole();
-            if (App.role.equals("VOLUNTEER")) {
-                App.setRoot("VolunteerHome");
-            } else {
-                App.setRoot("VictimHome");
-            }*/
+            lbl_error.setText("");
+            App.goToHome(app.getCurrentUser().getRole());
+        } else {
+            lbl_error.setText("Incorrect username or password.");
+            txt_password.clear();
         }
     }
 
