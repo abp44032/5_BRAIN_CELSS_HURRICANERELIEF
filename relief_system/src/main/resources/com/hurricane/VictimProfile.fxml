@@ -120,7 +120,7 @@
 
         <Label layoutX="121.0"
                layoutY="283.0"
-               text="@username"
+               text="username"
                textFill="#0A2540">
             <font>
                 <Font name="Agency FB" size="18.0"/>

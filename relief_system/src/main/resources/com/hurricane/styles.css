@@ -519,3 +519,59 @@
     -fx-background-color: rgba(255,255,255,0.20);
     -fx-background-radius: 15px;
 }
+
+
+/* Browse Shelters filter chips */
+.filter-chip {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-color: #1E4D7B;
+    -fx-border-radius: 20;
+    -fx-border-width: 1.2;
+    -fx-text-fill: #0A2540;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.filter-chip:selected {
+    -fx-background-color: #5486BA;
+    -fx-text-fill: white;
+}
+
+/* Shelter cards */
+.shelter-card {
+    -fx-background-color: white;
+    -fx-background-radius: 18;
+    -fx-border-color: #D5DDE5;
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(10,37,64,0.12), 4, 0, 0, 2);
+}
+
+/* Shelter accommodation tags */
+.shelter-tag {
+    -fx-background-color: #DCE4EB;
+    -fx-background-radius: 12;
+    -fx-border-color: #1E4D7B;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-text-fill: #0A2540;
+    -fx-font-family: "System";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 8 0 8;
+    -fx-min-height: 20px;
+    -fx-pref-height: 20px;
+    -fx-max-height: 20px;
+}
+
+/* Plus sign */
+.shelter-expand {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0A2540;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+}
+
