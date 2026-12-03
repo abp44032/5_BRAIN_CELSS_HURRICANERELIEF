@@ -26,7 +26,8 @@ public class MapTools {
     private static final String ROUTE_GEOJSON_URL =
         "https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson";
     private static MapTools mapTools;
-    private final String apiKey = System.getenv("MAP_API_KEY");
+    //private final String apiKey = System.getenv("MAP_API_KEY");
+    private final String apiKey = "eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6ImE3YzdmMjdkZGVmMzQyZjViNzIwY2U1YTY5NTdhMzk0IiwiaCI6Im11cm11cjY0In0=";
     private final HttpClient httpClient;
     private final ObjectMapper objectMapper;
 

@@ -41,22 +41,32 @@ public class DataLoader extends DataConstants {
                 String specialty = (String) userJSON.get("specialty");
                 String vehicle = (String) userJSON.get("vehicle");
 
-                User user = new User(id, firstName, lastName, userName, password, email, location, shareLocation, role);
+                 User user = new User(id, firstName, lastName, userName, password,
+                                email, location, shareLocation, role);
 
                 user.setSpecialty(specialty);
                 user.setVehicle(vehicle);
-                users.add(user);
-            }
- 
 
-            reader.close();
- 
-        } catch (Exception e) {
-            e.printStackTrace();
-        } 
- 
-        return users;
-    }
+                user.setEmergencyContactName(
+                        (String) userJSON.get("emergencyContactName")
+                );
+
+                user.setEmergencyContactPhone(
+                        (String) userJSON.get("emergencyContactPhone")
+                );
+
+                users.add(user);
+                            }
+                
+
+                            reader.close();
+                
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        } 
+                
+                        return users;
+                    }
 
 
     /**

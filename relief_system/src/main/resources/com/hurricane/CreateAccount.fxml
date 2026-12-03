@@ -11,253 +11,139 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 
-<ScrollPane fitToWidth="true"
-            hbarPolicy="NEVER"
-            vbarPolicy="AS_NEEDED"
-            stylesheets="@styles.css"
-            xmlns="http://javafx.com/javafx/25"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.controllers.CreateAccountController">
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" stylesheets="@styles.css" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.CreateAccountController">
 
     <content>
-        <Pane prefHeight="956.0"
-              prefWidth="440.0"
-              minHeight="956.0"
-              styleClass="create-account-root">
+        <Pane minHeight="956.0" prefHeight="956.0" prefWidth="440.0" styleClass="create-account-root">
 
             <children>
 
                 <!-- HURRICANE HEADER -->
-                <Pane layoutX="0.0"
-                      layoutY="0.0"
-                      prefWidth="440.0"
-                      prefHeight="216.0">
+                <Pane layoutX="0.0" layoutY="0.0" prefHeight="216.0" prefWidth="440.0">
 
                     <clip>
-                        <Rectangle width="440.0" height="216.0"/>
+                        <Rectangle height="216.0" width="440.0" />
                     </clip>
 
                     <children>
-                        <ImageView fitWidth="440.0" fitHeight="153.0"
-                                   preserveRatio="false">
+                        <ImageView fitHeight="153.0" fitWidth="440.0" preserveRatio="false">
                             <image>
-                                <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                                <Image url="@images/light%20blue%20Create%20Account%20Header.png" />
                             </image>
                         </ImageView>
 
-                        <ImageView fitWidth="440.0" fitHeight="147.0"
-                                   preserveRatio="false">
+                        <ImageView fitHeight="147.0" fitWidth="440.0" preserveRatio="false">
                             <image>
-                                <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                                <Image url="@images/ocean%20blue%20Create%20Account%20Header.png" />
                             </image>
                         </ImageView>
 
-                        <ImageView fitWidth="440.0" fitHeight="141.0"
-                                   preserveRatio="false">
+                        <ImageView fitHeight="141.0" fitWidth="440.0" preserveRatio="false">
                             <image>
-                                <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                                <Image url="@images/deep%20blue%20Create%20Account%20Header.png" />
                             </image>
                         </ImageView>
 
-                        <ImageView fitWidth="440.0" fitHeight="136.0"
-                                   preserveRatio="false">
+                        <ImageView fitHeight="136.0" fitWidth="440.0" preserveRatio="false">
                             <image>
-                                <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                                <Image url="@images/dark%20navy%20Create%20Account%20Header.png" />
                             </image>
                         </ImageView>
 
-                        <ImageView fitWidth="440.0" fitHeight="130.0"
-                                   preserveRatio="false">
+                        <ImageView fitHeight="130.0" fitWidth="440.0" preserveRatio="false">
                             <image>
-                                <Image url="@images/hurricane%20image%20Header.png"/>
+                                <Image url="@images/hurricane%20image%20Header.png" />
                             </image>
                         </ImageView>
 
-                        <Label layoutX="17.0"
-                               layoutY="29.0"
-                               prefWidth="450.0"
-                               prefHeight="55.0"
-                               text="Create your account"
-                               styleClass="create-header-title"/>
+                        <Label layoutX="17.0" layoutY="29.0" prefHeight="55.0" prefWidth="450.0" styleClass="create-header-title" text="Create your account" />
 
-                        <Label layoutX="17.0"
-                               layoutY="78.0"
-                               prefWidth="360.0"
-                               prefHeight="30.0"
-                               text="This should only take one minute."
-                               styleClass="create-header-subtitle"/>
+                        <Label layoutX="17.0" layoutY="78.0" prefHeight="30.0" prefWidth="360.0" styleClass="create-header-subtitle" text="This should only take one minute." />
                     </children>
                 </Pane>
                 <!-- END HEADER -->
 
                 <!-- ABOUT YOU -->
-                <Label layoutX="17.0"
-                       layoutY="165.0"
-                       text="About You"
-                       styleClass="create-section-heading"/>
+                <Label layoutX="17.0" layoutY="165.0" styleClass="create-section-heading" text="About You" />
 
                 <!-- FIRST NAME -->
-                <Label layoutX="17.0"
-                       layoutY="193.0"
-                       text="First Name"
-                       styleClass="create-field-label"/>
+                <Label layoutX="17.0" layoutY="193.0" styleClass="create-field-label" text="First Name" />
 
-                <TextField fx:id="firstNameField"
-                           layoutX="17.0"
-                           layoutY="216.0"
-                           prefWidth="160.0"
-                           prefHeight="50.0"
-                           promptText="James"
-                           styleClass="create-input"/>
+                <TextField fx:id="firstNameField" layoutX="17.0" layoutY="216.0" prefHeight="50.0" prefWidth="160.0" promptText="James" styleClass="create-input" />
 
                 <!-- LAST NAME -->
-                <Label layoutX="245.0"
-                       layoutY="193.0"
-                       text="Last Name"
-                       styleClass="create-field-label"/>
+                <Label layoutX="245.0" layoutY="193.0" styleClass="create-field-label" text="Last Name" />
 
-                <TextField fx:id="lastNameField"
-                           layoutX="245.0"
-                           layoutY="216.0"
-                           prefWidth="160.0"
-                           prefHeight="50.0"
-                           promptText="Smith"
-                           styleClass="create-input"/>
+                <TextField fx:id="lastNameField" layoutX="245.0" layoutY="216.0" prefHeight="50.0" prefWidth="160.0" promptText="Smith" styleClass="create-input" />
 
                 <!-- EMAIL -->
-                <Label layoutX="17.0"
-                       layoutY="272.0"
-                       text="Email"
-                       styleClass="create-field-label"/>
+                <Label layoutX="17.0" layoutY="272.0" styleClass="create-field-label" text="Email" />
 
-                <TextField fx:id="emailField"
-                           layoutX="17.0"
-                           layoutY="295.0"
-                           prefWidth="393.0"
-                           prefHeight="50.0"
-                           promptText="jsmith@example.com"
-                           styleClass="create-input"/>
+                <TextField fx:id="emailField" layoutX="17.0" layoutY="295.0" prefHeight="50.0" prefWidth="393.0" promptText="jsmith@example.com" styleClass="create-input" />
 
                 <!-- SIGN IN -->
-                <Label layoutX="17.0"
-                       layoutY="370.0"
-                       text="Sign in"
-                       styleClass="create-section-heading"/>
+                <Label layoutX="17.0" layoutY="370.0" styleClass="create-section-heading" text="Sign in" />
 
                 <!-- USERNAME -->
-                <Label layoutX="17.0"
-                       layoutY="397.0"
-                       text="Username"
-                       styleClass="create-field-label"/>
+                <Label layoutX="17.0" layoutY="397.0" styleClass="create-field-label" text="Username" />
 
-                <TextField fx:id="usernameField"
-                           layoutX="17.0"
-                           layoutY="420.0"
-                           prefWidth="393.0"
-                           prefHeight="50.0"
-                           promptText="Choose a username"
-                           styleClass="create-input"/>
+                <TextField fx:id="usernameField" layoutX="17.0" layoutY="420.0" prefHeight="50.0" prefWidth="393.0" promptText="Choose a username" styleClass="create-input" />
 
                 <!-- PASSWORD -->
-                <Label layoutX="17.0"
-                       layoutY="476.0"
-                       text="Password"
-                       styleClass="create-field-label"/>
+                <Label layoutX="17.0" layoutY="476.0" styleClass="create-field-label" text="Password" />
 
-                <PasswordField fx:id="passwordField"
-                               layoutX="17.0"
-                               layoutY="499.0"
-                               prefWidth="393.0"
-                               prefHeight="50.0"
-                               promptText="At least 8 characters"
-                               styleClass="create-input"/>
+                <PasswordField fx:id="passwordField" layoutX="17.0" layoutY="499.0" prefHeight="50.0" prefWidth="393.0" promptText="At least 8 characters" styleClass="create-input" />
 
                 <!-- ROLE SELECTION -->
-                <Label layoutX="17.0"
-                       layoutY="570.0"
-                       text="I'm joining as a..."
-                       styleClass="create-section-heading"/>
+                <Label layoutX="17.0" layoutY="570.0" styleClass="create-section-heading" text="I'm joining as a..." />
 
-                <Button layoutX="17.0"
-                        layoutY="602.0"
-                        prefWidth="180.0"
-                        prefHeight="50.0"
-                        text="Victim"
-                        onAction="#pickVictim"
-                        styleClass="role-button"/>
+                <Button fx:id="victimButton" layoutX="17.0" layoutY="602.0" onAction="#pickVictim" prefHeight="50.0" prefWidth="180.0" styleClass="role-button" text="Victim" />
 
-                <Button layoutX="230.0"
-                        layoutY="602.0"
-                        prefWidth="180.0"
-                        prefHeight="50.0"
-                        text="Volunteer"
-                        onAction="#pickVolunteer"
-                        styleClass="role-button"/>
+                <Button fx:id="volunteerButton" layoutX="230.0" layoutY="602.0" onAction="#pickVolunteer" prefHeight="50.0" prefWidth="180.0" styleClass="role-button" text="Volunteer" />
 
                 <!-- LOCATION -->
-                <Label layoutX="17.0"
-                       layoutY="672.0"
-                       text="Where You Are"
-                       styleClass="create-section-heading"/>
+                <Label layoutX="17.0" layoutY="672.0" styleClass="create-section-heading" text="Where You Are" />
 
-                <Rectangle layoutX="17.0"
-                           layoutY="704.0"
-                           width="393.0"
-                           height="106.0"
-                           arcWidth="25.0"
-                           arcHeight="25.0"
-                           fill="WHITE"
-                           stroke="#AAB5C0"
-                           styleClass="location-card"/>
+                <Rectangle arcHeight="25.0" arcWidth="25.0" fill="WHITE" height="106.0" layoutX="17.0" layoutY="704.0" stroke="#AAB5C0" styleClass="location-card" width="393.0" />
 
-                <ImageView layoutX="27.0"
-                           layoutY="714.0"
-                           fitWidth="23.0"
-                           fitHeight="23.0"
-                           preserveRatio="true">
+                <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="27.0" layoutY="714.0" preserveRatio="true">
                      <image>
-                        <Image url="@images/location_on.png"/>
+                        <Image url="@images/location_on.png" />
                      </image>
                 </ImageView>
 
-                <Label layoutX="50.0"
-                       layoutY="714.0"
-                       text="Use my current location"
-                       styleClass="location-heading"/>
+                <Label layoutX="50.0" layoutY="714.0" styleClass="location-heading" text="Use my current location" />
 
-                <Label layoutX="29.0"
-                       layoutY="742.0"
-                       text="Automatically identify current location"
-                       styleClass="location-subtitle"/>
+                <Label layoutX="29.0" layoutY="742.0" styleClass="location-subtitle" text="Automatically identify current location" />
 
-                <Button layoutX="29.0"
-                        layoutY="763.0"
-                        prefWidth="369.0"
-                        prefHeight="28.0"
-                        text="Use current location"
-                        styleClass="location-button"/>
+                <Button layoutX="29.0" layoutY="763.0" prefHeight="28.0" prefWidth="369.0" styleClass="location-button" onAction="#useCurrentLocation" text="Use current location" />
 
                 <!-- MANUAL ADDRESS PROMPT -->
-                <Label layoutX="0.0"
+               <Button layoutX="29.0"
                        layoutY="817.0"
-                       prefWidth="440.0"
-                       alignment="CENTER"
-                       text="OR ENTER ADDRESS MANUALLY"
-                       styleClass="manual-address-text"/>
+                       prefWidth="369.0"
+                       prefHeight="35.0"
+                       text="Enter Address Manually"
+                       onAction="#enterAddressManually"
+                       styleClass="location-button" />
+
+                       <Label fx:id="locationStatusLabel"
+                            layoutX="29.0"
+                            layoutY="855.0"
+                             prefWidth="369.0"
+                             text="No location selected"
+                             visible="false"
+                             styleClass="manual-address-text" />
+
+
+
+                <!-- ERROR MESSAGE -->
+                <Label fx:id="lbl_error" layoutX="17.0" layoutY="840.0" prefWidth="393.0" prefHeight="20.0" alignment="CENTER" styleClass="create-error-text"/>
 
                 <!-- CREATE ACCOUNT -->
-                <Button layoutX="17.0"
-                        layoutY="864.0"
-                        prefWidth="393.0"
-                        prefHeight="68.0"
-                        mnemonicParsing="false"
-                        onAction="#createAccount"
-                        text="Create an account"
-                        styleClass="create-submit-button">
+                <Button layoutX="17.0" layoutY="864.0" mnemonicParsing="false" onAction="#createAccount" prefHeight="68.0" prefWidth="393.0" styleClass="create-submit-button" text="Create an account">
                     <effect>
-                        <DropShadow offsetY="4.0"
-                                    radius="8.0"
-                                    color="#40000000"/>
+                        <DropShadow color="#40000000" offsetY="4.0" radius="8.0" />
                     </effect>
                 </Button>
 

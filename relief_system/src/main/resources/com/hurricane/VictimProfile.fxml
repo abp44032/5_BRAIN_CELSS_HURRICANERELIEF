@@ -19,7 +19,9 @@
       style="-fx-background-color: #F6F8FB;"
       stylesheets="@styles.css"
       xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1">
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.VictimProfileController">
+      
 
     <children>
 
@@ -99,8 +101,9 @@
                 radius="24.0"
                 fill="#0A2540"/>
 
-        <Label layoutX="68.0"
-               layoutY="242.0"
+        <Label fx:id="initialsLabel" 
+               layoutX="68.0"
+               layoutY="270.0"
                prefWidth="30.0"
                text="JS"
                textFill="WHITE">
@@ -109,8 +112,9 @@
             </font>
         </Label>
 
-        <Label layoutX="121.0"
-               layoutY="225.0"
+        <Label fx:id="nameLabel" 
+               layoutX="121.0"
+               layoutY="253.0"
                text="FirstName LastName"
                textFill="#0A2540">
             <font>
@@ -118,8 +122,9 @@
             </font>
         </Label>
 
-        <Label layoutX="121.0"
-               layoutY="255.0"
+        <Label fx:id="usernameLabel" 
+               layoutX="121.0"
+               layoutY="283.0"
                text="username"
                textFill="#0A2540">
             <font>
@@ -156,7 +161,7 @@
             <font><Font name="Agency FB Bold" size="15.0"/></font>
         </Label>
 
-        <TextField layoutX="165.0" layoutY="393.0"
+        <TextField fx:id="fullNameField" layoutX="165.0" layoutY="393.0"
                    prefWidth="180.0" prefHeight="34.0"
                    text="FirstName LastName"
                    style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12;"/>
@@ -185,7 +190,7 @@
             <font><Font name="Agency FB Bold" size="15.0"/></font>
         </Label>
 
-        <TextField layoutX="165.0" layoutY="448.0"
+        <TextField fx:id="emailField" layoutX="165.0" layoutY="448.0"
                    prefWidth="180.0" prefHeight="34.0"
                    text="email@example.com"
                    style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12;"/>
@@ -214,7 +219,7 @@
             <font><Font name="Agency FB Bold" size="15.0"/></font>
         </Label>
 
-        <TextField layoutX="165.0" layoutY="503.0"
+        <TextField fx:id="addressField" layoutX="165.0" layoutY="503.0"
                    prefWidth="180.0" prefHeight="34.0"
                    text="123 Assembly St, Columbia, SC"
                    style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 11;"/>
@@ -253,25 +258,30 @@
             </image>
         </ImageView>
 
-        <Label layoutX="83.0"
-               layoutY="618.0"
-               text="FirstName LastName"
-               textFill="#0A2540">
-            <font><Font name="Agency FB Bold" size="17.0"/></font>
-        </Label>
+       <TextField fx:id="emergencyContactNameField"
+           layoutX="83.0"
+           layoutY="614.0"
+           prefWidth="230.0"
+           prefHeight="28.0"
+           promptText="Emergency contact name"
+           style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 17;"/>
+        
 
-        <Label layoutX="83.0"
-               layoutY="642.0"
-               text="(123) 456-7891"
-               textFill="#0A2540">
-            <font><Font name="Agency FB" size="15.0"/></font>
-        </Label>
+        <TextField fx:id="emergencyContactPhoneField"
+           layoutX="83.0"
+           layoutY="640.0"
+           prefWidth="230.0"
+           prefHeight="25.0"
+           promptText="Emergency contact phone"
+           style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 15;"/>
+           
 
         <!-- Add Emergency Contact -->
         <Button layoutX="61.0"
                 layoutY="690.0"
                 prefWidth="318.0"
-                prefHeight="60.0"
+                prefHeight="44.0"
+                onAction="#addEmergencyContact"
                 text="Add Emergency Contact"
                 style="-fx-background-color: #C7D9EA;
                        -fx-background-radius: 20;
@@ -283,10 +293,11 @@
                        -fx-font-weight: bold;"/>
 
         <!-- Save Changes -->
-        <Button layoutX="15.0"
-                layoutY="770.0"
-                prefWidth="410.0"
-                prefHeight="55.0"
+        <Button layoutX="61.0"
+                layoutY="778.0"
+                prefWidth="318.0"
+                onAction="#saveChanges"
+                prefHeight="65.0"
                 text="Save Changes"
                 style="-fx-background-color: #5486BA;
                        -fx-background-radius: 15;
@@ -302,8 +313,8 @@
         </Button>
 
         <!-- Log Out -->
-        <Button layoutX="61.0"
-                layoutY="810.0"
+       <Button  layoutX="61.0"
+                layoutY="850.0"
                 prefWidth="318.0"
                 prefHeight="60.0"
                 text="Log Out"
