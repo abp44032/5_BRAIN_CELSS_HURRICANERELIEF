@@ -116,10 +116,26 @@
 
                 <Label layoutX="29.0" layoutY="742.0" styleClass="location-subtitle" text="Automatically identify current location" />
 
-                <Button layoutX="29.0" layoutY="763.0" prefHeight="28.0" prefWidth="369.0" styleClass="location-button" text="Use current location" />
+                <Button layoutX="29.0" layoutY="763.0" prefHeight="28.0" prefWidth="369.0" styleClass="location-button" onAction="#useCurrentLocation" text="Use current location" />
 
                 <!-- MANUAL ADDRESS PROMPT -->
-                <Label alignment="CENTER" layoutX="0.0" layoutY="817.0" prefWidth="440.0" styleClass="manual-address-text" text="OR ENTER ADDRESS MANUALLY" />
+               <Button layoutX="29.0"
+                       layoutY="817.0"
+                       prefWidth="369.0"
+                       prefHeight="35.0"
+                       text="Enter Address Manually"
+                       onAction="#enterAddressManually"
+                       styleClass="location-button" />
+
+                       <Label fx:id="locationStatusLabel"
+                            layoutX="29.0"
+                            layoutY="855.0"
+                             prefWidth="369.0"
+                             text="No location selected"
+                             visible="false"
+                             styleClass="manual-address-text" />
+
+
 
                 <!-- ERROR MESSAGE -->
                 <Label fx:id="lbl_error" layoutX="17.0" layoutY="840.0" prefWidth="393.0" prefHeight="20.0" alignment="CENTER" styleClass="create-error-text"/>
