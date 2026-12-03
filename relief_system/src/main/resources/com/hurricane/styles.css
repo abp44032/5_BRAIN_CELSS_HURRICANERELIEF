@@ -284,6 +284,18 @@
     -fx-background-color: #A5C1DC;
 }
 
+.role-button-selected,
+.role-button-selected:hover {
+    -fx-background-color: #102D43;
+    -fx-text-fill: white;
+    -fx-border-color: #102D43;
+}
+
+.create-error-text {
+    -fx-text-fill: #c0392b;
+    -fx-font-size: 13px;
+}
+
 .location-card {
     -fx-effect: dropshadow(gaussian, rgba(18,48,71,0.08), 5, 0, 0, 2);
 }
