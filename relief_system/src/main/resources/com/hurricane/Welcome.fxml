@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.control.PasswordField?>
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="956.0" prefWidth="440.0" styleClass="welcome-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.WelcomeController">
 
@@ -104,7 +105,7 @@
         <!-- PASSWORD -->
         <Label layoutX="34.0" layoutY="563.0" styleClass="field-label" text="Password" />
 
-        <TextField fx:id="txt_password" layoutX="34.0" layoutY="589.0" prefHeight="60.0" prefWidth="372.0" promptText="Your Password" styleClass="welcome-input" />
+        <PasswordField fx:id="txt_password" layoutX="34.0" layoutY="589.0" prefHeight="60.0" prefWidth="372.0" promptText="Your Password" styleClass="welcome-input" />
 
 
         <!-- LOGIN BUTTON -->
@@ -118,6 +119,8 @@
             </effect>
         </Button>
 
+        <!-- LOGIN ERROR MESSAGE -->
+        <Label fx:id="lbl_error" alignment="CENTER" layoutX="34.0" layoutY="742.0" prefHeight="18.0" prefWidth="372.0" style="-fx-text-fill: #c0392b; -fx-font-size: 13px;" />
 
         <!-- CREATE ACCOUNT BUTTON -->
         <Button layoutX="34.0" layoutY="760.0" mnemonicParsing="false" onAction="#createAccount" prefHeight="82.0" prefWidth="372.0" styleClass="create-account-button" text="Create an account">
