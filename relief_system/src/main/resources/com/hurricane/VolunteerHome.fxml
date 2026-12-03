@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.effect.DropShadow?>
@@ -342,32 +343,53 @@
 
         <!-- QUICK ACCEPT -->
         <Button layoutX="54.0"
-                layoutY="766.0"
-                prefWidth="130.0"
-                prefHeight="90.0"
-                text="Quick Accept"
-                style="-fx-background-color: #E2EFD9; -fx-background-radius: 18; -fx-border-color: #C5D7B9; -fx-border-radius: 18; -fx-font-family: 'System'; -fx-font-size: 13px; -fx-text-fill: #0A2540;">
-            <effect>
-                <DropShadow offsetY="3.0"
-                            radius="5.0"
-                            color="#30000000"/>
-            </effect>
-        </Button>
+               layoutY="766.0"
+               prefWidth="130.0"
+               prefHeight="90.0"
+               styleClass="safe-action">
+
+            <graphic>
+               <VBox alignment="CENTER" spacing="7.0">
+                     <children>
+                        <ImageView fitWidth="52.0"
+                                    fitHeight="52.0"
+                                    preserveRatio="true">
+                           <image>
+                                 <Image url="@images/Check.png"/>
+                           </image>
+                        </ImageView>
+
+                        <Label text="Quick Accept"
+                              styleClass="quick-action-label"/>
+                     </children>
+               </VBox>
+            </graphic>
+         </Button>
 
         <!-- CALL VICTIM -->
         <Button layoutX="256.0"
-                layoutY="766.0"
-                prefWidth="130.0"
-                prefHeight="90.0"
-                text="Call victim"
-                style="-fx-background-color: #E8E9EC; -fx-background-radius: 18; -fx-border-color: #C5C8CD; -fx-border-radius: 18; -fx-font-family: 'System'; -fx-font-size: 13px; -fx-text-fill: #0A2540;">
-            <effect>
-                <DropShadow offsetY="3.0"
-                            radius="5.0"
-                            color="#30000000"/>
-            </effect>
-        </Button>
+               layoutY="766.0"
+               prefWidth="130.0"
+               prefHeight="90.0"
+               styleClass="call-action">
 
+            <graphic>
+               <VBox alignment="CENTER" spacing="7.0">
+                     <children>
+                        <ImageView fitWidth="52.0"
+                                    fitHeight="52.0"
+                                    preserveRatio="true">
+                           <image>
+                                 <Image url="@images/Phone%20call.png"/>
+                           </image>
+                        </ImageView>
+
+                        <Label text="Call victim"
+                              styleClass="quick-action-label"/>
+                     </children>
+               </VBox>
+            </graphic>
+         </Button>
 
         <!-- BOTTOM NAVIGATION -->
         <fx:include layoutX="0.0"

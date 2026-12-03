@@ -66,16 +66,16 @@
                     </image>
                 </ImageView>
 
-                <Label layoutX="20.0"
-                       layoutY="35.0"
-                       prefWidth="400.0"
+                <Label layoutX="17.0"
+                       layoutY="29.0"
+                       prefWidth="410.0"
                        prefHeight="55.0"
                        text="My Profile"
                        styleClass="create-header-title"/>
 
-                <Label layoutX="20.0"
-                       layoutY="83.0"
-                       prefWidth="400.0"
+                <Label layoutX="17.0"
+                       layoutY="78.0"
+                       prefWidth="390.0"
                        prefHeight="30.0"
                        text="Manage your contact info &amp; emergency preferences"
                        styleClass="create-header-subtitle"/>
@@ -295,7 +295,7 @@
         <!-- Save Changes -->
         <Button layoutX="15.0"
                 layoutY="780.0"
-                prefWidth="410.0"
+                prefWidth="420.0"
                 onAction="#saveChanges"
                 prefHeight="55.0"
                 text="Save Changes"
