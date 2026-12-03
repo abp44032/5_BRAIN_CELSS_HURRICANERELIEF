@@ -21,7 +21,7 @@ public class EmergencyReliefApplication {
     }
 
     /**
-     * Logs a user into the emergny releif system.
+     * Logs a user into the emergency releif system.
      * @param username the username of the user
      * @param password the password of the user
      * @return true if successful login, otherwise false

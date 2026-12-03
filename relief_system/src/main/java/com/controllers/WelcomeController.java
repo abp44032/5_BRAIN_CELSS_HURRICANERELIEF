@@ -29,7 +29,7 @@ public class WelcomeController {
         String username = txt_user_name.getText();
         String password = txt_password.getText();
 
-        EmergencyReliefApplication app = new EmergencyReliefApplication();
+        EmergencyReliefApplication app = EmergencyReliefApplication.getInstance();
         if(app.login(username, password)) {
            App.setRoot("VolunteerHome");
 

@@ -32,7 +32,7 @@ public class LoginController {
         String username = txt_username.getText();
         String password = txt_password.getText();
 
-        EmergencyReliefApplication app = new EmergencyReliefApplication();
+        EmergencyReliefApplication app = EmergencyReliefApplication.getInstance();
         if(app.login(username, password)) {
             App.role = app.getCurrentUser().getRole();
             if (App.role.equals("VOLUNTEER")) {

@@ -16,7 +16,8 @@
       styleClass="victim-home-root"
       stylesheets="@styles.css"
       xmlns="http://javafx.com/javafx/26"
-      xmlns:fx="http://javafx.com/fxml/1">
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.VictimHomeController">
 
     <children>
 
@@ -122,6 +123,7 @@
         <Button layoutX="14.0"
                 layoutY="299.0"
                 prefWidth="412.0"
+                onAction="#openCreateRequest"
                 prefHeight="72.0"
                 text="Request help now"
                 styleClass="request-help-button">
@@ -144,6 +146,7 @@
         <Button layoutX="17.0"
                 layoutY="421.0"
                 prefWidth="116.0"
+                onAction="#openShelters"
                 prefHeight="106.0"
                 styleClass="shelter-action">
 
@@ -169,6 +172,7 @@
         <Button layoutX="157.0"
                 layoutY="421.0"
                 prefWidth="116.0"
+                onAction="#markSafe"
                 prefHeight="106.0"
                 styleClass="safe-action">
 
@@ -193,6 +197,7 @@
         <!-- CALL VOLUNTEER BUTTON -->
         <Button layoutX="296.0"
                 layoutY="421.0"
+                onAction="#callVolunteer"
                 prefWidth="116.0"
                 prefHeight="106.0"
                 styleClass="call-action">
@@ -271,6 +276,7 @@
 
         <Button layoutX="31.0"
                 layoutY="636.0"
+                onAction="#openRequestDetails"
                 text="View details  →"
                 styleClass="view-details-button"/>
 
