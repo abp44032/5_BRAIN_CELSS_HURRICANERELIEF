@@ -4,14 +4,10 @@ import java.io.IOException;
 
 import com.model.EmergencyReliefApplication;
 
-import javafx.event.ActionEvent;
+import com.hurricane.App;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.stage.Stage;
+
 
 public class VictimHomeController {
 
@@ -22,20 +18,21 @@ public class VictimHomeController {
         app = EmergencyReliefApplication.getInstance();
     }
 
-    @FXML
-    private void openCreateRequest(ActionEvent event) throws IOException {
-        switchScene(event, "CreateReliefRequest.fxml");
+   @FXML
+    private void openCreateRequest() throws IOException {
+     App.setRoot("CreateReliefRequest");
     }
 
     @FXML
-    private void openShelters(ActionEvent event) throws IOException {
-        switchScene(event, "BrowseShelters.fxml");
+    private void openShelters() throws IOException {
+       App.setRoot("BrowseShelters");
     }
 
     @FXML
-    private void openRequestDetails(ActionEvent event) throws IOException {
-        switchScene(event, "ViewReliefRequest.fxml");
+    private void openRequestDetails() throws IOException {
+     App.setRoot("ViewReliefRequest");
     }
+
 
     @FXML
     private void markSafe() {
@@ -59,18 +56,4 @@ public class VictimHomeController {
         alert.showAndWait();
     }
 
-    private void switchScene(ActionEvent event, String screenName)
-            throws IOException {
-
-        Parent root = FXMLLoader.load(
-                getClass().getResource("/com/views/" + screenName)
-        );
-
-        Stage stage = (Stage) ((Node) event.getSource())
-                .getScene()
-                .getWindow();
-
-        stage.setScene(new Scene(root));
-        stage.show();
-    }
 }
