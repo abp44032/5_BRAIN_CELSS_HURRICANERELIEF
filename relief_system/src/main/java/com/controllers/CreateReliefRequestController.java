@@ -1,8 +1,13 @@
 package com.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
 
 public class CreateReliefRequestController {
 
@@ -13,6 +18,15 @@ public class CreateReliefRequestController {
     @FXML private ToggleButton lowUrgencyButton;
     @FXML private ToggleButton mediumUrgencyButton;
     @FXML private ToggleButton highUrgencyButton;
+
+    @FXML private Label peopleCountLabel;
+    @FXML private TextArea descriptionArea;
+    @FXML private TextField locationField;
+    @FXML private MenuButton assistanceTypeMenu;
+
+    private String selectedAssistanceType = "";
+    private String confirmedAddress = "";
+    private int peopleCount = 3;
 
     private final ToggleGroup severityGroup = new ToggleGroup();
     private final ToggleGroup urgencyGroup = new ToggleGroup();
@@ -37,17 +51,22 @@ public class CreateReliefRequestController {
 
     @FXML
     public void initialize() {
+
+        // Severity toggle group
         lowSeverityButton.setToggleGroup(severityGroup);
         mediumSeverityButton.setToggleGroup(severityGroup);
         highSeverityButton.setToggleGroup(severityGroup);
 
+        // Urgency toggle group
         lowUrgencyButton.setToggleGroup(urgencyGroup);
         mediumUrgencyButton.setToggleGroup(urgencyGroup);
         highUrgencyButton.setToggleGroup(urgencyGroup);
 
+        // Default selections
         mediumSeverityButton.setSelected(true);
         highUrgencyButton.setSelected(true);
 
+        // Update toggle styles when selections change
         severityGroup.selectedToggleProperty().addListener(
             (observable, oldValue, newValue) -> updateSeverityStyles()
         );
@@ -58,30 +77,63 @@ public class CreateReliefRequestController {
 
         updateSeverityStyles();
         updateUrgencyStyles();
+
+        updatePeopleCount();
     }
 
+    // Severity styling
     private void updateSeverityStyles() {
         lowSeverityButton.setStyle(
             lowSeverityButton.isSelected() ? selectedStyle : unselectedStyle
         );
+
         mediumSeverityButton.setStyle(
             mediumSeverityButton.isSelected() ? selectedStyle : unselectedStyle
         );
+
         highSeverityButton.setStyle(
             highSeverityButton.isSelected() ? selectedStyle : unselectedStyle
         );
     }
 
+    // Urgency styling
     private void updateUrgencyStyles() {
         lowUrgencyButton.setStyle(
             lowUrgencyButton.isSelected() ? selectedStyle : unselectedStyle
         );
+
         mediumUrgencyButton.setStyle(
             mediumUrgencyButton.isSelected() ? selectedStyle : unselectedStyle
         );
+
         highUrgencyButton.setStyle(
             highUrgencyButton.isSelected() ? selectedStyle : unselectedStyle
         );
+    }
+
+    // Increase number of people
+    @FXML
+    private void increasePeople() {
+        peopleCount++;
+        updatePeopleCount();
+    }
+
+    // Decrease number of people
+    @FXML
+    private void decreasePeople() {
+        if (peopleCount > 1) {
+            peopleCount--;
+            updatePeopleCount();
+        }
+    }
+
+    // Update the displayed number
+    private void updatePeopleCount() {
+        peopleCountLabel.setText(String.valueOf(peopleCount));
+    }
+
+    public int getPeopleCount() {
+        return peopleCount;
     }
 
     public String getSeverity() {
@@ -98,9 +150,47 @@ public class CreateReliefRequestController {
         return selected == null ? "" : selected.getText();
     }
 
-    @FXML
+   @FXML
     private void ChangeAddress() {
-        System.out.println("Change address clicked");
+        String enteredAddress = locationField.getText().trim();
+
+        if (enteredAddress.isEmpty()) {
+            System.out.println("Please enter an address.");
+            return;
+        }
+
+        confirmedAddress = enteredAddress;
+
+        System.out.println("Address confirmed: " + confirmedAddress);
+    }
+
+    @FXML
+    private void selectAssistanceType(javafx.event.ActionEvent event) {
+        MenuItem selectedItem = (MenuItem) event.getSource();
+
+        selectedAssistanceType = selectedItem.getText();
+
+        assistanceTypeMenu.setText(selectedAssistanceType);
+
+        assistanceTypeMenu.setStyle(
+            "-fx-border-color: #1E4D7B;" +
+            "-fx-border-width: 1.5;" +
+            "-fx-border-radius: 10;" +
+            "-fx-background-radius: 10;" +
+            "-fx-background-color: white;" +
+            "-fx-font-size: 15;" +
+            "-fx-alignment: CENTER_LEFT;" +
+            "-fx-padding: 0 15 0 15;" +
+            "-fx-text-fill: #333333;"
+        );
+    }
+
+    public String getAssistanceType() {
+        return selectedAssistanceType;
+    }
+
+    public String getAddress() {
+        return confirmedAddress;
     }
 
     @FXML
@@ -108,5 +198,8 @@ public class CreateReliefRequestController {
         System.out.println("Submit request clicked");
         System.out.println("Severity: " + getSeverity());
         System.out.println("Urgency: " + getUrgency());
+        System.out.println("People needing help: " + getPeopleCount());
+        System.out.println("Description: " + descriptionArea.getText());
+        System.out.println("Assistance Type: " + getAssistanceType());
     }
 }

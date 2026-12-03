@@ -36,6 +36,7 @@
             </clip>
 
             <children>
+
                 <ImageView fitWidth="440.0" fitHeight="153.0" preserveRatio="false">
                     <image>
                         <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
@@ -66,51 +67,56 @@
                     </image>
                 </ImageView>
 
-                <Label layoutX="20.0"
-                       layoutY="35.0"
+                <Label layoutX="17.0"
+                       layoutY="29.0"
                        prefWidth="400.0"
                        prefHeight="55.0"
                        text="Request help"
                        styleClass="create-header-title"/>
 
-                <Label layoutX="20.0"
-                       layoutY="83.0"
+                <Label layoutX="17.0"
+                       layoutY="78.0"
                        prefWidth="390.0"
                        prefHeight="30.0"
                        text="Volunteers nearby will see this"
                        styleClass="create-header-subtitle"/>
+
             </children>
         </Pane>
 
+        
         <!-- Assistance Type -->
         <Label layoutX="20.0"
-               layoutY="187.0"
-               text="What do you need?"
-               textFill="#0A2540">
+            layoutY="187.0"
+            text="What do you need?"
+            textFill="#0A2540">
             <font>
                 <Font name="Agency FB Bold" size="22.0"/>
             </font>
         </Label>
 
-        <MenuButton layoutX="18.0"
+        <MenuButton fx:id="assistanceTypeMenu"
+                    layoutX="18.0"
                     layoutY="216.0"
                     prefWidth="404.0"
                     prefHeight="45.0"
                     text="Select type of assistance"
                     style="-fx-border-color: #1E4D7B;
-                           -fx-border-width: 1.5;
-                           -fx-border-radius: 10;
-                           -fx-background-radius: 10;
-                           -fx-background-color: white;
-                           -fx-font-size: 15;
-                           -fx-alignment: CENTER_LEFT;
-                           -fx-padding: 0 15 0 15;
-                           -fx-text-fill: #777777;">
+                            -fx-border-width: 1.5;
+                            -fx-border-radius: 10;
+                            -fx-background-radius: 10;
+                            -fx-background-color: white;
+                            -fx-font-size: 15;
+                            -fx-alignment: CENTER_LEFT;
+                            -fx-padding: 0 15 0 15;
+                            -fx-text-fill: #777777;">
+
             <items>
-                <MenuItem text="Medical"/>
-                <MenuItem text="Fire Protection"/>
-                <MenuItem text="EMS"/>
+                <MenuItem text="Medical" onAction="#selectAssistanceType"/>
+                <MenuItem text="Fire Protection" onAction="#selectAssistanceType"/>
+                <MenuItem text="EMS" onAction="#selectAssistanceType"/>
             </items>
+
         </MenuButton>
 
         <!-- Severity -->
@@ -184,39 +190,58 @@
                       prefHeight="40.0"
                       text="High !"/>
 
+        
         <!-- Location -->
         <Label layoutX="20.0"
-               layoutY="448.0"
-               text="Where?"
-               textFill="#0A2540">
+            layoutY="448.0"
+            text="Where?"
+            textFill="#0A2540">
             <font>
                 <Font name="Agency FB Bold" size="23.0"/>
             </font>
         </Label>
 
-        <TextField layoutX="18.0"
-                   layoutY="478.0"
-                   prefWidth="404.0"
-                   prefHeight="45.0"
-                   editable="false"
-                   text="⌖  123 Assembly St, Columbia, SC"
-                   style="-fx-background-color: white;
-                          -fx-border-color: #1E4D7B;
-                          -fx-border-width: 1.5;
-                          -fx-border-radius: 10;
-                          -fx-background-radius: 10;
-                          -fx-font-size: 14;"/>
+        <!-- Address Field -->
+        <TextField fx:id="locationField"
+                layoutX="18.0"
+                layoutY="478.0"
+                prefWidth="404.0"
+                prefHeight="45.0"
+                promptText="Enter your address"
+                style="-fx-background-color: white;
+                        -fx-border-color: #1E4D7B;
+                        -fx-border-width: 1.5;
+                        -fx-border-radius: 10;
+                        -fx-background-radius: 10;
+                        -fx-font-size: 14;
+                        -fx-padding: 0 85 0 42;"/>
 
-        <Button layoutX="340.0"
-                layoutY="484.0"
+        <!-- Location Icon -->
+        <ImageView layoutX="32.0"
+                layoutY="491.0"
+                fitWidth="20.0"
+                fitHeight="20.0"
+                preserveRatio="true"
+                mouseTransparent="true">
+            <image>
+                <Image url="@images/clearlocation_on.png"/>
+            </image>
+        </ImageView>
+
+        <!-- Confirm Address -->
+        <Button layoutX="280.0"
+                layoutY="478.0"
+                prefWidth="200.0"
+                prefHeight="32.0"
                 text="Change"
                 onAction="#ChangeAddress"
                 style="-fx-background-color: transparent;
-                       -fx-text-fill: #0D3156;
-                       -fx-font-size: 14;
-                       -fx-font-weight: bold;"/>
+                    -fx-text-fill: #0D3156;
+                    -fx-font-size: 14;
+                    -fx-font-weight: bold;
+                    -fx-cursor: hand;"/>
 
-        <!-- People -->
+        <!-- People who need help -->
         <Label layoutX="20.0"
                layoutY="539.0"
                text="People who need help:"
@@ -226,26 +251,68 @@
             </font>
         </Label>
 
-        <Button layoutX="290.0"
-                layoutY="530.0"
-                prefWidth="42.0"
-                prefHeight="38.0"
-                text="−"/>
+        <!-- Minus -->
+        <Button layoutX="300.0"
+                layoutY="535.0"
+                minWidth="38.0"
+                prefWidth="38.0"
+                maxWidth="38.0"
+                minHeight="32.0"
+                prefHeight="32.0"
+                maxHeight="32.0"
+                text="−"
+                onAction="#decreasePeople"
+                style="-fx-background-color: white;
+                    -fx-text-fill: #1E4D7B;
+                    -fx-border-color: #1E4D7B;
+                    -fx-border-width: 1.5;
+                    -fx-border-radius: 20;
+                    -fx-background-radius: 20;
+                    -fx-font-size: 17px;
+                    -fx-font-weight: bold;
+                    -fx-padding: 0;
+                    -fx-min-width: 38px;
+                    -fx-max-width: 38px;
+                    -fx-min-height: 32px;
+                    -fx-max-height: 32px;"/>
 
-        <Label layoutX="357.0"
+        <!-- Number -->
+        <Label fx:id="peopleCountLabel"
+               layoutX="345.0"
                layoutY="535.0"
-               text="3"
+               prefWidth="28.0"
+               alignment="CENTER"
+               text="0"
                textFill="#0A2540">
             <font>
                 <Font name="Agency FB Bold" size="22.0"/>
             </font>
         </Label>
 
-        <Button layoutX="383.0"
-                layoutY="530.0"
-                prefWidth="40.0"
-                prefHeight="38.0"
-                text="+"/>
+        <!-- Plus -->
+        <Button layoutX="385.0"
+                layoutY="535.0"
+                minWidth="38.0"
+                prefWidth="38.0"
+                maxWidth="38.0"
+                minHeight="32.0"
+                prefHeight="32.0"
+                maxHeight="32.0"
+                text="+"
+                onAction="#increasePeople"
+                style="-fx-background-color: white;
+                    -fx-text-fill: #1E4D7B;
+                    -fx-border-color: #1E4D7B;
+                    -fx-border-width: 1.5;
+                    -fx-border-radius: 20;
+                    -fx-background-radius: 20;
+                    -fx-font-size: 17px;
+                    -fx-font-weight: bold;
+                    -fx-padding: 0;
+                    -fx-min-width: 38px;
+                    -fx-max-width: 38px;
+                    -fx-min-height: 32px;
+                    -fx-max-height: 32px;"/>
 
         <!-- Person and Pet Details -->
         <Button layoutX="18.0"
@@ -282,17 +349,14 @@
             </font>
         </Label>
 
-        <TextArea layoutX="18.0"
+        <TextArea fx:id="descriptionArea"
+                  layoutX="18.0"
                   layoutY="665.0"
                   prefWidth="404.0"
                   prefHeight="105.0"
                   promptText="Describe your situation so we can further assist you."
                   wrapText="true"
-                  style="-fx-border-color: #1E4D7B;
-                         -fx-border-radius: 10;
-                         -fx-border-width: 1.5;
-                         -fx-background-radius: 10;
-                         -fx-font-size: 14;"/>
+                  styleClass="description-area"/>
 
         <!-- Submit -->
         <Button layoutX="15.0"
@@ -318,3 +382,4 @@
 
     </children>
 </Pane>
+
