@@ -15,14 +15,13 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.layout.BorderPane?>
 
-<BorderPane prefHeight="956.0"
+<BorderPane fx:controller="com.controllers.VictimProfileController"
+            prefHeight="956.0"
             prefWidth="440.0"
             style="-fx-background-color: #F6F8FB;"
             stylesheets="@styles.css"
             xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.controllers.VictimProfileController">
-
+            xmlns:fx="http://javafx.com/fxml/1">
     <center>
         <ScrollPane fitToWidth="true"
                     fitToHeight="false"
@@ -327,12 +326,12 @@
                 prefWidth="318.0"
                 prefHeight="60.0"
                 text="Log Out"
+                onAction="#handleLogout"
                 style="-fx-background-color: transparent;
                        -fx-text-fill: #315F7C;
                        -fx-font-family: 'Agency FB';
                        -fx-font-size: 19;
                        -fx-font-weight: bold;"/>
-
         <!-- Bottom Navigation -->
                     </children>
                 </Pane>

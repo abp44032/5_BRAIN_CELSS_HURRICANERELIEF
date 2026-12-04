@@ -157,8 +157,7 @@ private void saveChanges() {
 }
 
     @FXML
-    private void logout() throws IOException {
-        app.logout();
-        App.setRoot("Welcome");
+    private void handleLogout() throws IOException {
+        App.logout();
     }
 }
