@@ -16,7 +16,8 @@
       style="-fx-background-color: #F6F8FB;"
       stylesheets="@styles.css"
       xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1">
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.VolunteerProfileController">
 
     <children>
 
@@ -341,6 +342,7 @@
                 prefWidth="336.0"
                 prefHeight="60.0"
                 text="Log out"
+                onAction="#handleLogout"
                 style="-fx-background-color: transparent;
                        -fx-text-fill: #315F7C;
                        -fx-font-family: 'Agency FB';
