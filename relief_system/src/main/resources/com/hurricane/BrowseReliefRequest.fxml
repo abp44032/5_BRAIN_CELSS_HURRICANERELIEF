@@ -7,202 +7,224 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.shape.Line?>
+
+<Pane prefHeight="956.0"
+      prefWidth="440.0"
+      styleClass="victim-home-root"
+      stylesheets="@styles.css"
+      xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1">
+
+    <children>
+
+        <!-- HURRICANE HEADER -->
+        <Pane layoutX="0.0"
+              layoutY="0.0"
+              prefWidth="440.0"
+              prefHeight="216.0">
+
+            <clip>
+                <Rectangle width="440.0" height="216.0"/>
+            </clip>
+
+            <children>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="153.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="147.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="141.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="136.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="130.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/hurricane%20image%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <Label layoutX="17.0"
+                       layoutY="29.0"
+                       prefWidth="410.0"
+                       prefHeight="55.0"
+                       text="Browse Relief Requests"
+                       style="-fx-font-family: 'Georgia'; -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+                <Label layoutX="17.0"
+                       layoutY="78.0"
+                       prefWidth="390.0"
+                       prefHeight="30.0"
+                       text="Find nearby people that need help"
+                       style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-text-fill: white;"/>
+
+            </children>
+        </Pane>
+        <!-- END HEADER -->
 
 
-<BorderPane prefWidth="440.0"
-            prefHeight="956.0"
-            xmlns="http://javafx.com/javafx/25"
-            xmlns:fx="http://javafx.com/fxml/1">
+        <!-- OPEN REQUESTS HEADING -->
+        <Label layoutX="27.0"
+               layoutY="215.0"
+               text="Open Requests (2)"
+               style="-fx-font-family: 'System'; -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-    <center>
-        <ScrollPane fitToWidth="true"
-                    fitToHeight="false">
-                  <content>
-                <Pane prefHeight="981.0" prefWidth="442.0">
-                    <children>
-            <Label layoutX="11.0" layoutY="14.0" prefHeight="99.0" prefWidth="420.0" text="Browse Relief Requests">
-               <font>
-                  <Font name="Agency FB Bold" size="46.0" />
-               </font>
-            </Label>
-            <Label layoutX="20.0" layoutY="142.0" prefHeight="31.0" prefWidth="387.0" text="Open Requests (#)">
-               <font>
-                  <Font name="Agency FB Bold" size="25.0" />
-               </font>
-            </Label>
-            <TextArea layoutX="21.0" layoutY="183.0" prefHeight="120.0" prefWidth="405.0" />
-            <Label layoutX="27.0" layoutY="197.0" text="Severity">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Line endX="305.0" layoutX="121.0" layoutY="225.0" startX="-100.0" />
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a2d2ff" height="22.0" layoutX="295.0" layoutY="197.0" stroke="BLACK" strokeType="INSIDE" width="123.0" />
-            <Label layoutX="331.0" layoutY="197.0" text="Available">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="27.0" layoutY="235.0" text="Victim Name">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Button layoutX="25.0" layoutY="264.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="133.0" text="View Details">
-               <font>
-                  <Font name="Agency FB Bold" size="18.0" />
-               </font>
-            </Button>
-            <Label layoutX="108.0" layoutY="197.0" text="Urgency">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="90.0" layoutY="197.0" prefHeight="22.0" prefWidth="0.0" text="|">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="330.0" layoutY="235.0" text="Victim Address">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="297.0" layoutY="270.0" text="# people">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="378.0" layoutY="270.0" text="# pets">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="360.0" layoutY="270.0" prefHeight="22.0" prefWidth="0.0" text="|">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <TextArea layoutX="21.0" layoutY="311.0" prefHeight="120.0" prefWidth="405.0" />
-            <Label layoutX="27.0" layoutY="325.0" text="Severity">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Line endX="305.0" layoutX="121.0" layoutY="353.0" startX="-100.0" />
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a2d2ff" height="22.0" layoutX="295.0" layoutY="325.0" stroke="BLACK" strokeType="INSIDE" width="123.0" />
-            <Label layoutX="331.0" layoutY="325.0" text="Available">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="27.0" layoutY="363.0" text="Victim Name">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Button layoutX="25.0" layoutY="392.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="133.0" text="View Details">
-               <font>
-                  <Font name="Agency FB Bold" size="18.0" />
-               </font>
-            </Button>
-            <Label layoutX="108.0" layoutY="325.0" text="Urgency">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="90.0" layoutY="325.0" prefHeight="22.0" prefWidth="0.0" text="|">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="330.0" layoutY="363.0" text="Victim Address">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="297.0" layoutY="398.0" text="# people">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="378.0" layoutY="398.0" text="# pets">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="360.0" layoutY="398.0" prefHeight="22.0" prefWidth="0.0" text="|">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <TextArea layoutX="21.0" layoutY="439.0" prefHeight="120.0" prefWidth="405.0" />
-            <Label layoutX="27.0" layoutY="453.0" text="Severity">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Line endX="305.0" layoutX="121.0" layoutY="481.0" startX="-100.0" />
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a2d2ff" height="22.0" layoutX="295.0" layoutY="453.0" stroke="BLACK" strokeType="INSIDE" width="123.0" />
-            <Label layoutX="331.0" layoutY="453.0" text="Available">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="27.0" layoutY="491.0" text="Victim Name">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Button layoutX="25.0" layoutY="520.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="133.0" text="View Details">
-               <font>
-                  <Font name="Agency FB Bold" size="18.0" />
-               </font>
-            </Button>
-            <Label layoutX="108.0" layoutY="453.0" text="Urgency">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="90.0" layoutY="453.0" prefHeight="22.0" prefWidth="0.0" text="|">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="330.0" layoutY="491.0" text="Victim Address">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="297.0" layoutY="526.0" text="# people">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="378.0" layoutY="526.0" text="# pets">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="360.0" layoutY="526.0" prefHeight="22.0" prefWidth="0.0" text="|">
-               <font>
-                  <Font name="Agency FB" size="18.0" />
-               </font>
-            </Label>
-                    </children>
-                </Pane>
-            </content>
-        </ScrollPane>
-    </center>
 
-    <bottom>
-        <fx:include source="NavBar.fxml"/>
-    </bottom>
+        <!-- REQUEST CARD 1 -->
+        <Rectangle layoutX="27.0"
+                   layoutY="262.0"
+                   width="370.0"
+                   height="113.0"
+                   arcWidth="20.0"
+                   arcHeight="20.0"
+                   fill="WHITE"
+                   stroke="#E0E4E8">
+            <effect>
+                <DropShadow offsetY="3.0"
+                            radius="5.0"
+                            color="#40000000"/>
+            </effect>
+        </Rectangle>
 
-</BorderPane>
+        <!-- MEDICAL ICON -->
+        <Circle layoutX="47.0"
+                layoutY="284.0"
+                radius="15.0"
+                fill="#C90000"/>
+
+        <Label layoutX="39.0"
+               layoutY="266.0"
+               prefWidth="20.0"
+               prefHeight="28.0"
+               text="+"
+               style="-fx-font-family: 'System'; -fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+        <!-- VICTIM NAME -->
+        <Label layoutX="72.0"
+               layoutY="271.0"
+               text="James Smith"
+               style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+
+        <!-- HIGH URGENCY -->
+        <Rectangle layoutX="322.0"
+                   layoutY="273.0"
+                   width="56.0"
+                   height="18.0"
+                   arcWidth="16.0"
+                   arcHeight="16.0"
+                   fill="#E9C1C5"
+                   stroke="#C9A5AA"/>
+
+        <Label layoutX="337.0"
+               layoutY="274.0"
+               text="High"
+               style="-fx-font-family: 'System'; -fx-font-size: 10px; -fx-text-fill: #633B42;"/>
+
+        <!-- REQUEST DESCRIPTION -->
+        <Label layoutX="49.0"
+               layoutY="312.0"
+               text="In need of medical assistance"
+               style="-fx-font-family: 'System'; -fx-font-size: 13px; -fx-text-fill: #0A2540;"/>
+
+        <!-- DISTANCE AND ADDRESS -->
+        <Label layoutX="49.0"
+               layoutY="337.0"
+               text="0.8 miles away - 123 Maple St, Columbia, SC"
+               style="-fx-font-family: 'System'; -fx-font-size: 11px; -fx-text-fill: #34495E;"/>
+
+
+        <!-- REQUEST CARD 2 -->
+        <Rectangle layoutX="27.0"
+                   layoutY="389.0"
+                   width="370.0"
+                   height="115.0"
+                   arcWidth="20.0"
+                   arcHeight="20.0"
+                   fill="WHITE"
+                   stroke="#E0E4E8">
+            <effect>
+                <DropShadow offsetY="3.0"
+                            radius="5.0"
+                            color="#40000000"/>
+            </effect>
+        </Rectangle>
+
+        <!-- SHELTER ICON -->
+        <Circle layoutX="48.0"
+                layoutY="410.0"
+                radius="15.0"
+                fill="#111111"/>
+
+        <Label layoutX="39.0"
+               layoutY="393.0"
+               prefWidth="25.0"
+               prefHeight="29.0"
+               text="⌂"
+               style="-fx-font-family: 'System'; -fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+        <!-- VICTIM NAME -->
+        <Label layoutX="72.0"
+               layoutY="399.0"
+               text="John Doe"
+               style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+
+        <!-- LOW URGENCY -->
+        <Rectangle layoutX="322.0"
+                   layoutY="402.0"
+                   width="56.0"
+                   height="18.0"
+                   arcWidth="16.0"
+                   arcHeight="16.0"
+                   fill="#D7E8D0"
+                   stroke="#A5B99D"/>
+
+        <Label layoutX="337.0"
+               layoutY="403.0"
+               text="Low"
+               style="-fx-font-family: 'System'; -fx-font-size: 10px; -fx-text-fill: #31513A;"/>
+
+        <!-- REQUEST DESCRIPTION -->
+        <Label layoutX="49.0"
+               layoutY="440.0"
+               text="Needs temporary shelter (2)"
+               style="-fx-font-family: 'System'; -fx-font-size: 13px; -fx-text-fill: #0A2540;"/>
+
+        <!-- DISTANCE AND ADDRESS -->
+        <Label layoutX="49.0"
+               layoutY="465.0"
+               text="1.5 miles away - 123 Bluff Rd, Columbia, SC"
+               style="-fx-font-family: 'System'; -fx-font-size: 11px; -fx-text-fill: #34495E;"/>
+
+
+        <!-- BOTTOM NAVIGATION -->
+        <fx:include layoutX="0.0"
+                    layoutY="860.0"
+                    source="NavBar.fxml"/>
+
+    </children>
+</Pane>
