@@ -10,6 +10,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.TextField?>
 
 <Pane prefHeight="956.0"
       prefWidth="440.0"
@@ -98,7 +99,8 @@
                 radius="24.0"
                 fill="#0A2540"/>
 
-        <Label layoutX="73.0"
+        <Label fx:id="initialsLabel"
+               layoutX="73.0"
                layoutY="242.0"
                prefWidth="30.0"
                text="BD"
@@ -108,7 +110,8 @@
             </font>
         </Label>
 
-        <Label layoutX="121.0"
+        <Label fx:id="profileNameLabel"
+               layoutX="121.0"
                layoutY="225.0"
                text="Ben Daniels"
                textFill="#0A2540">
@@ -117,7 +120,8 @@
             </font>
         </Label>
 
-        <Label layoutX="121.0"
+        <Label fx:id="usernameLabel"
+               layoutX="121.0"
                layoutY="255.0"
                text="username"
                textFill="#0A2540">
@@ -156,11 +160,17 @@
             <font><Font name="Agency FB Bold" size="15.0"/></font>
         </Label>
 
-        <Label layoutX="165.0" layoutY="399.0"
-               text="Ben Daniels"
-               textFill="#34495E">
-            <font><Font name="Agency FB" size="15.0"/></font>
-        </Label>
+        <TextField fx:id="fullNameField"
+           layoutX="165.0"
+           layoutY="389.0"
+           prefWidth="195.0"
+           prefHeight="43.0"
+           style="-fx-background-color: transparent;
+                  -fx-border-color: transparent;
+                  -fx-background-insets: 0;
+                  -fx-padding: 0;
+                  -fx-font-size: 12px;
+                  -fx-text-fill: #34495E;"/>
 
         <Label layoutX="371.0" layoutY="399.0"
                text="Edit"
@@ -188,11 +198,17 @@
             <font><Font name="Agency FB Bold" size="15.0"/></font>
         </Label>
 
-        <Label layoutX="165.0" layoutY="454.0"
-               text="ben2026@example.com"
-               textFill="#34495E">
-            <font><Font name="Agency FB" size="15.0"/></font>
-        </Label>
+        <TextField fx:id="emailField"
+           layoutX="165.0"
+           layoutY="444.0"
+           prefWidth="195.0"
+           prefHeight="43.0"
+           style="-fx-background-color: transparent;
+                  -fx-border-color: transparent;
+                  -fx-background-insets: 0;
+                  -fx-padding: 0;
+                  -fx-font-size: 12px;
+                  -fx-text-fill: #34495E;"/>
 
         <Label layoutX="371.0" layoutY="454.0"
                text="Edit"
@@ -215,16 +231,21 @@
         </ImageView>
 
         <Label layoutX="82.0" layoutY="509.0"
-               text="Address"
-               textFill="#0A2540">
+                text="Address"
+                textFill="#0A2540">
             <font><Font name="Agency FB Bold" size="15.0"/></font>
         </Label>
-
-        <Label layoutX="165.0" layoutY="509.0"
-               text="123 Main St, Columbia, SC"
-               textFill="#34495E">
-            <font><Font name="Agency FB" size="14.0"/></font>
-        </Label>
+        <TextField fx:id="addressField"
+           layoutX="165.0"
+           layoutY="499.0"
+           prefWidth="195.0"
+           prefHeight="43.0"
+           style="-fx-background-color: transparent;
+                  -fx-border-color: transparent;
+                  -fx-background-insets: 0;
+                  -fx-padding: 0;
+                  -fx-font-size: 12px;
+                  -fx-text-fill: #34495E;"/>
 
         <Label layoutX="371.0" layoutY="509.0"
                text="Edit"
