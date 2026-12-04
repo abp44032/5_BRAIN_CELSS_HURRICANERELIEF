@@ -12,6 +12,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.Group?>
 
 <BorderPane prefHeight="956.0"
             prefWidth="440.0"
@@ -74,344 +75,364 @@
                        text="Your Request"
                        styleClass="create-header-title"/>
 
-                <Label layoutX="17.0"
-                       layoutY="78.0"
-                       prefWidth="400.0"
-                       prefHeight="28.0"
-                       text="Medical  ·  Medium severity  ·  Urgency High"
-                       styleClass="create-header-subtitle"/>
+                <Label fx:id="requestSummaryLabel"
+                        layoutX="17.0"
+                        layoutY="78.0"
+                        prefWidth="400.0"
+                        prefHeight="28.0"
+                        text="Medical  ·  Medium severity  ·  Urgency High"
+                        styleClass="create-header-subtitle"/>
 
             </children>
         </Pane>
 
+        <Label fx:id="noRequestLabel"
+            layoutX="17.0"
+            layoutY="170.0"
+            prefWidth="405.0"
+            wrapText="true"
+            visible="false"
+            text="You have no active requests. Tap the + button below to create one."
+            styleClass="active-request-message"/>
+
         <!-- STATUS -->
+        <Group fx:id="requestContent">
+            <Label layoutX="17.0"
+                layoutY="163.0"
+                text="Status"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB Bold" size="23.0"/>
+                </font>
+            </Label>
 
-        <Label layoutX="17.0"
-               layoutY="163.0"
-               text="Status"
-               textFill="#0A2540">
-            <font>
-                <Font name="Agency FB Bold" size="23.0"/>
-            </font>
-        </Label>
+            <Rectangle layoutX="17.0"
+                    layoutY="190.0"
+                    width="404.0"
+                    height="158.0"
+                    arcWidth="22.0"
+                    arcHeight="22.0"
+                    fill="WHITE"
+                    stroke="#D5DDE5"/>
 
-        <Rectangle layoutX="17.0"
-                   layoutY="190.0"
-                   width="404.0"
-                   height="158.0"
-                   arcWidth="22.0"
-                   arcHeight="22.0"
-                   fill="WHITE"
-                   stroke="#D5DDE5"/>
-
-       
         
-        <!-- STATUS TIMELINE -->
+            
+            <!-- STATUS TIMELINE -->
 
-        <!-- White Timeline Card -->
-        <Rectangle layoutX="18.0"
-                layoutY="190.0"
-                width="404.0"
-                height="165.0"
-                arcWidth="20.0"
-                arcHeight="20.0"
-                fill="WHITE"
-                stroke="#D9E0E5"
-                strokeWidth="1.2"/>
+            <!-- White Timeline Card -->
+            <Rectangle layoutX="18.0"
+                    layoutY="190.0"
+                    width="404.0"
+                    height="165.0"
+                    arcWidth="20.0"
+                    arcHeight="20.0"
+                    fill="WHITE"
+                    stroke="#D9E0E5"
+                    strokeWidth="1.2"/>
 
-        <!-- Connecting Lines -->
-        <Line fx:id="receivedAcceptedLine"
-            startX="0.0"
-            startY="0.0"
-            endX="0.0"
-            endY="16.0"
-            layoutX="40.0"
-            layoutY="221.0"
-            stroke="#8FB5D8"
-            strokeWidth="3.0"/>
-
-        <Line fx:id="acceptedProgressLine"
-            startX="0.0"
-            startY="0.0"
-            endX="0.0"
-            endY="16.0"
-            layoutX="40.0"
-            layoutY="261.0"
-            stroke="#8FB5D8"
-            strokeWidth="3.0"/>
-
-        <Line fx:id="progressCompletedLine"
-            startX="0.0"
-            startY="0.0"
-            endX="0.0"
-            endY="16.0"
-            layoutX="40.0"
-            layoutY="301.0"
-            stroke="#8FB5D8"
-            strokeWidth="3.0"/>
-
-        <!-- Status Circles -->
-
-        <!-- Received -->
-        <Circle fx:id="receivedCircle"
+            <!-- Connecting Lines -->
+            <Line fx:id="receivedAcceptedLine"
+                startX="0.0"
+                startY="0.0"
+                endX="0.0"
+                endY="16.0"
                 layoutX="40.0"
-                layoutY="209.0"
-                radius="12.0"
-                fill="#0A3555"
-                stroke="#0A3555"/>
-
-        <!-- Accepted -->
-        <Circle fx:id="acceptedCircle"
-                layoutX="40.0"
-                layoutY="249.0"
-                radius="12.0"
-                fill="#0A3555"
-                stroke="#0A3555"/>
-
-        <!-- In Progress -->
-        <Circle fx:id="progressCircle"
-                layoutX="40.0"
-                layoutY="289.0"
-                radius="12.0"
-                fill="#5486BA"
-                stroke="#5486BA"/>
-
-        <!-- Completed -->
-        <Circle fx:id="completedCircle"
-                layoutX="40.0"
-                layoutY="329.0"
-                radius="12.0"
-                fill="WHITE"
+                layoutY="221.0"
                 stroke="#8FB5D8"
-                strokeWidth="1.2"/>
+                strokeWidth="3.0"/>
 
-        <!-- Status Labels -->
+            <Line fx:id="acceptedProgressLine"
+                startX="0.0"
+                startY="0.0"
+                endX="0.0"
+                endY="16.0"
+                layoutX="40.0"
+                layoutY="261.0"
+                stroke="#8FB5D8"
+                strokeWidth="3.0"/>
 
-        <Label fx:id="receivedLabel"
-            layoutX="69.0"
-            layoutY="197.0"
-            text="Received"
-            textFill="#0A2540">
-            <font>
-                <Font name="Agency FB Bold" size="18.0"/>
-            </font>
-        </Label>
+            <Line fx:id="progressCompletedLine"
+                startX="0.0"
+                startY="0.0"
+                endX="0.0"
+                endY="16.0"
+                layoutX="40.0"
+                layoutY="301.0"
+                stroke="#8FB5D8"
+                strokeWidth="3.0"/>
 
-        <Label fx:id="acceptedLabel"
-            layoutX="69.0"
-            layoutY="237.0"
-            text="Accepted by a Volunteer"
-            textFill="#0A2540">
-            <font>
-                <Font name="Agency FB Bold" size="18.0"/>
-            </font>
-        </Label>
+            <!-- Status Circles -->
 
-        <Label fx:id="progressLabel"
-            layoutX="69.0"
-            layoutY="277.0"
-            text="In Progress"
-            textFill="#0A2540">
-            <font>
-                <Font name="Agency FB Bold" size="18.0"/>
-            </font>
-        </Label>
+            <!-- Received -->
+            <Circle fx:id="receivedCircle"
+                    layoutX="40.0"
+                    layoutY="209.0"
+                    radius="12.0"
+                    fill="#0A3555"
+                    stroke="#0A3555"/>
 
-        <Label fx:id="completedLabel"
-            layoutX="69.0"
-            layoutY="317.0"
-            text="Completed"
-            textFill="#8FB5D8">
-            <font>
-                <Font name="Agency FB Bold" size="18.0"/>
-            </font>
-        </Label>
+            <!-- Accepted -->
+            <Circle fx:id="acceptedCircle"
+                    layoutX="40.0"
+                    layoutY="249.0"
+                    radius="12.0"
+                    fill="#0A3555"
+                    stroke="#0A3555"/>
 
-        <!-- Timestamps -->
+            <!-- In Progress -->
+            <Circle fx:id="progressCircle"
+                    layoutX="40.0"
+                    layoutY="289.0"
+                    radius="12.0"
+                    fill="#5486BA"
+                    stroke="#5486BA"/>
 
-        <Label layoutX="340.0"
-            layoutY="197.0"
-            text="9:02 AM"
-            textFill="#0A2540">
-            <font>
-                <Font name="Agency FB Bold" size="16.0"/>
-            </font>
-        </Label>
+            <!-- Completed -->
+            <Circle fx:id="completedCircle"
+                    layoutX="40.0"
+                    layoutY="329.0"
+                    radius="12.0"
+                    fill="WHITE"
+                    stroke="#8FB5D8"
+                    strokeWidth="1.2"/>
 
-        <Label layoutX="340.0"
-            layoutY="237.0"
-            text="9:15 AM"
-            textFill="#0A2540">
-            <font>
-                <Font name="Agency FB Bold" size="16.0"/>
-            </font>
-        </Label>
+            <!-- Status Labels -->
 
-        <Label layoutX="315.0"
-            layoutY="277.0"
-            text="ETA: 10 min"
-            textFill="#0A2540">
-            <font>
-                <Font name="Agency FB Bold" size="16.0"/>
-            </font>
-        </Label>
+            <Label fx:id="receivedLabel"
+                layoutX="69.0"
+                layoutY="197.0"
+                text="Received"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB Bold" size="18.0"/>
+                </font>
+            </Label>
 
-        <!-- VOLUNTEER MAP -->
+            <Label fx:id="acceptedLabel"
+                layoutX="69.0"
+                layoutY="237.0"
+                text="Accepted by a Volunteer"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB Bold" size="18.0"/>
+                </font>
+            </Label>
 
-        <Label layoutX="20.0"
-               layoutY="363.0"
-               text="Ben is on the way"
-               textFill="#0A2540">
-            <font>
-                <Font name="Agency FB Bold" size="22.0"/>
-            </font>
-        </Label>
+            <Label fx:id="progressLabel"
+                layoutX="69.0"
+                layoutY="277.0"
+                text="In Progress"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB Bold" size="18.0"/>
+                </font>
+            </Label>
 
-        <WebView fx:id="webView"
-                 layoutX="18.0"
-                 layoutY="393.0"
-                 prefWidth="404.0"
-                 prefHeight="145.0"/>
-        <!-- REQUEST DETAILS -->
+            <Label fx:id="completedLabel"
+                layoutX="69.0"
+                layoutY="317.0"
+                text="Completed"
+                textFill="#8FB5D8">
+                <font>
+                    <Font name="Agency FB Bold" size="18.0"/>
+                </font>
+            </Label>
 
-        <Label layoutX="20.0"
-               layoutY="542.0"
-               text="Request Details"
-               textFill="#0A2540">
-            <font>
-                <Font name="Agency FB Bold" size="22.0"/>
-            </font>
-        </Label>
+            <!-- Timestamps -->
 
-        <Rectangle layoutX="18.0"
-                   layoutY="570.0"
-                   width="404.0"
-                   height="170.0"
-                   arcWidth="18.0"
-                   arcHeight="18.0"
-                   fill="WHITE"
-                   stroke="#D5DDE5"/>
+            <Label layoutX="340.0"
+                layoutY="197.0"
+                text="9:02 AM"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB Bold" size="16.0"/>
+                </font>
+            </Label>
 
-        <!-- PEOPLE DETAILS -->
+            <Label layoutX="340.0"
+                layoutY="237.0"
+                text="9:15 AM"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB Bold" size="16.0"/>
+                </font>
+            </Label>
 
-        <Label layoutX="27.0"
-               layoutY="575.0"
-               text="People Needing Assistance"
-               textFill="#8B9AA8">
-            <font>
-                <Font name="Agency FB" size="13.0"/>
-            </font>
-        </Label>
+            <Label layoutX="315.0"
+                layoutY="277.0"
+                text="ETA: 10 min"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB Bold" size="16.0"/>
+                </font>
+            </Label>
 
-        <Label layoutX="27.0"
-               layoutY="591.0"
-               text="3 people  ·  no pets"
-               textFill="#0A2540">
-            <font>
-                <Font name="Agency FB" size="16.0"/>
-            </font>
-        </Label>
+            <!-- VOLUNTEER MAP -->
 
-        <Line startX="0.0"
-              startY="0.0"
-              endX="386.0"
-              endY="0.0"
-              layoutX="27.0"
-              layoutY="615.0"
-              stroke="#AAB5C0"/>
+            <Label fx:id="mapTitleLabel" 
+                layoutX="20.0"
+                layoutY="363.0"
+                text="Ben is on the way"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB Bold" size="22.0"/>
+                </font>
+            </Label>
 
-        <!-- LOCATION DETAILS -->
+            <WebView fx:id="webView"
+                    layoutX="18.0"
+                    layoutY="393.0"
+                    prefWidth="404.0"
+                    prefHeight="145.0"/>
+            <!-- REQUEST DETAILS -->
 
-        <Label layoutX="27.0"
-               layoutY="618.0"
-               text="Location"
-               textFill="#8B9AA8">
-            <font>
-                <Font name="Agency FB" size="13.0"/>
-            </font>
-        </Label>
+            <Label layoutX="20.0"
+                layoutY="542.0"
+                text="Request Details"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB Bold" size="22.0"/>
+                </font>
+            </Label>
 
-        <Label layoutX="27.0"
-               layoutY="634.0"
-               text="123 Assembly St, Columbia SC"
-               textFill="#0A2540">
-            <font>
-                <Font name="Agency FB" size="16.0"/>
-            </font>
-        </Label>
+            <Rectangle layoutX="18.0"
+                    layoutY="570.0"
+                    width="404.0"
+                    height="215.0"
+                    arcWidth="18.0"
+                    arcHeight="18.0"
+                    fill="WHITE"
+                    stroke="#D5DDE5"/>
 
-        <Line startX="0.0"
-              startY="0.0"
-              endX="386.0"
-              endY="0.0"
-              layoutX="27.0"
-              layoutY="658.0"
-              stroke="#AAB5C0"/>
+            <!-- PEOPLE DETAILS -->
 
-        <!-- ASSISTANCE DETAILS -->
+            <Label layoutX="27.0"
+                layoutY="575.0"
+                text="People Needing Assistance"
+                textFill="#8B9AA8">
+                <font>
+                    <Font name="Agency FB" size="13.0"/>
+                </font>
+            </Label>
 
-        <Label layoutX="27.0"
-               layoutY="661.0"
-               text="Assistance Needed and Additional Information"
-               textFill="#8B9AA8">
-            <font>
-                <Font name="Agency FB" size="13.0"/>
-            </font>
-        </Label>
+            <Label fx:id="peopleLabel" 
+                layoutX="27.0"
+                layoutY="591.0"
+                text="3 people  ·  no pets"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB" size="16.0"/>
+                </font>
+            </Label>
 
-        <Label layoutX="27.0"
-               layoutY="677.0"
-               text="Need medication, road is flooded"
-               textFill="#0A2540">
-            <font>
-                <Font name="Agency FB" size="16.0"/>
-            </font>
-        </Label>
+            <Line startX="0.0"
+                startY="0.0"
+                endX="386.0"
+                endY="0.0"
+                layoutX="27.0"
+                layoutY="615.0"
+                stroke="#AAB5C0"/>
 
-        <Line startX="0.0"
-              startY="0.0"
-              endX="386.0"
-              endY="0.0"
-              layoutX="27.0"
-              layoutY="701.0"
-              stroke="#AAB5C0"/>
+            <!-- LOCATION DETAILS -->
 
-        <!-- VOLUNTEER UPDATE -->
+            <Label layoutX="27.0"
+                layoutY="618.0"
+                text="Location"
+                textFill="#8B9AA8">
+                <font>
+                    <Font name="Agency FB" size="13.0"/>
+                </font>
+            </Label>
 
-        <Label layoutX="27.0"
-               layoutY="703.0"
-               text="Volunteer Update"
-               textFill="#8B9AA8">
-            <font>
-                <Font name="Agency FB" size="13.0"/>
-            </font>
-        </Label>
+            <Label fx:id="locationLabel" 
+                layoutX="27.0"
+                layoutY="634.0"
+                text="123 Assembly St, Columbia SC"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB" size="16.0"/>
+                </font>
+            </Label>
 
-        <Label layoutX="27.0"
-               layoutY="717.0"
-               text="Ben2026: On my way. Please bring ID."
-               textFill="#0A2540">
-            <font>
-                <Font name="Agency FB" size="15.0"/>
-            </font>
-        </Label>
+            <Line startX="0.0"
+                startY="0.0"
+                endX="386.0"
+                endY="0.0"
+                layoutX="27.0"
+                layoutY="658.0"
+                stroke="#AAB5C0"/>
 
-        <!-- ADD COMMENT -->
+            <!-- ASSISTANCE DETAILS -->
 
-        <Button layoutX="15.0"
-                layoutY="790.0"
-                prefWidth="410.0"
-                prefHeight="55.0"
-                mnemonicParsing="false"
-                text="Add a Comment"
-                style="-fx-background-color: #5486BA;
-                       -fx-background-radius: 16;
-                       -fx-border-color: #1E4D7B;
-                       -fx-border-radius: 16;
-                       -fx-text-fill: #0A2540;
-                       -fx-font-size: 19;
-                       -fx-font-family: 'Agency FB';
-                       -fx-font-weight: bold;"/>
+            <Label layoutX="27.0"
+                layoutY="661.0"
+                text="Assistance Needed and Additional Information"
+                textFill="#8B9AA8">
+                <font>
+                    <Font name="Agency FB" size="13.0"/>
+                </font>
+            </Label>
+
+            <Label fx:id="descriptionLabel" 
+                layoutX="27.0"
+                layoutY="677.0"
+                prefWidth="386.0"
+                prefHeight="62.0"
+                wrapText="true"
+                alignment="TOP_LEFT"
+                text="Need medication, road is flooded"
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB" size="16.0"/>
+                </font>
+            </Label>
+
+            <Line startX="0.0"
+                startY="0.0"
+                endX="386.0"
+                endY="0.0"
+                layoutX="27.0"
+                layoutY="742.0"
+                stroke="#AAB5C0"/>
+
+            <!-- VOLUNTEER UPDATE -->
+
+            <Label layoutX="27.0"
+                layoutY="745.0"
+                text="Volunteer Update"
+                textFill="#8B9AA8">
+                <font>
+                    <Font name="Agency FB" size="13.0"/>
+                </font>
+            </Label>
+
+            <Label fx:id="volunteerUpdateLabel" 
+                layoutX="27.0"
+                layoutY="760.0"
+                text="Ben2026: On my way. Please bring ID."
+                textFill="#0A2540">
+                <font>
+                    <Font name="Agency FB" size="15.0"/>
+                </font>
+            </Label>
+
+            <!-- ADD COMMENT -->
+
+            <Button layoutX="15.0"
+                    layoutY="800.0"
+                    prefWidth="410.0"
+                    prefHeight="55.0"
+                    mnemonicParsing="false"
+                    text="Add a Comment"
+                    style="-fx-background-color: #5486BA;
+                        -fx-background-radius: 16;
+                        -fx-border-color: #1E4D7B;
+                        -fx-border-radius: 16;
+                        -fx-text-fill: #0A2540;
+                        -fx-font-size: 19;
+                        -fx-font-family: 'Agency FB';
+                        -fx-font-weight: bold;"/>
+        </Group>
 
                 <!-- BOTTOM NAVIGATION -->
     </children>

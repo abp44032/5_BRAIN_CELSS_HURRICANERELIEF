@@ -15,7 +15,10 @@ public class ReliefRequestList {
      * Private constructor to prevent instantiation from outside the class.
      */
     public ReliefRequestList() {
-        requests = new ArrayList<>();
+        requests = DataLoader.getReliefRequests();
+        if (requests == null) {
+            requests = new ArrayList<>();
+        }
     }
 
     /**

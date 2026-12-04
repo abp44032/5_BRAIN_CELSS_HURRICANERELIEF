@@ -8,16 +8,20 @@ import com.location.Coordinates;
 import com.location.DrivingRoute;
 import com.location.MapLocation;
 import com.location.MapTools;
+import com.model.EmergencyReliefApplication;
+import com.model.Location;
+import com.model.ReliefRequest;
 
 import javafx.animation.PauseTransition;
 import javafx.concurrent.Task;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
-import javafx.scene.web.WebView;
+import javafx.scene.Group;
+import javafx.scene.control.Label;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
-import javafx.scene.paint.Color;
-import javafx.scene.control.Label;
+import javafx.scene.web.WebView;
 import javafx.util.Duration;
 
 public class ViewReliefRequestController {
@@ -50,17 +54,77 @@ public class ViewReliefRequestController {
     private final Color CURRENT_COLOR = Color.web("#5486BA");
     private final Color WAITING_COLOR = Color.web("#8FB5D8");
 
+    // Request Details
+    @FXML private Label requestSummaryLabel;
+    @FXML private Label noRequestLabel;
+    @FXML private Group requestContent;
+    @FXML private Label mapTitleLabel;
+    @FXML private Label peopleLabel;
+    @FXML private Label locationLabel;
+    @FXML private Label descriptionLabel;
+    @FXML private Label volunteerUpdateLabel;
     
     @FXML
     private void initialize() {
 
-        Address userAddress = new Address(
+        /* Address userAddress = new Address(
                 "1 Vendue Range",
                 "Charleston",
                 "SC",
                 "29401"
+        ); */
+
+        ReliefRequest request = EmergencyReliefApplication.getInstance().getActiveRequest();
+        if(request == null) {
+            requestSummaryLabel.setText("No active request");
+            requestContent.setVisible(false);
+            noRequestLabel.setVisible(true);
+            return;
+        }
+
+        // Header (Medical, High severity, Urgency Critical)
+        requestSummaryLabel.setText(
+            formatEnum(request.getType().toString())
+            + "  ·  " + formatEnum(request.getSeverity().toString()) + " severity"
+            + "  ·  Urgency " + formatEnum(request.getUrgency().toString())
         );
 
+        // Timeline
+        updateStatus(request.getStatus().toString());
+
+        // People and pets
+        int people = request.getTotalPeople();
+        String peopleText = people == 1 ? "1 person" : people + " people";
+        int pets = request.getPets().size();
+        if(pets > 0) {
+            peopleText += "  ·  " + (pets == 1 ? "1 pet" : pets + " pets");
+        }
+        peopleLabel.setText(peopleText);
+        
+        // Location
+        Location location = request.getLocation();
+        locationLabel.setText(location == null ? "No location given" : formatLocation(location));
+
+        // Description, including any person/pet notes
+        String description = request.getDescription() == null ? "" : request.getDescription();
+        descriptionLabel.setText(description.replace("\n\n", "\n"));
+
+        // Volunteer info
+        String volunteer = request.getAcceptedBy();
+        boolean accepted = volunteer != null && !volunteer.isBlank();
+
+        mapTitleLabel.setText(accepted ? volunteer + " is on the way" : "Your location");
+
+        if (!request.getComments().isEmpty()) {
+            ArrayList<String> comments = request.getComments();
+            volunteerUpdateLabel.setText(comments.get(comments.size() - 1));
+        } else if (accepted) {
+            volunteerUpdateLabel.setText(volunteer + " accepted your request.");
+        } else {
+            volunteerUpdateLabel.setText("No volunteer has accepted your request yet.");
+        }
+
+        // Map
         webView.getEngine().getLoadWorker().stateProperty().addListener(
                 (observable, oldState, newState) -> {
                     if (newState == Worker.State.SUCCEEDED) {
@@ -77,11 +141,39 @@ public class ViewReliefRequestController {
                 }
         );
 
-        showAddressOnMap(userAddress);
+        //showAddressOnMap(userAddress);
 
+        if (location != null && location.getAddress() != null && !location.getAddress().isBlank()) {
+            showAddressOnMap(new Address(
+                    location.getAddress(),
+                    location.getCity() == null ? "" : location.getCity(),
+                    location.getState() == null ? "" : location.getState(),
+                    location.getZip() == null ? "" : location.getZip()
+            ));
+        }
     }
 
-        /**
+    // Turns enum names like "FIRE_PROTECTION" into "Fire protection"
+    private String formatEnum(String value) {
+        String text = value.replace("_", " ").toLowerCase();
+        return text.substring(0, 1).toUpperCase() + text.substring(1);
+    }
+
+    // Joins the non-empty parts of a location, e.g. "123 Main St, Columbia, SC"
+    private String formatLocation(Location location) {
+        String[] parts = {
+            location.getAddress(), location.getCity(), location.getState(), location.getZip()
+        };
+        String text = "";
+        for (String part : parts) {
+            if (part != null && !part.isBlank()) {
+                text += text.isEmpty() ? part : ", " + part;
+            }
+        }
+        return text.isEmpty() ? "No location given" : text;
+    }
+
+    /**
      * Shows a single address on the map
      * @param address The address to show
      */
@@ -278,6 +370,7 @@ public class ViewReliefRequestController {
                 break;
 
             case "ACCEPTED":
+            case "ASSIGNED":
                 currentStage = 1;
                 break;
 

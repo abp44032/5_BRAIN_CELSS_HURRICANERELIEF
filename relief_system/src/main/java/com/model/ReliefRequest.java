@@ -20,6 +20,7 @@ public class ReliefRequest {
     private String contactInformation;
     private String acceptedBy;
     private UUID assignedShelterId;
+    private String createdBy;
 
     /**
      * Constructs a new ReliefRequest with the specified details.
@@ -157,6 +158,22 @@ public class ReliefRequest {
      */
     public void setContactInformation(String contactInformation) {
         this.contactInformation = contactInformation;
+    }
+
+    /**
+     * Returns the username of the user who created the current request
+     * @return creator's username; null for older requests
+     */
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    /**
+     * Sets the username of the user who created the current request
+     * @param createdBy the creator's username
+     */
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
     }
 
     public UUID getAssignedShelterId() {

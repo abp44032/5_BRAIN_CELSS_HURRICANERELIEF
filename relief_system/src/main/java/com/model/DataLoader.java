@@ -232,6 +232,7 @@ public class DataLoader extends DataConstants {
                 );
 
                 request.setAcceptedBy(acceptedBy);
+                request.setCreatedBy((String) requestJSON.get("createdBy"));
                 String assignedShelterId = (String) requestJSON.get("assignedShelterId");
 
                 if (assignedShelterId != null) {

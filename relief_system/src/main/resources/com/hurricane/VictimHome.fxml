@@ -11,6 +11,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.Group?>
 
 <AnchorPane prefHeight="956.0"
             prefWidth="440.0"
@@ -227,59 +228,76 @@
                text="Your active request"
                styleClass="dashboard-heading"/>
 
-        <Rectangle layoutX="17.0"
-                   layoutY="574.0"
-                   width="405.0"
-                   height="102.0"
-                   arcWidth="20.0"
-                   arcHeight="20.0"
-                   fill="WHITE"
-                   stroke="#D5DDE5"
-                   styleClass="active-request-card">
-            <effect>
-                <DropShadow offsetY="3.0"
-                            radius="6.0"
-                            color="#40000000"/>
-            </effect>
-        </Rectangle>
+        <!-- Shown only when the user has an active request -->
+        <Group fx:id="activeRequestCard">
+            <Rectangle layoutX="17.0"
+                    layoutY="574.0"
+                    width="405.0"
+                    height="102.0"
+                    arcWidth="20.0"
+                    arcHeight="20.0"
+                    fill="WHITE"
+                    stroke="#D5DDE5"
+                    styleClass="active-request-card">
+                <effect>
+                    <DropShadow offsetY="3.0"
+                                radius="6.0"
+                                color="#40000000"/>
+                </effect>
+            </Rectangle>
 
-        <Label layoutX="29.0"
-               layoutY="587.0"
-               text="Medical · High!"
-               styleClass="active-request-title"/>
+            <Label fx:id="requestTitleLabel"
+                    layoutX="29.0"
+                    layoutY="587.0"
+                    text="Medical · High!"
+                    styleClass="active-request-title"/>
 
-        <Rectangle layoutX="324.0"
-                   layoutY="581.0"
-                   width="84.0"
-                   height="31.0"
-                   arcWidth="16.0"
-                   arcHeight="16.0"
-                   styleClass="accepted-pill"/>
+            <Rectangle layoutX="324.0"
+                    layoutY="581.0"
+                    width="84.0"
+                    height="31.0"
+                    arcWidth="16.0"
+                    arcHeight="16.0"
+                    styleClass="accepted-pill"/>
 
-        <Label layoutX="336.0"
-               layoutY="589.0"
-               text="Accepted"
-               styleClass="accepted-text"/>
+            <Label fx:id="requestStatusLabel"
+                    layoutX="336.0"
+                    layoutY="589.0"
+                    text="Accepted"
+                    styleClass="accepted-text"/>
 
-        <Line startX="17.0"
-              startY="0.0"
-              endX="421.0"
-              endY="0.0"
-              layoutX="0.0"
-              layoutY="616.0"
-              stroke="#AAB5C0"/>
+            <Line startX="17.0"
+                    startY="0.0"
+                    endX="421.0"
+                    endY="0.0"
+                    layoutX="0.0"
+                    layoutY="616.0"
+                    stroke="#AAB5C0"/>
 
-        <Label layoutX="29.0"
-               layoutY="621.0"
-               prefWidth="330.0"
-               text="Ben is on the way, about 10 minutes."
-               styleClass="active-request-message"/>
+            <Label fx:id="requestMessageLabel"
+                    layoutX="29.0"
+                    layoutY="621.0"
+                    prefWidth="330.0"
+                    text="Ben is on the way, about 10 minutes."
+                    styleClass="active-request-message"/>
 
-        <Button layoutX="31.0"
-                layoutY="636.0"
-                onAction="#openRequestDetails"
-                text="View details  →"
-                styleClass="view-details-button"/>
+            <Button layoutX="31.0"
+                    layoutY="636.0"
+                    onAction="#openRequestDetails"
+                    text="View details  →"
+                    styleClass="view-details-button"/>
+        </Group>
+
+        <!-- Shown instead of the card when there is no active request -->
+        <Label fx:id="noRequestLabel"
+                    layoutX="17.0"
+                    layoutY="580.0"
+                    prefWidth="405.0"
+                    wrapText="true"
+                    visible="false"
+                    text="You have no active requests. Tap &quot;Request help now&quot; to create one."
+                    styleClass="active-request-message"/>
+
 
         <!-- BOTTOM NAVIGATION -->
         <fx:include source="NavBar.fxml"

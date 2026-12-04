@@ -228,6 +228,25 @@ public class EmergencyReliefApplication {
     }
 
     /**
+     * Returns the user's most recent request that is not completed or cancelled
+     * @return the active request or null if there is none
+     */
+    public ReliefRequest getActiveRequest() {
+        if (currentUser == null) {
+            return null;
+        }
+
+        ArrayList<ReliefRequest> requests = ReliefRequestList.getInstance().getRequests();
+        for (int i = requests.size() - 1; i >= 0; i--) {
+            ReliefRequest request = requests.get(i);
+            if (request != null && !request.isResolved() && currentUser.getUsername().equalsIgnoreCase(request.getCreatedBy())) {
+                return request;
+            }
+        }
+        return null;
+    }
+
+    /**
      * Submits a new relief request to the system,
      * Adds the request to the request list and saves it.
      * @param request the relief request being submitted
@@ -238,6 +257,9 @@ public class EmergencyReliefApplication {
             return;
         }
 
+        if (currentUser != null) {
+            request.setCreatedBy(currentUser.getUsername());
+        }
         ReliefRequestList.getInstance().addRequest(request);
 
         boolean saved = DataWriter.saveReliefRequests();
