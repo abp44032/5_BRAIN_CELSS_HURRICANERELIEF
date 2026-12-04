@@ -16,7 +16,8 @@
             style="-fx-background-color: #F6F8FB;"
             stylesheets="@styles.css"
             xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1">
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.BrowseSheltersController">
 
     <center>
         <Pane prefHeight="860.0"
@@ -72,7 +73,7 @@
                           -fx-padding: 0 16 0 16;"/>
 
         <!-- FILTERS -->
-        <Button fx:id="allFilter"
+        <Button fx:id="allButton" onAction="#selectAll"
                 layoutX="22.0" layoutY="226.0"
                 prefWidth="88.0" prefHeight="38.0"
                 text="All"
@@ -84,7 +85,7 @@
                        -fx-font-weight: bold;
                        -fx-text-fill: white;"/>
 
-        <Button fx:id="medicalFilter"
+        <Button fx:id="medicalButton" onAction="#selectMedical"
                 layoutX="118.0" layoutY="226.0"
                 prefWidth="100.0" prefHeight="38.0"
                 text="Medical"
@@ -96,7 +97,7 @@
                        -fx-font-weight: bold;
                        -fx-text-fill: #0A2540;"/>
 
-        <Button fx:id="petsFilter"
+        <Button fx:id="petsButton" onAction="#selectPets"
                 layoutX="224.0" layoutY="226.0"
                 prefWidth="78.0" prefHeight="38.0"
                 text="Pets"
@@ -108,10 +109,10 @@
                        -fx-font-weight: bold;
                        -fx-text-fill: #0A2540;"/>
 
-        <Button fx:id="familyFilter"
+        <Button fx:id="accessibleButton" onAction="#selectAccessible"
                 layoutX="306.0" layoutY="226.0"
                 prefWidth="112.0" prefHeight="38.0"
-                text="Family"
+                text="Accessible"
                 style="-fx-background-color: white;
                        -fx-background-radius: 20;
                        -fx-border-color: #1E4D7B;
@@ -121,7 +122,8 @@
                        -fx-text-fill: #0A2540;"/>
 
         <!-- SCROLLABLE SHELTER LIST -->
-        <ScrollPane layoutX="12.0" layoutY="280.0"
+        <ScrollPane fx:id="shelterScrollPane"
+                    layoutX="12.0" layoutY="280.0"
                     prefWidth="416.0" prefHeight="550.0"
                     fitToWidth="true"
                     hbarPolicy="NEVER"
@@ -131,7 +133,7 @@
                            -fx-border-color: transparent;">
 
             <content>
-                <VBox spacing="14.0"
+                <VBox fx:id="shelterList" spacing="14.0"
                       prefWidth="400.0"
                       style="-fx-background-color: transparent;
                              -fx-padding: 5 5 12 5;">
