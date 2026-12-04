@@ -7,8 +7,10 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.layout.AnchorPane?>
 
-<Pane prefHeight="956.0"
+
+<AnchorPane prefHeight="956.0"
       prefWidth="440.0"
       styleClass="victim-home-root"
       stylesheets="@styles.css"
@@ -222,9 +224,10 @@
 
 
         <!-- BOTTOM NAVIGATION -->
-        <fx:include layoutX="0.0"
-                    layoutY="860.0"
-                    source="NavBar.fxml"/>
+       <fx:include source="NavBar.fxml"
+            AnchorPane.bottomAnchor="0.0"
+            AnchorPane.leftAnchor="0.0"
+            AnchorPane.rightAnchor="0.0"/>
 
     </children>
-</Pane>
+</AnchorPane>

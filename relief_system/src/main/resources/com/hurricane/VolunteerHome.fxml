@@ -9,8 +9,10 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.shape.Line?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.ScrollPane?>
 
-<Pane prefHeight="956.0"
+<AnchorPane prefHeight="956.0"
       prefWidth="440.0"
       styleClass="victim-home-root"
       stylesheets="@styles.css"
@@ -18,7 +20,16 @@
       xmlns:fx="http://javafx.com/fxml/1">
 
     <children>
-
+       <ScrollPane fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.leftAnchor="0.0"
+            AnchorPane.rightAnchor="0.0"
+            AnchorPane.bottomAnchor="90.0">
+    <content>
+        <Pane prefWidth="440.0" prefHeight="950.0">
+            <children>
         <!-- HURRICANE HEADER -->
         <Pane layoutX="0.0"
               layoutY="0.0"
@@ -390,12 +401,15 @@
                </VBox>
             </graphic>
          </Button>
-
-        <!-- BOTTOM NAVIGATION -->
-        <fx:include layoutX="0.0"
-                    layoutY="860.0"
-                    source="NavBar.fxml"/>
-
+       </children>
+       </Pane>
+              </content>
+       </ScrollPane>
+       <!-- BOTTOM NAVIGATION -->
+        <fx:include source="NavBar.fxml"
+            AnchorPane.bottomAnchor="0.0"
+            AnchorPane.leftAnchor="0.0"
+            AnchorPane.rightAnchor="0.0"/>
     </children>
-</Pane>
+</AnchorPane>
 

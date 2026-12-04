@@ -10,16 +10,28 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.ScrollPane?>
 
-<Pane prefHeight="956.0"
+<AnchorPane prefHeight="956.0"
       prefWidth="440.0"
+      fx:controller="com.controllers.VolunteerProfileController"
       style="-fx-background-color: #F6F8FB;"
       stylesheets="@styles.css"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1">
 
     <children>
-
+    <ScrollPane fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.leftAnchor="0.0"
+            AnchorPane.rightAnchor="0.0"
+            AnchorPane.bottomAnchor="90.0">
+    <content>
+        <Pane prefWidth="440.0" prefHeight="950.0">
+            <children>
         <!-- HURRICANE HEADER -->
         <Pane layoutX="0.0"
               layoutY="0.0"
@@ -341,16 +353,23 @@
                 prefWidth="336.0"
                 prefHeight="60.0"
                 text="Log out"
+                onAction="#handleLogout"
                 style="-fx-background-color: transparent;
-                       -fx-text-fill: #315F7C;
-                       -fx-font-family: 'Agency FB';
-                       -fx-font-size: 19;
-                       -fx-font-weight: bold;"/>
+                    -fx-text-fill: #315F7C;
+                    -fx-font-family: 'Agency FB';
+                    -fx-font-size: 19;
+                    -fx-font-weight: bold;"/>
 
-        <!-- BOTTOM NAVIGATION -->
-        <fx:include layoutX="0.0"
-                    layoutY="860.0"
-                    source="NavBar.fxml"/>
 
+                </children>
+            </Pane>
+        </content>
+    </ScrollPane>
+
+    <!-- BOTTOM NAVIGATION -->
+    <fx:include source="NavBar.fxml"
+        AnchorPane.bottomAnchor="0.0"
+        AnchorPane.leftAnchor="0.0"
+        AnchorPane.rightAnchor="0.0"/>
     </children>
-</Pane>
+</AnchorPane>

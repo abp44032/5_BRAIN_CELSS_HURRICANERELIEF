@@ -8,6 +8,6 @@ public class VolunteerProfileController {
 
     @FXML
     private void handleLogout() throws IOException {
-        App.logout();
+        App.setRoot("Welcome");
     }
 }
