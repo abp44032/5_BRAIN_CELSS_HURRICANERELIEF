@@ -13,6 +13,9 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.shape.Rectangle;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -257,6 +260,33 @@ public class BrowseSheltersController {
 
     // Create an individual shelter card
 
+    private String getShelterImage(String name) {
+    switch (name) {
+        case "Columbia Community Shelter":
+            return "columbiacommunity.png";
+        case "Downtown Emergency Shelter":
+            return "downtownemergency.png";
+        case "Charleston Family Relief Shelter":
+            return "charlestonfamily.png";
+        case "Charleston Community Support Center":
+            return "charlestoncommunity.png";
+        case "North Charleston Relief Shelter":
+            return "northcharleston.png";
+        case "Summerville Emergency Shelter":
+            return "summervilleemergency.png";
+        case "Beaufort Community Shelter":
+            return "beaufortcommunity.png";
+        case "Myrtle Beach Relief Center":
+            return "myrtlebeach.png";
+        case "Florence Emergency Shelter":
+            return "florenceemergency.png";
+        case "Sumter Family Shelter":
+            return "sumterfamily.png";
+        default:
+            return null;
+        }
+    }
+
     private HBox createShelterCard(Shelter shelter) {
 
         HBox card = new HBox(8);
@@ -282,6 +312,29 @@ public class BrowseSheltersController {
             "-fx-border-color: #AABCCC;" +
             "-fx-border-radius: 13;"
         );
+        String imageName = getShelterImage(shelter.name);
+
+        if (imageName != null) {
+            var imageUrl = getClass().getResource(
+                "/com/hurricane/images/" + imageName
+        );
+
+        if (imageUrl != null) {
+            Image image = new Image(imageUrl.toExternalForm());
+            ImageView imageView = new ImageView(image);
+
+            imageView.setFitWidth(100);
+            imageView.setFitHeight(125);
+            imageView.setPreserveRatio(false);
+
+            Rectangle clip = new Rectangle(100, 125);
+            clip.setArcWidth(26);
+            clip.setArcHeight(26);
+            imageView.setClip(clip);
+
+            imagePlaceholder.getChildren().add(imageView);
+            }
+        }
 
         // Shelter information
         VBox information = new VBox(2);
