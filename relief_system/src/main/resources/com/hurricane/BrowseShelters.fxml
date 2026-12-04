@@ -145,11 +145,13 @@
                                 <Rectangle width="390" height="145"
                                            arcWidth="22" arcHeight="22"
                                            fill="WHITE" stroke="#D5DDE5"/>
-                                <Rectangle layoutX="9" layoutY="10"
-                                           width="92" height="125"
-                                           arcWidth="14" arcHeight="14"
-                                           fill="#DCEAF4" stroke="#AABCCC"/>
-
+                                <ImageView layoutX="9" layoutY="10" fitWidth="92" fitHeight="125"
+                                        preserveRatio="false" smooth="true">
+                                    <image><Image url="@images/columbiacommunity.png"/></image>
+                                    <clip>
+                                        <Rectangle width="92" height="125" arcWidth="14" arcHeight="14"/>
+                                    </clip>
+                                </ImageView>
                                 <Label layoutX="112" layoutY="10" prefWidth="240"
                                        text="Columbia Community Shelter"
                                        wrapText="true"
@@ -180,8 +182,13 @@
                         <Pane prefWidth="390" prefHeight="145" minHeight="145" maxHeight="145">
                             <children>
                                 <Rectangle width="390" height="145" arcWidth="22" arcHeight="22" fill="WHITE" stroke="#D5DDE5"/>
-                                <Rectangle layoutX="9" layoutY="10" width="92" height="125" arcWidth="14" arcHeight="14" fill="#DCEAF4" stroke="#AABCCC"/>
-
+                                <ImageView layoutX="9" layoutY="10" fitWidth="92" fitHeight="125"
+                                        preserveRatio="false" smooth="true">
+                                    <image><Image url="@images/downtownemergency.png"/></image>
+                                    <clip>
+                                        <Rectangle width="92" height="125" arcWidth="14" arcHeight="14"/>
+                                    </clip>
+                                </ImageView>
                                 <Label layoutX="112" layoutY="10" prefWidth="300" text="Downtown Emergency Shelter" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="34" prefWidth="250" text="456 Elm St, Columbia, SC 29201" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="72" text="Capacity: 150" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
@@ -197,8 +204,13 @@
                         <Pane prefWidth="390" prefHeight="145" minHeight="145" maxHeight="145">
                             <children>
                                 <Rectangle width="390" height="145" arcWidth="22" arcHeight="22" fill="WHITE" stroke="#D5DDE5"/>
-                                <Rectangle layoutX="9" layoutY="10" width="92" height="125" arcWidth="14" arcHeight="14" fill="#DCEAF4" stroke="#AABCCC"/>
-
+                                <ImageView layoutX="9" layoutY="10" fitWidth="92" fitHeight="125"
+                                        preserveRatio="false" smooth="true">
+                                    <image><Image url="@images/charlestonfamily.png"/></image>
+                                    <clip>
+                                        <Rectangle width="92" height="125" arcWidth="14" arcHeight="14"/>
+                                    </clip>
+                                </ImageView>
                                 <Label layoutX="112" layoutY="10" prefWidth="300" text="Charleston Family Relief Shelter" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="34" prefWidth="245" text="100 Harbor View Dr, Charleston, SC 29401" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="72" text="Capacity: 120" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
@@ -217,8 +229,13 @@
                         <Pane prefWidth="390" prefHeight="145" minHeight="145" maxHeight="145">
                             <children>
                                 <Rectangle width="390" height="145" arcWidth="22" arcHeight="22" fill="WHITE" stroke="#D5DDE5"/>
-                                <Rectangle layoutX="9" layoutY="10" width="92" height="125" arcWidth="14" arcHeight="14" fill="#DCEAF4" stroke="#AABCCC"/>
-
+                                <ImageView layoutX="9" layoutY="10" fitWidth="92" fitHeight="125"
+                                        preserveRatio="false" smooth="true">
+                                    <image><Image url="@images/charlestoncommunity.png"/></image>
+                                    <clip>
+                                        <Rectangle width="92" height="125" arcWidth="14" arcHeight="14"/>
+                                    </clip>
+                                </ImageView>
                                 <Label layoutX="112" layoutY="10" prefWidth="300" text="Charleston Community Support Center" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="34" prefWidth="245" text="200 Kingfisher Ave, Charleston, SC 29403" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="72" text="Capacity: 80" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
@@ -235,8 +252,13 @@
                         <Pane prefWidth="390" prefHeight="145" minHeight="145" maxHeight="145">
                             <children>
                                 <Rectangle width="390" height="145" arcWidth="22" arcHeight="22" fill="WHITE" stroke="#D5DDE5"/>
-                                <Rectangle layoutX="9" layoutY="10" width="92" height="125" arcWidth="14" arcHeight="14" fill="#DCEAF4" stroke="#AABCCC"/>
-
+                                <ImageView layoutX="9" layoutY="10" fitWidth="92" fitHeight="125"
+                                        preserveRatio="false" smooth="true">
+                                    <image><Image url="@images/northcharleston.png"/></image>
+                                    <clip>
+                                        <Rectangle width="92" height="125" arcWidth="14" arcHeight="14"/>
+                                    </clip>
+                                </ImageView>
                                 <Label layoutX="112" layoutY="10" prefWidth="300" text="North Charleston Relief Shelter" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="34" prefWidth="245" text="300 Cooper River Rd, North Charleston, SC 29405" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="72" text="Capacity: 90" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
@@ -254,8 +276,13 @@
                         <Pane prefWidth="390" prefHeight="145" minHeight="145" maxHeight="145">
                             <children>
                                 <Rectangle width="390" height="145" arcWidth="22" arcHeight="22" fill="WHITE" stroke="#D5DDE5"/>
-                                <Rectangle layoutX="9" layoutY="10" width="92" height="125" arcWidth="14" arcHeight="14" fill="#DCEAF4" stroke="#AABCCC"/>
-
+                                <ImageView layoutX="9" layoutY="10" fitWidth="92" fitHeight="125"
+                                        preserveRatio="false" smooth="true">
+                                    <image><Image url="@images/summervilleemergency.png"/></image>
+                                    <clip>
+                                        <Rectangle width="92" height="125" arcWidth="14" arcHeight="14"/>
+                                    </clip>
+                                </ImageView>
                                 <Label layoutX="112" layoutY="10" prefWidth="300" text="Summerville Emergency Shelter" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="34" prefWidth="245" text="400 Oak Grove Rd, Summerville, SC 29483" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="72" text="Capacity: 100" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
@@ -272,8 +299,13 @@
                         <Pane prefWidth="390" prefHeight="145" minHeight="145" maxHeight="145">
                             <children>
                                 <Rectangle width="390" height="145" arcWidth="22" arcHeight="22" fill="WHITE" stroke="#D5DDE5"/>
-                                <Rectangle layoutX="9" layoutY="10" width="92" height="125" arcWidth="14" arcHeight="14" fill="#DCEAF4" stroke="#AABCCC"/>
-
+                                <ImageView layoutX="9" layoutY="10" fitWidth="92" fitHeight="125"
+                                        preserveRatio="false" smooth="true">
+                                    <image><Image url="@images/beaufortcommunity.png"/></image>
+                                    <clip>
+                                        <Rectangle width="92" height="125" arcWidth="14" arcHeight="14"/>
+                                    </clip>
+                                </ImageView>
                                 <Label layoutX="112" layoutY="10" prefWidth="240" text="Beaufort Community Shelter" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="34" prefWidth="245" text="500 Broad River Rd, Beaufort, SC 29902" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="72" text="Capacity: 75" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
@@ -291,8 +323,13 @@
                         <Pane prefWidth="390" prefHeight="145" minHeight="145" maxHeight="145">
                             <children>
                                 <Rectangle width="390" height="145" arcWidth="22" arcHeight="22" fill="WHITE" stroke="#D5DDE5"/>
-                                <Rectangle layoutX="9" layoutY="10" width="92" height="125" arcWidth="14" arcHeight="14" fill="#DCEAF4" stroke="#AABCCC"/>
-
+                                <ImageView layoutX="9" layoutY="10" fitWidth="92" fitHeight="125"
+                                        preserveRatio="false" smooth="true">
+                                    <image><Image url="@images/myrtlebeach.png"/></image>
+                                    <clip>
+                                        <Rectangle width="92" height="125" arcWidth="14" arcHeight="14"/>
+                                    </clip>
+                                </ImageView>
                                 <Label layoutX="112" layoutY="10" prefWidth="240" text="Myrtle Beach Relief Center" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="34" prefWidth="245" text="600 Coastal Way, Myrtle Beach, SC 29577" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="72" text="Capacity: 110" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
@@ -309,8 +346,13 @@
                         <Pane prefWidth="390" prefHeight="145" minHeight="145" maxHeight="145">
                             <children>
                                 <Rectangle width="390" height="145" arcWidth="22" arcHeight="22" fill="WHITE" stroke="#D5DDE5"/>
-                                <Rectangle layoutX="9" layoutY="10" width="92" height="125" arcWidth="14" arcHeight="14" fill="#DCEAF4" stroke="#AABCCC"/>
-
+                                <ImageView layoutX="9" layoutY="10" fitWidth="92" fitHeight="125"
+                                        preserveRatio="false" smooth="true">
+                                    <image><Image url="@images/florenceemergency.png"/></image>
+                                    <clip>
+                                        <Rectangle width="92" height="125" arcWidth="14" arcHeight="14"/>
+                                    </clip>
+                                </ImageView>
                                 <Label layoutX="112" layoutY="10" prefWidth="240" text="Florence Emergency Shelter" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="34" prefWidth="245" text="700 Palmetto Park Dr, Florence, SC 29501" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="72" text="Capacity: 100" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
@@ -327,8 +369,13 @@
                         <Pane prefWidth="390" prefHeight="145" minHeight="145" maxHeight="145">
                             <children>
                                 <Rectangle width="390" height="145" arcWidth="22" arcHeight="22" fill="WHITE" stroke="#D5DDE5"/>
-                                <Rectangle layoutX="9" layoutY="10" width="92" height="125" arcWidth="14" arcHeight="14" fill="#DCEAF4" stroke="#AABCCC"/>
-
+                                <ImageView layoutX="9" layoutY="10" fitWidth="92" fitHeight="125"
+                                        preserveRatio="false" smooth="true">
+                                    <image><Image url="@images/sumterfamily.png"/></image>
+                                    <clip>
+                                        <Rectangle width="92" height="125" arcWidth="14" arcHeight="14"/>
+                                    </clip>
+                                </ImageView>
                                 <Label layoutX="112" layoutY="10" prefWidth="240" text="Sumter Family Shelter" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="34" prefWidth="245" text="800 Magnolia St, Sumter, SC 29150" wrapText="true" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>
                                 <Label layoutX="112" layoutY="72" text="Capacity: 85" style="-fx-font-family: 'System'; -fx-font-size: 16px; -fx-text-fill: #0A2540;"/>

@@ -4,11 +4,14 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Alert;
+import javafx.scene.control.TextInputDialog;
+import com.model.Location;
+import java.util.Optional;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import com.hurricane.App;
 import com.model.EmergencyReliefApplication;
-import com.model.UserList;
 import com.model.User;
 
 public class CreateAccountController {
@@ -40,6 +43,40 @@ public class CreateAccountController {
     private Label lbl_error;
 
     private String selectedRole;
+
+    @FXML
+    private Label locationStatusLabel;
+
+    private Location selectedLocation;
+
+    @FXML
+    private void enterAddressManually() {
+    TextInputDialog dialog = new TextInputDialog();
+    dialog.setTitle("Enter Address");
+    dialog.setHeaderText("Where are you located?");
+    dialog.setContentText("Address:");
+
+    Optional<String> result = dialog.showAndWait();
+
+    if (result.isPresent() && !result.get().trim().isEmpty()) {
+        String address = result.get().trim();
+
+        selectedLocation = new Location(address, "", "", "");
+        locationStatusLabel.setText("Location selected: " + address);
+    }
+}
+
+    @FXML
+    private void useCurrentLocation() {
+    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+    alert.setTitle("Current Location");
+    alert.setHeaderText(null);
+    alert.setContentText(
+            "Current GPS location is not available on this desktop version. "
+            + "Please use Enter Address Manually."
+    );
+    alert.showAndWait();
+}
 
     @FXML
     private void pickVictim() {
@@ -88,7 +125,18 @@ public class CreateAccountController {
         }
 
         EmergencyReliefApplication app = EmergencyReliefApplication.getInstance();
-        User user = app.createAccount(firstName, lastName, username, password, email, selectedRole);
+       User user = app.createAccount(
+        firstName,
+        lastName,
+        username,
+        password,
+        email,
+        selectedRole,
+        null,
+        selectedLocation,
+        selectedLocation != null
+);
+
         if (user == null) {
             lbl_error.setText("That username is already taken");
             return;

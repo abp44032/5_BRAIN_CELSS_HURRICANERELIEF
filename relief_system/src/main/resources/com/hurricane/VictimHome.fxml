@@ -158,7 +158,7 @@
                                 fitHeight="52.0"
                                 preserveRatio="true">
                             <image>
-                                <Image url="@images/whitelocation_on.png"/>
+                                <Image url="@images/location_on.png"/>
                             </image>
                         </ImageView>
 

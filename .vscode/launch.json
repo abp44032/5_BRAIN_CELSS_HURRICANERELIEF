@@ -16,5 +16,5 @@
         "projectName": "relief_system",
         "envFile": "${workspaceFolder}/.env"
     }
-]
+  ]
 }
