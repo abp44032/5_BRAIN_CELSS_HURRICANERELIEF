@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -194,12 +195,12 @@ public class BrowseSheltersController {
     private void updateFilterAppearance() {
 
         Button[] buttons = {
-            allButton, openButton, medicalButton,
+            allButton, medicalButton,
             petsButton, accessibleButton
         };
 
         String[] names = {
-            "All", "Open", "Medical", "Pets", "Accessible"
+            "All", "Medical", "Pets", "Accessible"
         };
 
         for (int i = 0; i < buttons.length; i++) {
@@ -258,7 +259,7 @@ public class BrowseSheltersController {
 
     private HBox createShelterCard(Shelter shelter) {
 
-        HBox card = new HBox(12);
+        HBox card = new HBox(8);
         card.setAlignment(Pos.CENTER_LEFT);
         card.setPadding(new Insets(9));
         card.setPrefWidth(404);
@@ -291,7 +292,7 @@ public class BrowseSheltersController {
         name.setWrapText(true);
         name.setStyle(
             "-fx-font-family: 'Agency FB';" +
-            "-fx-font-size: 19;" +
+            "-fx-font-size: 16;" +
             "-fx-font-weight: bold;" +
             "-fx-text-fill: #0A2540;"
         );
@@ -303,7 +304,7 @@ public class BrowseSheltersController {
         address.setWrapText(true);
         address.setStyle(
             "-fx-font-family: 'Agency FB';" +
-            "-fx-font-size: 15;" +
+            "-fx-font-size: 13;" +
             "-fx-text-fill: #0A2540;"
         );
 
@@ -329,12 +330,16 @@ public class BrowseSheltersController {
         );
 
         // Accommodation tags
-        HBox tags = new HBox(7);
+        FlowPane tags = new FlowPane();
+        tags.setHgap(5);
+        tags.setVgap(4);
         tags.setAlignment(Pos.CENTER_LEFT);
 
         for (String accommodation : shelter.accommodations) {
 
-            Button tag = new Button(accommodation);
+            Label tag = new Label(accommodation);
+            tag.setMinWidth(Region.USE_PREF_SIZE);
+            tag.setPadding(new Insets(2, 8, 2, 8));
             tag.setStyle(
                 "-fx-background-color: #DCE4EB;" +
                 "-fx-background-radius: 16;" +
