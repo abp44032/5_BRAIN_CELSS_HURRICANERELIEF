@@ -187,10 +187,15 @@
         <Button layoutX="15.0" layoutY="790.0" mnemonicParsing="false" onAction="#submitRequest" prefHeight="55.0" prefWidth="410.0" style="-fx-background-color: #5486BA;                        -fx-border-color: #1E4D7B;                        -fx-background-radius: 15;                        -fx-border-radius: 15;                        -fx-font-size: 20;                        -fx-font-family: 'Agency FB';                        -fx-font-weight: bold;                        -fx-text-fill: #0A2540;" text="Submit Request" />
 
         <!-- Bottom Navigation -->
-        <fx:include layoutX="0.0"
-                    layoutY="860.0"
-                    source="NavBar.fxml"/>
+                    </children>
+                </Pane>
+            </content>
+        </ScrollPane>
+    </center>
 
-    </children>
-</Pane>
+    <bottom>
+        <fx:include source="NavBar.fxml"/>
+    </bottom>
+
+</BorderPane>
 
