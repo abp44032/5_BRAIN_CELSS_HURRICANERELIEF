@@ -214,14 +214,14 @@ public class BrowseSheltersController {
                       "-fx-border-color: #1E4D7B;" +
                       "-fx-border-radius: 22;" +
                       "-fx-text-fill: #0A2540;" +
-                      "-fx-font-size: 15;" +
+                      "-fx-font-size: 12;" +
                       "-fx-font-weight: bold;"
                     : "-fx-background-color: white;" +
                       "-fx-background-radius: 22;" +
                       "-fx-border-color: #1E4D7B;" +
                       "-fx-border-radius: 22;" +
                       "-fx-text-fill: #0A2540;" +
-                      "-fx-font-size: 15;" +
+                      "-fx-font-size: 12;" +
                       "-fx-font-weight: bold;"
             );
         }
