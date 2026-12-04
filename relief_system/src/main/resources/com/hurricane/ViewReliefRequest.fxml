@@ -35,11 +35,6 @@
               layoutY="0.0"
               prefWidth="440.0"
               prefHeight="177.0">
-
-            <clip>
-                <Rectangle width="440.0" height="177.0"/>
-            </clip>
-
             <children>
 
                 <ImageView fitWidth="440.0" fitHeight="153.0" preserveRatio="false">
