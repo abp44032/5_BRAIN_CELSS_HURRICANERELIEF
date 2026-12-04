@@ -8,9 +8,13 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Dialog;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Optional;
 import java.util.UUID;
 
 import com.hurricane.App;
@@ -42,10 +46,14 @@ public class CreateReliefRequestController {
     @FXML private TextArea descriptionArea;
     @FXML private TextField locationField;
     @FXML private MenuButton assistanceTypeMenu;
+    @FXML private Button personDetailsButton;
+    @FXML private Button petDetailsButton;
 
     private String selectedAssistanceType = "";
     private String confirmedAddress = "";
     private int peopleCount = 3;
+    private String personDetails = "";
+    private String petDetails = "";
 
     private final ToggleGroup severityGroup = new ToggleGroup();
     private final ToggleGroup urgencyGroup = new ToggleGroup();
@@ -206,6 +214,52 @@ public class CreateReliefRequestController {
         );
     }
 
+    @FXML 
+    private void openPersonDetails() {
+        personDetails = showDetailsPopup(
+            "Person Details",
+            "List each person's name and any details (optional).",
+            personDetails
+        );
+        personDetailsButton.setText(personDetails.isEmpty() ? "Add person details" : "Edit person details");
+    }
+
+    @FXML 
+    private void openPetDetails() {
+        petDetails = showDetailsPopup(
+            "Pet Details",
+            "List each pet's name, type (dog, cat, etc.), and any details (optional).",
+            petDetails
+        );
+        petDetailsButton.setText(petDetails.isEmpty() ? "Add pet details" : "Edit pet details");
+    }
+
+    /**
+     * Helper method to show a popup text box so the user can enter person or pet details
+     * @param title title of popup window
+     * @param header instructions shown at the top of the popup
+     * @param currentText the text already entered. shown when the popup opens
+     * @return text that user types in when "OK" is clicked; returns old text if cancelled
+     */
+    private String showDetailsPopup(String title, String header, String currentText) {
+        TextArea textArea = new TextArea(currentText);
+        textArea.setWrapText(true);
+        textArea.setPrefRowCount(6);
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.initOwner(personDetailsButton.getScene().getWindow());
+        dialog.setTitle(title);
+        dialog.setHeaderText(header);
+        dialog.getDialogPane().setContent(textArea);
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        Optional<ButtonType> result = dialog.showAndWait();
+        if(result.isPresent() && result.get() == ButtonType.OK) {
+            return textArea.getText().trim();
+        }
+        return currentText;
+    }
+
     public String getAssistanceType() {
         return selectedAssistanceType;
     }
@@ -264,13 +318,21 @@ private void submitRequest() {
 
     Location location = new Location(address, "", "", "");
 
+    String fullDescription = descriptionArea.getText().trim();
+    if (!personDetails.isEmpty()) {
+        fullDescription += "\n\nPeople: " + personDetails;
+    }
+    if (!petDetails.isEmpty()) {
+        fullDescription += "\n\nPets: " + petDetails;
+    }
+
     ReliefRequest request = new ReliefRequest(
             UUID.randomUUID(),
             RequestStatus.RECEIVED,
             type,
             severity,
             urgency,
-            descriptionArea.getText().trim(),
+            fullDescription,
             peopleCount,
             new ArrayList<Pet>(),
             location,

@@ -4,32 +4,23 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.layout.BorderPane?>
 
-<BorderPane prefHeight="956.0"
-            prefWidth="440.0"
-            style="-fx-background-color: #F6F8FB;"
-            stylesheets="@styles.css"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.controllers.CreateReliefRequestController">
+<BorderPane prefHeight="956.0" prefWidth="440.0" style="-fx-background-color: #F6F8FB;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.CreateReliefRequestController">
 
     <center>
-        <ScrollPane fitToWidth="true"
-                    fitToHeight="false">
+        <ScrollPane fitToHeight="false" fitToWidth="true">
             <content>
-                <Pane prefWidth="440.0"
-                      prefHeight="860.0"
-                      style="-fx-background-color: #F6F8FB;">
+                <Pane prefHeight="860.0" prefWidth="440.0" style="-fx-background-color: #F6F8FB;">
                     <children>
 
 
@@ -170,9 +161,9 @@
         <Button layoutX="385.0" layoutY="535.0" maxHeight="32.0" maxWidth="38.0" minHeight="32.0" minWidth="38.0" onAction="#increasePeople" prefHeight="32.0" prefWidth="38.0" style="-fx-background-color: white;                     -fx-text-fill: #1E4D7B;                     -fx-border-color: #1E4D7B;                     -fx-border-width: 1.5;                     -fx-border-radius: 20;                     -fx-background-radius: 20;                     -fx-font-size: 17px;                     -fx-font-weight: bold;                     -fx-padding: 0;                     -fx-min-width: 38px;                     -fx-max-width: 38px;                     -fx-min-height: 32px;                     -fx-max-height: 32px;" text="+" />
 
         <!-- Person and Pet Details -->
-        <Button layoutX="18.0" layoutY="580.0" prefHeight="42.0" prefWidth="194.0" style="-fx-background-color: white;                        -fx-border-color: #1E4D7B;                        -fx-border-radius: 20;                        -fx-background-radius: 20;                        -fx-text-fill: #1E4D7B;                        -fx-font-size: 14;" text="Add person details" />
+        <Button fx:id="personDetailsButton" layoutX="18.0" layoutY="580.0" onAction="#openPersonDetails" prefHeight="42.0" prefWidth="194.0" style="-fx-background-color: white;                        -fx-border-color: #1E4D7B;                        -fx-border-radius: 20;                        -fx-background-radius: 20;                        -fx-text-fill: #1E4D7B;                        -fx-font-size: 14;" text="Add person details" />
 
-        <Button layoutX="228.0" layoutY="580.0" prefHeight="42.0" prefWidth="194.0" style="-fx-background-color: white;                        -fx-border-color: #1E4D7B;                        -fx-border-radius: 20;                        -fx-background-radius: 20;                        -fx-text-fill: #1E4D7B;                        -fx-font-size: 14;" text="Add pet details" />
+        <Button fx:id="petDetailsButton" layoutX="228.0" layoutY="580.0" onAction="#openPetDetails" prefHeight="42.0" prefWidth="194.0" style="-fx-background-color: white;                        -fx-border-color: #1E4D7B;                        -fx-border-radius: 20;                        -fx-background-radius: 20;                        -fx-text-fill: #1E4D7B;                        -fx-font-size: 14;" text="Add pet details" />
 
         <!-- Description -->
         <Label layoutX="20.0" layoutY="635.0" text="What is happening?" textFill="#0A2540">
@@ -194,8 +185,7 @@
     </center>
 
     <bottom>
-        <fx:include source="NavBar.fxml"/>
+        <fx:include source="NavBar.fxml" />
     </bottom>
 
 </BorderPane>
-
