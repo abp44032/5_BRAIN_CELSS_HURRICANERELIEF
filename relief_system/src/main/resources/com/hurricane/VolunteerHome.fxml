@@ -15,7 +15,8 @@
       styleClass="victim-home-root"
       stylesheets="@styles.css"
       xmlns="http://javafx.com/javafx/26"
-      xmlns:fx="http://javafx.com/fxml/1">
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.VolunteerHomeController">
 
     <children>
 
@@ -329,7 +330,8 @@
 
 
         <!-- VIEW MORE REQUESTS -->
-        <Label layoutX="230.0"
+        <Label onMouseClicked="#viewMoreRequests"
+               layoutX="230.0"
                layoutY="681.0"
                text="View More Requests  →"
                style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
