@@ -10,16 +10,24 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.web.WebView?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
 
-<Pane prefHeight="956.0"
-      prefWidth="440.0"
-      style="-fx-background-color: #F6F8FB;"
-      stylesheets="@styles.css"
-      xmlns="http://javafx.com/javafx/26"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.controllers.ViewReliefRequestController">
+<BorderPane prefHeight="956.0"
+            prefWidth="440.0"
+            style="-fx-background-color: #F6F8FB;"
+            stylesheets="@styles.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.ViewReliefRequestController">
 
-    <children>
+    <center>
+        <ScrollPane fitToWidth="true"
+                fitToHeight="false">
+            <content>
+                <Pane prefWidth="440.0"
+                  prefHeight="956.0">
+                <children>
 
         <!-- HEADER -->
 
@@ -410,11 +418,16 @@
                        -fx-font-family: 'Agency FB';
                        -fx-font-weight: bold;"/>
 
-        <!-- BOTTOM NAVIGATION -->
-
-        <fx:include layoutX="0.0"
-                    layoutY="860.0"
-                    source="NavBar.fxml"/>
-
+                <!-- BOTTOM NAVIGATION -->
     </children>
 </Pane>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <fx:include source="NavBar.fxml"
+                    BorderPane.alignment="CENTER"/>
+    </bottom>
+
+</BorderPane>

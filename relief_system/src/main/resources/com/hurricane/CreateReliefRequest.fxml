@@ -12,18 +12,26 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
 
-<Pane prefHeight="956.0"
-      prefWidth="440.0"
-      minHeight="956.0"
-      minWidth="440.0"
-      style="-fx-background-color: #F6F8FB;"
-      stylesheets="@styles.css"
-      xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.controllers.CreateReliefRequestController">
+<BorderPane prefHeight="956.0"
+            prefWidth="440.0"
+            style="-fx-background-color: #F6F8FB;"
+            stylesheets="@styles.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.CreateReliefRequestController">
 
-    <children>
+    <center>
+        <ScrollPane fitToWidth="true"
+                    fitToHeight="false">
+            <content>
+                <Pane prefWidth="440.0"
+                      prefHeight="860.0"
+                      style="-fx-background-color: #F6F8FB;">
+                    <children>
+
 
         <!-- Header -->
         <Pane layoutX="0.0"
@@ -375,10 +383,15 @@
                        -fx-text-fill: #0A2540;"/>
 
         <!-- Bottom Navigation -->
-        <fx:include layoutX="0.0"
-                    layoutY="860.0"
-                    source="NavBar.fxml"/>
+                    </children>
+                </Pane>
+            </content>
+        </ScrollPane>
+    </center>
 
-    </children>
-</Pane>
+    <bottom>
+        <fx:include source="NavBar.fxml"/>
+    </bottom>
+
+</BorderPane>
 

@@ -8,12 +8,20 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.BorderPane?>
 
 
-<ScrollPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
-   <content>
-      <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="981.0" prefWidth="442.0">
-         <children>
+<BorderPane prefWidth="440.0"
+            prefHeight="956.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1">
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    fitToHeight="false">
+                  <content>
+                <Pane prefHeight="981.0" prefWidth="442.0">
+                    <children>
             <Label layoutX="11.0" layoutY="14.0" prefHeight="99.0" prefWidth="420.0" text="Browse Relief Requests">
                <font>
                   <Font name="Agency FB Bold" size="46.0" />
@@ -183,8 +191,14 @@
                   <Font name="Agency FB" size="18.0" />
                </font>
             </Label>
-            <fx:include layoutY="900.0" source="NavBar.fxml" />
-         </children>
-      </Pane>
-   </content>
-</ScrollPane>
+                    </children>
+                </Pane>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <fx:include source="NavBar.fxml"/>
+    </bottom>
+
+</BorderPane>
