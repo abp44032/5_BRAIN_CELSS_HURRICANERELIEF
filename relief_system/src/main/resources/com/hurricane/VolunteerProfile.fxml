@@ -264,9 +264,58 @@
             <font><Font name="Agency FB Bold" size="14.0"/></font>
         </Label>
 
+
+        <!-- SPECIALTY ROW -->
+        <Rectangle layoutX="31.0" layoutY="554.0"
+                width="378.0" height="43.0"
+                arcWidth="22.0" arcHeight="22.0"
+                fill="WHITE" stroke="#9AAFC0"/>
+
+        <Label layoutX="48.0" layoutY="564.0"
+            text="Specialty"
+            textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="15.0"/></font>
+        </Label>
+
+        <TextField fx:id="specialtyField"
+                layoutX="165.0"
+                layoutY="554.0"
+                prefWidth="225.0"
+                prefHeight="43.0"
+                promptText="e.g. First Aid"
+                style="-fx-background-color: transparent;
+                        -fx-border-color: transparent;
+                        -fx-padding: 0;
+                        -fx-font-size: 12px;
+                        -fx-text-fill: #34495E;"/>
+
+        <!-- VEHICLE ROW -->
+        <Rectangle layoutX="31.0" layoutY="609.0"
+                width="378.0" height="43.0"
+                arcWidth="22.0" arcHeight="22.0"
+                fill="WHITE" stroke="#9AAFC0"/>
+
+        <Label layoutX="48.0" layoutY="619.0"
+            text="Vehicle"
+            textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="15.0"/></font>
+        </Label>
+
+        <TextField fx:id="vehicleField"
+                layoutX="165.0"
+                layoutY="609.0"
+                prefWidth="225.0"
+                prefHeight="43.0"
+                promptText="e.g. Truck, Car, None"
+                style="-fx-background-color: transparent;
+                        -fx-border-color: transparent;
+                        -fx-padding: 0;
+                        -fx-font-size: 12px;
+                        -fx-text-fill: #34495E;"/>
+
         <!-- VOLUNTEER STATUS -->
         <Label layoutX="28.0"
-               layoutY="575.0"
+               layoutY="670.0"
                text="Volunteer Status"
                textFill="#0A2540">
             <font>
@@ -275,7 +324,7 @@
         </Label>
 
         <Rectangle layoutX="31.0"
-                   layoutY="610.0"
+                   layoutY="705.0"
                    width="378.0"
                    height="91.0"
                    arcWidth="17.0"
@@ -289,7 +338,7 @@
 
         <!-- RATING -->
         <Label layoutX="39.0"
-               layoutY="615.0"
+               layoutY="710.0"
                text="★  4.7 / 5  ★"
                textFill="#5486BA">
             <font>
@@ -298,7 +347,7 @@
         </Label>
 
         <Label layoutX="170.0"
-               layoutY="622.0"
+               layoutY="717.0"
                text="You have responded to 100 requests!"
                textFill="#0A2540">
             <font>
@@ -308,12 +357,12 @@
 
         <Line startX="31.0" startY="0.0"
               endX="409.0" endY="0.0"
-              layoutY="641.0"
+              layoutY="736.0"
               stroke="#AAB5C0"/>
 
         <!-- VICTIM REVIEWS -->
         <Label layoutX="38.0"
-               layoutY="648.0"
+               layoutY="743.0"
                text="Victim Reviews"
                textFill="#0A2540">
             <font>
@@ -324,6 +373,8 @@
         <Label fx:id="reviewLabel"
                layoutX="38.0"
                layoutY="667.0"
+        <Label layoutX="38.0"
+               layoutY="762.0"
                prefWidth="295.0"
                text="jsmith: Ben was a great help to me and my wife!"
                textFill="#34495E">
@@ -333,7 +384,7 @@
         </Label>
 
         <Label layoutX="348.0"
-               layoutY="667.0"
+               layoutY="762.0"
                text="5 / 5 ★"
                textFill="#5486BA">
             <font>
@@ -342,7 +393,7 @@
         </Label>
 
         <Label layoutX="267.0"
-               layoutY="702.0"
+               layoutY="797.0"
                text="View More Reviews  →"
                textFill="#0A2540">
             <font>
@@ -352,11 +403,12 @@
 
         <!-- SAVE CHANGES -->
         <Button layoutX="15.0"
-                layoutY="780.0"
+                layoutY="875.0"
                 prefWidth="420.0"
                 prefHeight="55.0"
                 onAction="#saveChanges"
                 text="Save Changes"
+                onAction="#handleSaveChanges"
                 style="-fx-background-color: #5486BA;
                        -fx-background-radius: 15;
                        -fx-border-color: #1E4D7B;
@@ -372,7 +424,7 @@
 
         <!-- LOG OUT -->
         <Button layoutX="61.0"
-                layoutY="820.0"
+                layoutY="915.0"
                 prefWidth="336.0"
                 prefHeight="60.0"
                 text="Log out"

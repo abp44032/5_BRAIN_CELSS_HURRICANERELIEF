@@ -27,7 +27,7 @@
                 fitToHeight="false">
             <content>
                 <Pane prefWidth="440.0"
-                  prefHeight="956.0">
+                  prefHeight="1000.0">
                 <children>
 
         <!-- HEADER -->
@@ -269,11 +269,14 @@
 
             <!-- VOLUNTEER MAP -->
 
-            <Label fx:id="mapTitleLabel" 
-                layoutX="20.0"
-                layoutY="363.0"
-                text="Ben is on the way"
-                textFill="#0A2540">
+            <Label fx:id="mapTitleLabel"
+                    layoutX="20.0"
+                    layoutY="363.0"
+                    text="Volunteer is on the way"
+                    textFill="#5486BA"
+                    onMouseClicked="#showVolunteerInfo"
+                    style="-fx-cursor: hand;
+                            -fx-underline: true;">
                 <font>
                     <Font name="Agency FB Bold" size="22.0"/>
                 </font>
@@ -433,6 +436,8 @@
                 -fx-font-size: 19;
                 -fx-font-family: 'Agency FB';
                 -fx-font-weight: bold;"/>
+
+            <!-- DELETE REQUEST -->
             <Button layoutX="15.0"
                     layoutY="865.0"
                     prefWidth="410.0"
@@ -446,15 +451,27 @@
                         -fx-font-size: 19;
                         -fx-font-family: 'Agency FB';
                         -fx-font-weight: bold;"/>
-        </Group>
 
-                <!-- BOTTOM NAVIGATION -->
+        </Group>
+        <!--MY REQUESTS-->
+            <Label text="My Requests"
+                    layoutX="20.0"
+                    layoutY="925.0"
+                    prefWidth="400.0"
+                    prefHeight="35.0"
+                    alignment="CENTER"
+                    style="-fx-font-size: 22px;
+                            -fx-text-fill: #5486BA;
+                            -fx-font-weight: bold;
+                            -fx-underline: true;
+                            -fx-cursor: hand;"
+                    onMouseClicked="#openMyRequests"/>
     </children>
 </Pane>
             </content>
         </ScrollPane>
     </center>
-
+    <!-- BOTTOM NAVIGATION -->
     <bottom>
         <fx:include source="NavBar.fxml"
                     BorderPane.alignment="CENTER"/>

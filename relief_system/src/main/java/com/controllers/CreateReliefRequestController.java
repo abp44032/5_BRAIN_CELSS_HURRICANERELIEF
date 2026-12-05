@@ -339,7 +339,10 @@ private void submitRequest() {
             ""
     );
 
-    app.submitRequest(request);
+    if (!app.submitRequest(request)) {
+        showError("Your request could not be saved. Please make sure you are logged in and try again.");
+        return;
+    }
 
     Alert success = new Alert(Alert.AlertType.INFORMATION);
     success.setTitle("Request Submitted");

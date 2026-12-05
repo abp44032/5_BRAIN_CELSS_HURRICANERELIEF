@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane prefHeight="956.0"
+            prefWidth="440.0"
+            styleClass="victim-home-root"
+            stylesheets="@styles.css"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.MyRequestsController">
+
+    <children>
+
+        <!-- HURRICANE HEADER -->
+        <Pane prefWidth="440.0" prefHeight="216.0">
+            <clip>
+                <Rectangle width="440.0" height="216.0"/>
+            </clip>
+
+            <children>
+                <ImageView fitWidth="440.0"
+                           fitHeight="153.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="147.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="141.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="136.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="130.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/hurricane%20image%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <Label layoutX="17.0"
+                       layoutY="29.0"
+                       prefWidth="410.0"
+                       prefHeight="55.0"
+                       text="My Relief Requests"
+                       style="-fx-font-family: 'Georgia';
+                              -fx-font-size: 28px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: white;"/>
+
+                <Label layoutX="17.0"
+                       layoutY="78.0"
+                       prefWidth="390.0"
+                       prefHeight="30.0"
+                       text="View all your submitted requests"
+                       style="-fx-font-size: 14px;
+                              -fx-text-fill: white;"/>
+            </children>
+        </Pane>
+
+        <!-- BACK BUTTON -->
+        <Button text="← Back"
+                layoutX="27.0"
+                layoutY="225.0"
+                onAction="#goBack"
+                styleClass="secondary-button"
+                prefWidth="100.0"
+                prefHeight="38.0"/>
+
+        <!-- REQUEST LIST -->
+        <ScrollPane AnchorPane.topAnchor="280.0"
+                    AnchorPane.bottomAnchor="90.0"
+                    AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0"
+                    fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent;
+                           -fx-background: #F8FAFD;">
+
+            <content>
+                <VBox spacing="15.0">
+                    <padding>
+                        <Insets top="12.0"
+                                right="27.0"
+                                bottom="20.0"
+                                left="27.0"/>
+                    </padding>
+
+                    <Label fx:id="noRequestsLabel"
+                           text="You don't have any relief requests yet."
+                           visible="false"
+                           wrapText="true"
+                           style="-fx-font-size: 15px;
+                                  -fx-text-fill: #34495A;"/>
+
+                    <VBox fx:id="requestsContainer"
+                          spacing="15.0"/>
+                </VBox>
+            </content>
+        </ScrollPane>
+
+        <!-- BOTTOM NAVIGATION -->
+        <fx:include source="NavBar.fxml"
+                    AnchorPane.bottomAnchor="0.0"
+                    AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0"/>
+
+    </children>
+</AnchorPane>

@@ -232,6 +232,22 @@ public class EmergencyReliefApplication {
         return 0;
     }
 
+    public ArrayList<ReliefRequest> getMyRequests() {
+        ArrayList<ReliefRequest> myRequests = new ArrayList<>();
+
+        if (currentUser == null) {
+            return myRequests;
+        }
+
+        for (ReliefRequest request : ReliefRequestList.getInstance().getRequests()) {
+            if (request != null
+                    && currentUser.getUsername().equalsIgnoreCase(request.getCreatedBy())) {
+                myRequests.add(request);
+            }
+        }
+
+        return myRequests;
+    }
     /**
      * Returns the user's most recent request that is not completed or cancelled
      * @return the active request or null if there is none
@@ -260,6 +276,17 @@ public class EmergencyReliefApplication {
         ArrayList<ReliefRequest> open = new ArrayList<>();
         for (ReliefRequest request : ReliefRequestList.getInstance().getRequestsSortedByPriority()) {
             boolean notAccepted = request.getAcceptedBy() == null || request.getAcceptedBy().isBlank();
+            System.out.println("Total requests in system: "
+        + ReliefRequestList.getInstance().getRequests().size());
+
+        System.out.println("Total requests in system: "
+                + ReliefRequestList.getInstance().getRequests().size());
+
+            for (ReliefRequest request1 : ReliefRequestList.getInstance().getRequests()) {
+                System.out.println("Request: " + request1.getTitleText()
+                        + " | Status: " + request1.getStatus()
+                        + " | Accepted by: " + request1.getAcceptedBy());
+            }
             if (request.getStatus() == RequestStatus.RECEIVED && notAccepted) {
                 open.add(request);
             }
@@ -351,24 +378,23 @@ public class EmergencyReliefApplication {
      * Adds the request to the request list and saves it.
      * @param request the relief request being submitted
      */
-    public void submitRequest(ReliefRequest request) {
-        if (request == null) { 
-            System.out.println("Cannot submit an empty relief request.");
-            return;
+    public boolean submitRequest(ReliefRequest request) {
+        if (request == null || currentUser == null) {
+            System.out.println("Cannot submit request: no logged-in user.");
+            return false;
         }
 
-        if (currentUser != null) {
-            request.setCreatedBy(currentUser.getUsername());
-        }
+        request.setCreatedBy(currentUser.getUsername());
         ReliefRequestList.getInstance().addRequest(request);
 
         boolean saved = DataWriter.saveReliefRequests();
 
-        if (saved) {
-            System.out.println("Relief request submitted successfully.");
-        } else {
-            System.out.println("Failed to save relief request.");
-        }
+        System.out.println("Submitting request for: " + currentUser.getUsername());
+        System.out.println("Total requests: "
+                + ReliefRequestList.getInstance().getRequests().size());
+        System.out.println("Request saved: " + saved);
+
+        return saved;
     }
 
     public boolean deleteRequest(ReliefRequest request) {
