@@ -376,6 +376,7 @@
                layoutY="766.0"
                prefWidth="130.0"
                prefHeight="90.0"
+               onAction="#quickAccept"
                styleClass="safe-action">
 
             <graphic>
@@ -401,6 +402,7 @@
                layoutY="766.0"
                prefWidth="130.0"
                prefHeight="90.0"
+               onAction="#callVictim"
                styleClass="call-action">
 
             <graphic>
