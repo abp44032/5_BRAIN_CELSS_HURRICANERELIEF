@@ -32,6 +32,9 @@ import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.Alert;
 import java.util.Optional;
 import com.model.DataWriter;
+import com.model.User;
+import com.model.UserList;
+import javafx.scene.control.Alert;
 
 public class ViewReliefRequestController {
 
@@ -170,6 +173,70 @@ public class ViewReliefRequestController {
         }
     }
 
+    @FXML
+    private void showVolunteerInfo() {
+
+        ReliefRequest request =
+            EmergencyReliefApplication.getInstance().getSelectedRequest();
+
+        if (request == null) {
+            request = EmergencyReliefApplication.getInstance().getActiveRequest();
+        }
+
+        if (request == null || request.getAcceptedBy() == null
+                || request.getAcceptedBy().isBlank()) {
+            return;
+        }
+
+        String volunteerName = request.getAcceptedBy();
+
+        User volunteer = null;
+
+        // Find the volunteer using their saved full name
+        for (User user : UserList.getInstance().getUsers()) {
+
+            if (user != null
+                    && (user.getFirstName() + " " + user.getLastName())
+                    .equalsIgnoreCase(volunteerName)) {
+
+                volunteer = user;
+                break;
+            }
+        }
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Volunteer Information");
+        alert.setHeaderText(volunteerName);
+
+        if (volunteer == null) {
+            alert.setContentText(
+                "Volunteer information is currently unavailable."
+            );
+        } else {
+
+            String email = volunteer.getEmail() == null
+                    || volunteer.getEmail().isBlank()
+                    ? "Not provided" : volunteer.getEmail();
+
+            String specialty = volunteer.getSpecialty() == null
+                    || volunteer.getSpecialty().isBlank()
+                    ? "Not provided" : volunteer.getSpecialty();
+
+            String vehicle = volunteer.getVehicle() == null
+                    || volunteer.getVehicle().isBlank()
+                    ? "Not provided" : volunteer.getVehicle();
+
+            alert.setContentText(
+                "Name: " + volunteer.getFirstName() + " "
+                        + volunteer.getLastName()
+                + "\n\nEmail: " + email
+                + "\n\nSpecialty: " + specialty
+                + "\n\nVehicle: " + vehicle
+            );
+        }
+
+        alert.showAndWait();
+}
     @FXML
     private void handleAddComment() {
 

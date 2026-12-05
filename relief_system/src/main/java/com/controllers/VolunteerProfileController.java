@@ -1,7 +1,9 @@
 package com.controllers;
 
 import java.io.IOException;
+
 import com.hurricane.App;
+import com.model.DataWriter;
 import com.model.EmergencyReliefApplication;
 import com.model.User;
 
@@ -30,6 +32,12 @@ public class VolunteerProfileController {
     private TextField addressField;
 
     @FXML
+    private TextField specialtyField;
+
+    @FXML
+    private TextField vehicleField;
+
+    @FXML
     public void initialize() {
         EmergencyReliefApplication app =
                 EmergencyReliefApplication.getInstance();
@@ -43,6 +51,8 @@ public class VolunteerProfileController {
             fullNameField.setText("");
             emailField.setText("");
             addressField.setText("");
+            specialtyField.setText("");
+            vehicleField.setText("");
             return;
         }
 
@@ -71,6 +81,29 @@ public class VolunteerProfileController {
         } else {
             addressField.setText("No address provided");
         }
+
+        specialtyField.setText(
+                user.getSpecialty() == null ? "" : user.getSpecialty());
+
+        vehicleField.setText(
+                user.getVehicle() == null ? "" : user.getVehicle());
+    }
+
+    @FXML
+    private void handleSaveChanges() {
+        User user = EmergencyReliefApplication.getInstance().getCurrentUser();
+
+        if (user == null) {
+            return;
+        }
+
+        user.setSpecialty(specialtyField.getText().trim());
+        user.setVehicle(vehicleField.getText().trim());
+
+        DataWriter.saveUsers();
+
+        profileNameLabel.setText(
+                user.getFirstName() + " " + user.getLastName());
     }
 
     @FXML

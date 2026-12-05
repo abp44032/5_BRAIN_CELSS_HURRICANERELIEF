@@ -269,11 +269,14 @@
 
             <!-- VOLUNTEER MAP -->
 
-            <Label fx:id="mapTitleLabel" 
-                layoutX="20.0"
-                layoutY="363.0"
-                text="Ben is on the way"
-                textFill="#0A2540">
+            <Label fx:id="mapTitleLabel"
+                    layoutX="20.0"
+                    layoutY="363.0"
+                    text="Volunteer is on the way"
+                    textFill="#5486BA"
+                    onMouseClicked="#showVolunteerInfo"
+                    style="-fx-cursor: hand;
+                            -fx-underline: true;">
                 <font>
                     <Font name="Agency FB Bold" size="22.0"/>
                 </font>
