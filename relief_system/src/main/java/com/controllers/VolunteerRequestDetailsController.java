@@ -48,6 +48,10 @@ public class VolunteerRequestDetailsController {
 
         boolean notAccepted = request.getAcceptedBy() == null || request.getAcceptedBy().isBlank();
         acceptButton.setDisable(request.getStatus() != RequestStatus.RECEIVED || !notAccepted);
+        if (app.getAcceptedRequest() != null) {
+            acceptButton.setDisable(true);
+            acceptButton.setText("You already have a request");
+        }
     }
 
     @FXML

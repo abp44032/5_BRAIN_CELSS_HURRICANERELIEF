@@ -161,6 +161,10 @@ public class EmergencyReliefApplication {
         if (request.getStatus() != RequestStatus.RECEIVED) {
             return false;
         }
+
+        if (getAcceptedRequest(volunteer) != null) {
+            return false;
+        }
         
         request.setAcceptedBy(
         volunteer.getFirstName() + " " + volunteer.getLastName()
@@ -278,6 +282,52 @@ public class EmergencyReliefApplication {
             return request.getCreatedBy();
         }
         return user.getFirstName() + " " + user.getLastName();
+    }
+
+    /**
+     * Returns the request the volunteer has accepted and is still working on
+     * @return the volunteer's accepted request, or null
+     */
+    public ReliefRequest getAcceptedRequest() {
+        return getAcceptedRequest(currentUser);
+    }
+
+    /**
+     * Returns the request a volunteer has accepted and is still wroking on
+     * Requests store the volunteer's full name
+     * @param volunteer volunteer
+     * @return the volunteer's accepted request, or null
+     */
+    public ReliefRequest getAcceptedRequest(User volunteer) {
+        if (volunteer == null) {
+            return null;
+        }
+        String volunteerName = volunteer.getFirstName() + " " + volunteer.getLastName();
+        for (ReliefRequest request : ReliefRequestList.getInstance().getRequests()) {
+            boolean inProgress = request.getStatus() != RequestStatus.RECEIVED && !request.isResolved();
+            if (inProgress && volunteerName.equalsIgnoreCase(request.getAcceptedBy())) {
+                return request;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Marks a volunteer's accepted request as completed and saves it
+     * Only the volunteer who accepted the request can complete it
+     * @param request the request to complete
+     * @param volunteer the volunteer completing it
+     * @return true if the request was completed and saved, false otherwise
+     */
+    public boolean completeRequest(ReliefRequest request, User volunteer) {
+        if (request == null || volunteer == null) {
+            return false;
+        } 
+        if (getAcceptedRequest(volunteer) != request) {
+            return false;
+        }
+        request.updateStatus(RequestStatus.COMPLETED);
+        return DataWriter.saveReliefRequests();
     }
 
     /**
