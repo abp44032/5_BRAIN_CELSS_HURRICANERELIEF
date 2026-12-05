@@ -35,22 +35,34 @@ public class BrowseSheltersController {
 
     private String selectedFilter = "All";
 
-    private final List<Shelter> shelters = new ArrayList<>();
+    private static final List<Shelter> shelters = new ArrayList<>();
 
-    private static class Shelter {
-        String name;
-        String address;
-        String city;
-        String state;
-        String zip;
-        int capacity;
-        int available;
-        String open;
-        String close;
-        List<String> accommodations;
-        boolean currentlyOpen;
+    public static Shelter selectedShelter;
 
-        Shelter(String name, String address, String city,
+    public static class Shelter {
+
+        public String name;
+        public String address;
+        public String city;
+        public String state;
+        public String zip;
+
+        public int capacity;
+        public int available;
+
+        public String open;
+        public String close;
+
+        public List<String> accommodations;
+        public boolean currentlyOpen;
+
+        // Shelter capacity page information
+        public String status = "Open";
+        public int water = 100;
+        public int firstAidKits = 50;
+        public int blankets = 100;
+
+        public Shelter(String name, String address, String city,
                 String state, String zip, int capacity,
                 int available, String open, String close,
                 List<String> accommodations, boolean currentlyOpen) {
@@ -90,6 +102,10 @@ public class BrowseSheltersController {
     }
 
     private void loadShelters() {
+
+        if (!shelters.isEmpty()) {
+            return;
+        }
 
         shelters.add(new Shelter(
             "Columbia Community Shelter",
@@ -260,6 +276,174 @@ public class BrowseSheltersController {
 
     // Create an individual shelter card
 
+    private HBox createShelterCard(Shelter shelter) {
+
+        HBox card = new HBox(8);
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.setPadding(new Insets(9));
+        card.setPrefWidth(404);
+        card.setMinHeight(145);
+        card.setMaxHeight(145);
+
+        card.setStyle(
+            "-fx-background-color: white;" +
+            "-fx-background-radius: 18;" +
+            "-fx-border-color: #D5DDE5;" +
+            "-fx-border-radius: 18;"
+        );
+
+        // SHELTER IMAGE
+        StackPane imagePlaceholder = new StackPane();
+        imagePlaceholder.setPrefSize(100, 125);
+        imagePlaceholder.setMinSize(100, 125);
+        imagePlaceholder.setMaxSize(100, 125);
+
+        String imageName = getShelterImage(shelter.name);
+
+        if (imageName != null) {
+            var imageUrl = getClass().getResource(
+                "/com/hurricane/images/" + imageName
+            );
+
+            if (imageUrl != null) {
+                Image image = new Image(imageUrl.toExternalForm());
+                ImageView imageView = new ImageView(image);
+
+                imageView.setFitWidth(100);
+                imageView.setFitHeight(125);
+                imageView.setPreserveRatio(false);
+
+                Rectangle clip = new Rectangle(100, 125);
+                clip.setArcWidth(26);
+                clip.setArcHeight(26);
+                imageView.setClip(clip);
+
+                imagePlaceholder.getChildren().add(imageView);
+            }
+        }
+
+        // SHELTER INFORMATION
+        VBox information = new VBox(3);
+        information.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(information, Priority.ALWAYS);
+
+        Label name = new Label(shelter.name);
+        name.setWrapText(true);
+        name.setStyle(
+            "-fx-font-family: 'Agency FB';" +
+            "-fx-font-size: 18;" +
+            "-fx-font-weight: bold;" +
+            "-fx-text-fill: #0A2540;"
+        );
+
+        Label address = new Label(
+            shelter.address + ", " +
+            shelter.city + ", " +
+            shelter.state + " " +
+            shelter.zip
+        );
+        address.setWrapText(true);
+        address.setStyle(
+            "-fx-font-family: 'Agency FB';" +
+            "-fx-font-size: 14;" +
+            "-fx-text-fill: #0A2540;"
+        );
+
+        Label capacity = new Label(
+            "Capacity: " + shelter.capacity +
+            "   |   Available: " + shelter.available
+        );
+        capacity.setWrapText(true);
+        capacity.setStyle(
+            "-fx-font-family: 'Agency FB';" +
+            "-fx-font-size: 15;" +
+            "-fx-text-fill: #0A2540;"
+        );
+
+        Label hours = new Label(
+            "Hours: " + shelter.open + " - " + shelter.close
+        );
+        hours.setStyle(
+            "-fx-font-family: 'Agency FB';" +
+            "-fx-font-size: 15;" +
+            "-fx-text-fill: #0A2540;"
+        );
+
+        // ACCOMMODATION TAGS
+        FlowPane tags = new FlowPane();
+        tags.setHgap(5);
+        tags.setVgap(4);
+        tags.setAlignment(Pos.CENTER_LEFT);
+
+        for (String accommodation : shelter.accommodations) {
+            Label tag = new Label(accommodation);
+            tag.setPadding(new Insets(2, 8, 2, 8));
+            tag.setStyle(
+                "-fx-background-color: #DCE4EB;" +
+                "-fx-background-radius: 16;" +
+                "-fx-border-color: #1E4D7B;" +
+                "-fx-border-radius: 16;" +
+                "-fx-text-fill: #0A2540;" +
+                "-fx-font-size: 12;" +
+                "-fx-font-weight: bold;"
+            );
+            tags.getChildren().add(tag);
+        }
+
+        information.getChildren().addAll(
+            name,
+            address,
+            capacity,
+            hours,
+            tags
+        );
+
+        // PLUS BUTTON
+        Button plusButton = new Button();
+
+        Label plusLabel = new Label("+");
+        plusLabel.setStyle(
+            "-fx-text-fill: #0A2540;" +
+            "-fx-font-size: 30px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        plusButton.setGraphic(plusLabel);
+        plusButton.setContentDisplay(javafx.scene.control.ContentDisplay.GRAPHIC_ONLY);
+
+        plusButton.setPrefSize(42, 42);
+        plusButton.setMinSize(42, 42);
+        plusButton.setMaxSize(42, 42);
+
+        plusButton.setStyle(
+            "-fx-background-color: transparent;" +
+            "-fx-border-color: transparent;" +
+            "-fx-cursor: hand;"
+        );
+
+        plusButton.setOnAction(event -> {
+            selectedShelter = shelter;
+
+            try {
+                if (com.model.User.VOLUNTEER.equals(com.hurricane.App.role)) {
+                    com.hurricane.App.setRoot("ShelterCapacity");
+                } else {
+                    com.hurricane.App.setRoot("ShelterInfo");
+                }
+            } catch (java.io.IOException e) {
+                e.printStackTrace();
+            }
+        });
+
+        card.getChildren().addAll(
+            imagePlaceholder,
+            information,
+            plusButton
+        );
+
+        return card;
+    }
+
     private String getShelterImage(String name) {
     switch (name) {
         case "Columbia Community Shelter":
@@ -285,149 +469,5 @@ public class BrowseSheltersController {
         default:
             return null;
         }
-    }
-
-    private HBox createShelterCard(Shelter shelter) {
-
-        HBox card = new HBox(8);
-        card.setAlignment(Pos.CENTER_LEFT);
-        card.setPadding(new Insets(9));
-        card.setPrefWidth(404);
-        card.setMinHeight(145);
-        card.setStyle(
-            "-fx-background-color: white;" +
-            "-fx-background-radius: 18;" +
-            "-fx-border-color: #D5DDE5;" +
-            "-fx-border-radius: 18;"
-        );
-
-        // Image placeholder
-        StackPane imagePlaceholder = new StackPane();
-        imagePlaceholder.setPrefSize(100, 125);
-        imagePlaceholder.setMinSize(100, 125);
-        imagePlaceholder.setMaxSize(100, 125);
-        imagePlaceholder.setStyle(
-            "-fx-background-color: #DCEAF4;" +
-            "-fx-background-radius: 13;" +
-            "-fx-border-color: #AABCCC;" +
-            "-fx-border-radius: 13;"
-        );
-        String imageName = getShelterImage(shelter.name);
-
-        if (imageName != null) {
-            var imageUrl = getClass().getResource(
-                "/com/hurricane/images/" + imageName
-        );
-
-        if (imageUrl != null) {
-            Image image = new Image(imageUrl.toExternalForm());
-            ImageView imageView = new ImageView(image);
-
-            imageView.setFitWidth(100);
-            imageView.setFitHeight(125);
-            imageView.setPreserveRatio(false);
-
-            Rectangle clip = new Rectangle(100, 125);
-            clip.setArcWidth(26);
-            clip.setArcHeight(26);
-            imageView.setClip(clip);
-
-            imagePlaceholder.getChildren().add(imageView);
-            }
-        }
-
-        // Shelter information
-        VBox information = new VBox(2);
-        information.setAlignment(Pos.CENTER_LEFT);
-        HBox.setHgrow(information, Priority.ALWAYS);
-
-        Label name = new Label(shelter.name);
-        name.setWrapText(true);
-        name.setStyle(
-            "-fx-font-family: 'Agency FB';" +
-            "-fx-font-size: 16;" +
-            "-fx-font-weight: bold;" +
-            "-fx-text-fill: #0A2540;"
-        );
-
-        Label address = new Label(
-            shelter.address + ", " + shelter.city + ", " +
-            shelter.state + " (" + shelter.zip + ")"
-        );
-        address.setWrapText(true);
-        address.setStyle(
-            "-fx-font-family: 'Agency FB';" +
-            "-fx-font-size: 13;" +
-            "-fx-text-fill: #0A2540;"
-        );
-
-        Label capacity = new Label(
-            "Capacity: " + shelter.capacity +
-            "   |   Available: " + shelter.available
-        );
-        capacity.setWrapText(true);
-        capacity.setStyle(
-            "-fx-font-family: 'Agency FB';" +
-            "-fx-font-size: 15;" +
-            "-fx-text-fill: #0A2540;"
-        );
-
-        // Highlight available spaces
-        Label hours = new Label(
-            "Hours: " + shelter.open + " - " + shelter.close
-        );
-        hours.setStyle(
-            "-fx-font-family: 'Agency FB';" +
-            "-fx-font-size: 15;" +
-            "-fx-text-fill: #0A2540;"
-        );
-
-        // Accommodation tags
-        FlowPane tags = new FlowPane();
-        tags.setHgap(5);
-        tags.setVgap(4);
-        tags.setAlignment(Pos.CENTER_LEFT);
-
-        for (String accommodation : shelter.accommodations) {
-
-            Label tag = new Label(accommodation);
-            tag.setMinWidth(Region.USE_PREF_SIZE);
-            tag.setPadding(new Insets(2, 8, 2, 8));
-            tag.setStyle(
-                "-fx-background-color: #DCE4EB;" +
-                "-fx-background-radius: 16;" +
-                "-fx-border-color: #1E4D7B;" +
-                "-fx-border-radius: 16;" +
-                "-fx-text-fill: #0A2540;" +
-                "-fx-font-size: 12;" +
-                "-fx-font-weight: bold;"
-            );
-
-            tag.setMouseTransparent(true);
-            tags.getChildren().add(tag);
-        }
-
-        information.getChildren().addAll(
-            name, address, capacity, hours, tags
-        );
-
-        // Plus sign - visual placeholder for now
-        Button plusButton = new Button("+");
-        plusButton.setStyle(
-            "-fx-background-color: transparent;" +
-            "-fx-text-fill: #0A2540;" +
-            "-fx-font-size: 25;" +
-            "-fx-font-weight: bold;"
-        );
-
-        plusButton.setFocusTraversable(false);
-
-        card.getChildren().addAll(
-            imagePlaceholder,
-            information,
-            plusButton
-        );
-
-        return card;
     }
 }

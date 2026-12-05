@@ -53,8 +53,16 @@ public class App extends Application {
         setRoot("Welcome");
     }
 
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+  private static Parent loadFXML(String fxml) throws IOException {
+        var resource = App.class.getResource(fxml + ".fxml");
+
+        System.out.println("Loading FXML: " + resource);
+
+        if (resource == null) {
+            throw new IOException("Cannot find " + fxml + ".fxml");
+        }
+
+        FXMLLoader fxmlLoader = new FXMLLoader(resource);
         return fxmlLoader.load();
     }
 
