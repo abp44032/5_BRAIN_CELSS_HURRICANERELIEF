@@ -28,6 +28,10 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import java.util.Optional;
+import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.Alert;
+import java.util.Optional;
+import com.model.DataWriter;
 
 public class ViewReliefRequestController {
 
@@ -158,6 +162,42 @@ public class ViewReliefRequestController {
         }
     }
 
+    @FXML
+    private void handleAddComment() {
+
+        ReliefRequest request =
+            EmergencyReliefApplication.getInstance().getActiveRequest();
+
+        if (request == null) {
+            return;
+        }
+
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Add a Comment");
+        dialog.setHeaderText("Send an update about your request");
+        dialog.setContentText("Enter your comment:");
+
+        Optional<String> result = dialog.showAndWait();
+
+        if (result.isPresent() && !result.get().trim().isEmpty()) {
+
+            String comment = result.get().trim();
+
+            request.addComment(comment);
+
+            if (DataWriter.saveReliefRequests()) {
+
+                volunteerUpdateLabel.setText(comment);
+
+            } else {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Comment Error");
+                alert.setHeaderText("Unable to save comment");
+                alert.setContentText("Please try again.");
+                alert.showAndWait();
+            }
+        }
+    }
     @FXML
     private void handleDeleteRequest() {
         Alert confirmation = new Alert(AlertType.CONFIRMATION);

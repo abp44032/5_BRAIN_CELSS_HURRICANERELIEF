@@ -419,19 +419,20 @@
             <!-- ADD COMMENT -->
 
             <Button layoutX="15.0"
-                    layoutY="800.0"
-                    prefWidth="410.0"
-                    prefHeight="55.0"
-                    mnemonicParsing="false"
-                    text="Add a Comment"
-                    style="-fx-background-color: #5486BA;
-                        -fx-background-radius: 16;
-                        -fx-border-color: #1E4D7B;
-                        -fx-border-radius: 16;
-                        -fx-text-fill: #0A2540;
-                        -fx-font-size: 19;
-                        -fx-font-family: 'Agency FB';
-                        -fx-font-weight: bold;"/>
+            layoutY="800.0"
+            prefWidth="410.0"
+            prefHeight="55.0"
+            mnemonicParsing="false"
+            text="Add a Comment"
+            onAction="#handleAddComment"
+            style="-fx-background-color: #5486BA;
+                -fx-background-radius: 16;
+                -fx-border-color: #1E4D7B;
+                -fx-border-radius: 16;
+                -fx-text-fill: #0A2540;
+                -fx-font-size: 19;
+                -fx-font-family: 'Agency FB';
+                -fx-font-weight: bold;"/>
             <Button layoutX="15.0"
                     layoutY="865.0"
                     prefWidth="410.0"
