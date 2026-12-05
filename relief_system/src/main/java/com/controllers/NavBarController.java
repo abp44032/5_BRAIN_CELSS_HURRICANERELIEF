@@ -17,10 +17,11 @@ public class NavBarController {
     @FXML private ImageView profileIcon;
 
     // Remember which navigation tab is selected
-    private static String activeTab = "home";
+    private String activeTab = "home";
 
     @FXML
     private void initialize() {
+        activeTab = getActiveTabForPage(App.currentPage);
         updateIcons();
     }
 
@@ -60,6 +61,30 @@ public class NavBarController {
         ));
     }
 
+    public static String getActiveTabForPage(String page) {
+        switch (page) {
+            case "VolunteerHome":
+            case "VictimHome":
+                return "home";
+
+            case "CreateReliefRequest":
+                return "plus";
+
+            case "BrowseReliefRequest":
+            case "ViewReliefRequest":
+                return "list";
+
+            case "BrowseShelters":
+                return "location";
+
+            case "VolunteerProfile":
+            case "VictimProfile":
+                return "profile";
+
+            default:
+                return "";
+        }
+    }
     @FXML
     private void gotoHome() throws IOException {
         activeTab = "home";

@@ -17,6 +17,8 @@ public class App extends Application {
     private static Scene scene;
     public static String role;
 
+    public static String currentPage = "Welcome";
+
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("Welcome"), 440, 956);
@@ -28,6 +30,7 @@ public class App extends Application {
     }
 
     public static void setRoot(String fxml) throws IOException {
+        currentPage = fxml;
         scene.setRoot(loadFXML(fxml));
     }
 
@@ -45,7 +48,7 @@ public class App extends Application {
             setRoot("VictimHome");
         }
     }
-    public static void logout() throws IOException {
+   public static void logout() throws IOException {
         App.role = null;
         setRoot("Welcome");
     }
