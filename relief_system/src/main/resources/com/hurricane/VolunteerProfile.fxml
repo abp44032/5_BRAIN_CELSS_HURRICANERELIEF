@@ -371,13 +371,11 @@
         </Label>
 
         <Label fx:id="reviewLabel"
-               layoutX="38.0"
-               layoutY="667.0"
-        <Label layoutX="38.0"
-               layoutY="762.0"
-               prefWidth="295.0"
-               text="jsmith: Ben was a great help to me and my wife!"
-               textFill="#34495E">
+                layoutX="38.0"
+                layoutY="762.0"
+                prefWidth="295.0"
+                text="jsmith: Ben was a great help to me and my wife!"
+                textFill="#34495E">
             <font>
                 <Font name="Agency FB" size="15.0"/>
             </font>
@@ -408,7 +406,6 @@
                 prefHeight="55.0"
                 onAction="#saveChanges"
                 text="Save Changes"
-                onAction="#handleSaveChanges"
                 style="-fx-background-color: #5486BA;
                        -fx-background-radius: 15;
                        -fx-border-color: #1E4D7B;

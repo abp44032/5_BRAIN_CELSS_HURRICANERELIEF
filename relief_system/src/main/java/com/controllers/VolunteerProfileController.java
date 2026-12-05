@@ -140,6 +140,8 @@ public class VolunteerProfileController {
         currentUser.setFirstName(nameParts[0]);
         currentUser.setLastName(nameParts[1]);
         currentUser.setEmail(emailField.getText().trim());
+        currentUser.setSpecialty(specialtyField.getText().trim());
+        currentUser.setVehicle(vehicleField.getText().trim());
 
         String address = addressField.getText().trim();
 
