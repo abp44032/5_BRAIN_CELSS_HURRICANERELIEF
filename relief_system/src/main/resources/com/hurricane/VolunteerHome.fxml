@@ -11,6 +11,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.Group?>
 
 <AnchorPane prefHeight="956.0"
       prefWidth="440.0"
@@ -139,206 +140,222 @@
 
 
         <!-- REQUEST CARD 1 -->
-        <Rectangle layoutX="20.0"
-                   layoutY="294.0"
-                   width="405.0"
-                   height="120.0"
-                   arcWidth="18.0"
-                   arcHeight="18.0"
-                   fill="WHITE"
-                   stroke="#D5DDE5">
-            <effect>
-                <DropShadow offsetY="3.0"
-                            radius="5.0"
-                            color="#40000000"/>
-            </effect>
-        </Rectangle>
+        <Group fx:id="card1" onMouseClicked="#openCard1" style="-fx-cursor: hand;">
+              <Rectangle layoutX="20.0"
+                     layoutY="294.0"
+                     width="405.0"
+                     height="120.0"
+                     arcWidth="18.0"
+                     arcHeight="18.0"
+                     fill="WHITE"
+                     stroke="#D5DDE5">
+              <effect>
+                     <DropShadow offsetY="3.0"
+                                   radius="5.0"
+                                   color="#40000000"/>
+              </effect>
+              </Rectangle>
 
-        <Label layoutX="26.0"
-               layoutY="306.0"
-               text="Medical"
-               style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label fx:id="card1TypeLabel"
+                     layoutX="26.0"
+                     layoutY="306.0"
+                     text="Medical"
+                     style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Label layoutX="85.0"
-               layoutY="306.0"
-               text=":"
-               style="-fx-font-size: 15px; -fx-text-fill: #0A2540;"/>
+              <Label fx:id="card1ColonLabel" layoutX="85.0"
+                     layoutY="306.0"
+                     text=":"
+                     style="-fx-font-size: 15px; -fx-text-fill: #0A2540;"/>
 
-        <Label layoutX="96.0"
-               layoutY="306.0"
-               text="High"
-               style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label fx:id="card1SeverityLabel" layoutX="96.0"
+                     layoutY="306.0"
+                     text="High"
+                     style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Rectangle layoutX="314.0"
-                   layoutY="303.0"
-                   width="95.0"
-                   height="25.0"
-                   arcWidth="18.0"
-                   arcHeight="18.0"
-                   fill="#D7E8D0"
-                   stroke="#A5B99D"/>
+              <Rectangle layoutX="314.0"
+                     layoutY="303.0"
+                     width="95.0"
+                     height="25.0"
+                     arcWidth="18.0"
+                     arcHeight="18.0"
+                     fill="#D7E8D0"
+                     stroke="#A5B99D"/>
 
-        <Label layoutX="330.0"
-               layoutY="306.0"
-               text="Available"
-               style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label layoutX="330.0"
+                     layoutY="306.0"
+                     text="Available"
+                     style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Line startX="20.0" startY="0.0"
-              endX="405.0" endY="0.0"
-              layoutY="338.0"
-              stroke="#AAB5C0"/>
+              <Line startX="20.0" startY="0.0"
+                     endX="405.0" endY="0.0"
+                     layoutY="338.0"
+                     stroke="#AAB5C0"/>
 
-        <Label layoutX="26.0"
-               layoutY="346.0"
-               text="James Smith"
-               style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card1NameLabel" layoutX="26.0"
+                     layoutY="346.0"
+                     text="James Smith"
+                     style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-text-fill: #34495E;"/>
 
-        <Label layoutX="207.0"
-               layoutY="346.0"
-               text="123 Assembly St, Columbia SC"
-               style="-fx-font-family: 'System'; -fx-font-size: 11px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card1AddressLabel" layoutX="207.0"
+                     layoutY="346.0"
+                     text="123 Assembly St, Columbia SC"
+                     style="-fx-font-family: 'System'; -fx-font-size: 11px; -fx-text-fill: #34495E;"/>
 
-        <Label layoutX="26.0"
-               layoutY="371.0"
-               text="View details  →"
-               style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label layoutX="26.0"
+                     layoutY="371.0"
+                     text="View details  →"
+                     style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Label layoutX="288.0"
-               layoutY="371.0"
-               text="3 people"
-               style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card1PeopleLabel" layoutX="288.0"
+                     layoutY="371.0"
+                     text="3 people"
+                     style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
 
-        <Label layoutX="352.0"
-               layoutY="371.0"
-               text="· no pets"
-               style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card1PetsLabel" layoutX="352.0"
+                     layoutY="371.0"
+                     text="· no pets"
+                     style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
+       </Group>
 
 
         <!-- REQUEST CARD 2 -->
-        <Rectangle layoutX="20.0"
-                   layoutY="422.0"
-                   width="405.0"
-                   height="120.0"
-                   arcWidth="18.0"
-                   arcHeight="18.0"
-                   fill="WHITE"
-                   stroke="#D5DDE5">
-            <effect>
-                <DropShadow offsetY="3.0"
-                            radius="5.0"
-                            color="#40000000"/>
-            </effect>
-        </Rectangle>
+        <Group fx:id="card2" onMouseClicked="#openCard2" style="-fx-cursor: hand;">
+              <Rectangle layoutX="20.0"
+                     layoutY="422.0"
+                     width="405.0"
+                     height="120.0"
+                     arcWidth="18.0"
+                     arcHeight="18.0"
+                     fill="WHITE"
+                     stroke="#D5DDE5">
+              <effect>
+                     <DropShadow offsetY="3.0"
+                                   radius="5.0"
+                                   color="#40000000"/>
+              </effect>
+              </Rectangle>
 
-        <Label layoutX="26.0" layoutY="434.0"
-               text="Transport"
-               style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label fx:id="card2TypeLabel" layoutX="26.0" layoutY="434.0"
+                     text="Transport"
+                     style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Label layoutX="100.0" layoutY="434.0"
-               text=":"
-               style="-fx-font-size: 15px; -fx-text-fill: #0A2540;"/>
+              <Label fx:id="card2ColonLabel" layoutX="100.0" layoutY="434.0"
+                     text=":"
+                     style="-fx-font-size: 15px; -fx-text-fill: #0A2540;"/>
 
-        <Label layoutX="111.0" layoutY="434.0"
-               text="Low"
-               style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label fx:id="card2SeverityLabel" layoutX="111.0" layoutY="434.0"
+                     text="Low"
+                     style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Rectangle layoutX="314.0" layoutY="431.0"
-                   width="95.0" height="25.0"
-                   arcWidth="18.0" arcHeight="18.0"
-                   fill="#D7E8D0" stroke="#A5B99D"/>
+              <Rectangle layoutX="314.0" layoutY="431.0"
+                     width="95.0" height="25.0"
+                     arcWidth="18.0" arcHeight="18.0"
+                     fill="#D7E8D0" stroke="#A5B99D"/>
 
-        <Label layoutX="330.0" layoutY="434.0"
-               text="Available"
-               style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label layoutX="330.0" layoutY="434.0"
+                     text="Available"
+                     style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Line startX="20.0" startY="0.0"
-              endX="405.0" endY="0.0"
-              layoutY="466.0"
-              stroke="#AAB5C0"/>
+              <Line startX="20.0" startY="0.0"
+                     endX="405.0" endY="0.0"
+                     layoutY="466.0"
+                     stroke="#AAB5C0"/>
 
-        <Label layoutX="26.0" layoutY="474.0"
-               text="John Doe"
-               style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card2NameLabel" layoutX="26.0" layoutY="474.0"
+                     text="John Doe"
+                     style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-text-fill: #34495E;"/>
 
-        <Label layoutX="207.0" layoutY="474.0"
-               text="456 Main St, Columbia SC"
-               style="-fx-font-family: 'System'; -fx-font-size: 11px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card2AddressLabel" layoutX="207.0" layoutY="474.0"
+                     text="456 Main St, Columbia SC"
+                     style="-fx-font-family: 'System'; -fx-font-size: 11px; -fx-text-fill: #34495E;"/>
 
-        <Label layoutX="26.0" layoutY="499.0"
-               text="View details  →"
-               style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label layoutX="26.0" layoutY="499.0"
+                     text="View details  →"
+                     style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Label layoutX="288.0" layoutY="499.0"
-               text="1 person"
-               style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card2PeopleLabel" layoutX="288.0" layoutY="499.0"
+                     text="1 person"
+                     style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
 
-        <Label layoutX="352.0" layoutY="499.0"
-               text="· 1 pet"
-               style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card2PetsLabel" layoutX="352.0" layoutY="499.0"
+                     text="· 1 pet"
+                     style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
+       </Group>
 
 
         <!-- REQUEST CARD 3 -->
-        <Rectangle layoutX="20.0"
-                   layoutY="550.0"
-                   width="405.0"
-                   height="120.0"
-                   arcWidth="18.0"
-                   arcHeight="18.0"
-                   fill="WHITE"
-                   stroke="#D5DDE5">
-            <effect>
-                <DropShadow offsetY="3.0"
-                            radius="5.0"
-                            color="#40000000"/>
-            </effect>
-        </Rectangle>
+        <Group fx:id="card3" onMouseClicked="#openCard3" style="-fx-cursor: hand;">
+              <Rectangle layoutX="20.0"
+                     layoutY="550.0"
+                     width="405.0"
+                     height="120.0"
+                     arcWidth="18.0"
+                     arcHeight="18.0"
+                     fill="WHITE"
+                     stroke="#D5DDE5">
+              <effect>
+                     <DropShadow offsetY="3.0"
+                                   radius="5.0"
+                                   color="#40000000"/>
+              </effect>
+              </Rectangle>
 
-        <Label layoutX="26.0" layoutY="562.0"
-               text="Medical"
-               style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label fx:id="card3TypeLabel" layoutX="26.0" layoutY="562.0"
+                     text="Medical"
+                     style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Label layoutX="85.0" layoutY="562.0"
-               text=":"
-               style="-fx-font-size: 15px; -fx-text-fill: #0A2540;"/>
+              <Label fx:id="card3ColonLabel" layoutX="85.0" layoutY="562.0"
+                     text=":"
+                     style="-fx-font-size: 15px; -fx-text-fill: #0A2540;"/>
 
-        <Label layoutX="96.0" layoutY="562.0"
-               text="Medium"
-               style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label fx:id="card3SeverityLabel" layoutX="96.0" layoutY="562.0"
+                     text="Medium"
+                     style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Rectangle layoutX="314.0" layoutY="559.0"
-                   width="95.0" height="25.0"
-                   arcWidth="18.0" arcHeight="18.0"
-                   fill="#D7E8D0" stroke="#A5B99D"/>
+              <Rectangle layoutX="314.0" layoutY="559.0"
+                     width="95.0" height="25.0"
+                     arcWidth="18.0" arcHeight="18.0"
+                     fill="#D7E8D0" stroke="#A5B99D"/>
 
-        <Label layoutX="330.0" layoutY="562.0"
-               text="Available"
-               style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label layoutX="330.0" layoutY="562.0"
+                     text="Available"
+                     style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Line startX="20.0" startY="0.0"
-              endX="405.0" endY="0.0"
-              layoutY="594.0"
-              stroke="#AAB5C0"/>
+              <Line startX="20.0" startY="0.0"
+                     endX="405.0" endY="0.0"
+                     layoutY="594.0"
+                     stroke="#AAB5C0"/>
 
-        <Label layoutX="26.0" layoutY="602.0"
-               text="Steve Johnson"
-               style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card3NameLabel" layoutX="26.0" layoutY="602.0"
+                     text="Steve Johnson"
+                     style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-text-fill: #34495E;"/>
 
-        <Label layoutX="207.0" layoutY="602.0"
-               text="789 Harden St, Columbia SC"
-               style="-fx-font-family: 'System'; -fx-font-size: 11px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card3AddressLabel" layoutX="207.0" layoutY="602.0"
+                     text="789 Harden St, Columbia SC"
+                     style="-fx-font-family: 'System'; -fx-font-size: 11px; -fx-text-fill: #34495E;"/>
 
-        <Label layoutX="26.0" layoutY="627.0"
-               text="View details  →"
-               style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
+              <Label layoutX="26.0" layoutY="627.0"
+                     text="View details  →"
+                     style="-fx-font-family: 'System'; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0A2540;"/>
 
-        <Label layoutX="288.0" layoutY="627.0"
-               text="1 person"
-               style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card3PeopleLabel" layoutX="288.0" layoutY="627.0"
+                     text="1 person"
+                     style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
 
-        <Label layoutX="352.0" layoutY="627.0"
-               text="· no pets"
-               style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
+              <Label fx:id="card3PetsLabel" layoutX="352.0" layoutY="627.0"
+                     text="· no pets"
+                     style="-fx-font-family: 'System'; -fx-font-size: 12px; -fx-text-fill: #34495E;"/>
+       </Group>
 
+       <!-- Shown when there are no open requests -->
+       <Label fx:id="noRequestsLabel"
+              layoutX="20.0"
+              layoutY="294.0"
+              prefWidth="405.0"
+              wrapText="true"
+              visible="false"
+              text="No open requests right now. Check back soon."
+              style="-fx-font-family: 'System'; -fx-font-size: 15px; -fx-text-fill: #34495E;"/>
 
         <!-- VIEW MORE REQUESTS -->
         <Label onMouseClicked="#viewMoreRequests"

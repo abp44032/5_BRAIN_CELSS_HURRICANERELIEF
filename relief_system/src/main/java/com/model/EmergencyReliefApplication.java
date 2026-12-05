@@ -7,6 +7,7 @@ public class EmergencyReliefApplication {
 
     private UserList userList;
     private User currentUser;
+    private ReliefRequest selectedRequest;
 
     private EmergencyReliefApplication() {
         userList = UserList.getInstance();
@@ -244,6 +245,55 @@ public class EmergencyReliefApplication {
             }
         }
         return null;
+    }
+
+    /**
+     * Returns every request that no volunteer has accepted yet
+     * sorted by highest priority
+     * @return list of open requests
+     */
+    public ArrayList<ReliefRequest> getOpenRequests() {
+        ArrayList<ReliefRequest> open = new ArrayList<>();
+        for (ReliefRequest request : ReliefRequestList.getInstance().getRequestsSortedByPriority()) {
+            boolean notAccepted = request.getAcceptedBy() == null || request.getAcceptedBy().isBlank();
+            if (request.getStatus() == RequestStatus.RECEIVED && notAccepted) {
+                open.add(request);
+            }
+        }
+        return open;
+    }
+
+    /**
+     * Returns the full name of the user who created a request
+     * @param request the request
+     * @return creator's name; unknown resident for older requests
+     */
+    public String getRequesterName(ReliefRequest request) {
+        if (request == null || request.getCreatedBy() == null) {
+            return "Unknown resident";
+        }
+
+        User user = userList.getUser(request.getCreatedBy());
+        if (user == null) {
+            return request.getCreatedBy();
+        }
+        return user.getFirstName() + " " + user.getLastName();
+    }
+
+    /**
+     * Remembers which request a volunteer clicked on
+     * @param request selected request
+     */
+    public void setSelectedRequest(ReliefRequest request) {
+        selectedRequest = request;
+    }
+
+    /**
+     * returns the request a volunteer clicked on
+     * @return selected request
+     */
+    public ReliefRequest getSelectedRequest() {
+        return selectedRequest;
     }
 
     /**

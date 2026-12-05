@@ -228,6 +228,70 @@ public class ReliefRequest {
     }
 
     /**
+     * Returns a short title for display
+     * @return the type and severity of the request as text
+     */
+    public String getTitleText() {
+        return formatEnum(type.toString()) + " · " + formatEnum(severity.toString()); 
+    }
+
+    /**
+     * Returns the people and pets for display (ex; 2 people · no pets)
+     * pets typed in the "add pet details" section are saved in the description
+     * @return people and pets as text
+     */
+    public String getPeopleText() {
+        return getPeopleCountText() + " · " + getPetsText();
+    }
+
+    /**
+     * Returns the number of people for display (ex; 1 person, 2 people)
+     * @return people count as text
+     */
+    public String getPeopleCountText() {
+        return totalPeople == 1 ? "1 person" : totalPeople + " people";
+    }
+
+    /**
+     * Returns the pets for display (ex; no pets, 1 pet)
+     * @return pets as text
+     */
+    public String getPetsText() {
+        if (pets != null && !pets.isEmpty()) {
+            return pets.size() == 1 ? "1 pet" : pets.size() + " pets";
+        }
+        if (description != null && description.contains("Pets: ")) {
+            return "pets noted";
+        }
+        return "no pets";
+    }
+
+    /**
+     * returns the location for display
+     * @return joined non-empty parts of location
+     */
+    public String getLocationText() {
+        if (location == null) {
+            return "No location given";
+        }
+        String[] parts = {
+            location.getAddress(), location.getCity(), location.getState(), location.getZip()
+        };
+        String text = "";
+        for(String part : parts) {
+            if (part != null && !part.isBlank()) {
+                text += text.isEmpty() ? part : ", " + part;
+            }
+        }
+        return text.isEmpty() ? "No location given" : text;
+    }
+
+    public static String formatEnum(String value) {
+        String text = value.replace("_", " ").toLowerCase();
+        return text.substring(0, 1).toUpperCase() + text.substring(1);
+    }
+
+    /**
      * Calculates the priority of the relief request based on its severity and urgency.
      * @return the priority value
      */
