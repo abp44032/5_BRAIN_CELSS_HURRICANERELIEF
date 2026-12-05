@@ -371,8 +371,24 @@ public class EmergencyReliefApplication {
         }
     }
 
-    public void deleteRequest(ReliefRequest request) {
-        // TODO
+    public boolean deleteRequest(ReliefRequest request) {
+        if (request == null || currentUser == null) {
+            return false;
+        }
+
+        // Only the user who created the request can delete it
+        if (request.getCreatedBy() == null ||
+            !currentUser.getUsername().equalsIgnoreCase(request.getCreatedBy())) {
+            return false;
+        }
+
+        // Only allow deletion before a volunteer accepts it
+        if (request.getStatus() != RequestStatus.RECEIVED) {
+            return false;
+        }
+
+        request.delete();
+        return DataWriter.saveReliefRequests();
     }
 
     public void reviewRequest(ReliefRequest request) {

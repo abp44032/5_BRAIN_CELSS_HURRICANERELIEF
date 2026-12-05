@@ -432,6 +432,19 @@
                         -fx-font-size: 19;
                         -fx-font-family: 'Agency FB';
                         -fx-font-weight: bold;"/>
+            <Button layoutX="15.0"
+                    layoutY="865.0"
+                    prefWidth="410.0"
+                    prefHeight="50.0"
+                    mnemonicParsing="false"
+                    text="Delete Request"
+                    onAction="#handleDeleteRequest"
+                    style="-fx-background-color: #D9534F;
+                        -fx-background-radius: 16;
+                        -fx-text-fill: white;
+                        -fx-font-size: 19;
+                        -fx-font-family: 'Agency FB';
+                        -fx-font-weight: bold;"/>
         </Group>
 
                 <!-- BOTTOM NAVIGATION -->

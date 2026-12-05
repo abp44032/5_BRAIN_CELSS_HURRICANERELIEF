@@ -1,5 +1,6 @@
 package com.controllers;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import com.hurricane.App;
@@ -23,6 +24,10 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.web.WebView;
 import javafx.util.Duration;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
+import java.util.Optional;
 
 public class ViewReliefRequestController {
 
@@ -150,6 +155,42 @@ public class ViewReliefRequestController {
                     location.getState() == null ? "" : location.getState(),
                     location.getZip() == null ? "" : location.getZip()
             ));
+        }
+    }
+
+    @FXML
+    private void handleDeleteRequest() {
+        Alert confirmation = new Alert(AlertType.CONFIRMATION);
+        confirmation.setTitle("Delete Request");
+        confirmation.setHeaderText("Delete your relief request?");
+        confirmation.setContentText(
+            "Are you sure you want to cancel this request?"
+        );
+
+        Optional<ButtonType> result = confirmation.showAndWait();
+
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            ReliefRequest request =
+                EmergencyReliefApplication.getInstance().getActiveRequest();
+
+            boolean deleted =
+                EmergencyReliefApplication.getInstance().deleteRequest(request);
+
+            if (deleted) {
+                try {
+                    App.setRoot("VictimHome");
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            } else {
+                Alert error = new Alert(AlertType.ERROR);
+                error.setTitle("Unable to Delete");
+                error.setHeaderText("Request could not be deleted");
+                error.setContentText(
+                    "Only your own unaccepted request can be cancelled."
+                );
+                error.showAndWait();
+            }
         }
     }
 
@@ -386,7 +427,6 @@ public class ViewReliefRequestController {
                 currentStage = 0;
                 break;
         }
-
         // Update Circles and Labels
         for (int i = 0; i < circles.length; i++) {
 
