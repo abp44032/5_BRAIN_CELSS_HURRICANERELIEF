@@ -6,9 +6,13 @@ import java.util.ArrayList;
 import com.hurricane.App;
 import com.model.EmergencyReliefApplication;
 import com.model.ReliefRequest;
+import com.model.ReliefRequestList;
+import com.model.RequestStatus;
+import com.model.User;
 
 import javafx.fxml.FXML;
 import javafx.scene.Group;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 
 public class VolunteerHomeController {
@@ -106,4 +110,84 @@ public class VolunteerHomeController {
     private void viewMoreRequests() throws IOException {
         App.setRoot("BrowseReliefRequest");
     }
+
+    @FXML
+    private void quickAccept() {
+    User volunteer = app.getCurrentUser();
+
+    if (volunteer == null) {
+        showMessage("Not Logged In", "Please log in as a volunteer first.");
+        return;
+    }
+
+    for (ReliefRequest request : ReliefRequestList.getInstance().getRequests()) {
+        if (request.getStatus() == RequestStatus.RECEIVED) {
+            boolean accepted = app.acceptRequest(request, volunteer);
+
+            if (accepted) {
+                showMessage(
+                        "Request Accepted",
+                        "You accepted a " + request.getType()
+                                + " request. The victim has been notified."
+                );
+            } else {
+                showMessage(
+                        "Could Not Accept Request",
+                        "This request could not be accepted."
+                );
+            }
+            return;
+        }
+    }
+
+    showMessage(
+            "No Requests Available",
+            "There are no open relief requests to accept right now."
+    );
+}
+
+    @FXML
+    private void callVictim() {
+    User volunteer = app.getCurrentUser();
+
+    if (volunteer == null) {
+        showMessage("Not Logged In", "Please log in as a volunteer first.");
+        return;
+    }
+
+    String volunteerName = volunteer.getFirstName()
+            + " " + volunteer.getLastName();
+
+    for (ReliefRequest request : ReliefRequestList.getInstance().getRequests()) {
+        if (request.getStatus() == RequestStatus.ACCEPTED
+                && volunteerName.equals(request.getAcceptedBy())) {
+
+            String contact = request.getContactInformation();
+
+            if (contact == null || contact.isBlank()) {
+                contact = "No contact information was provided.";
+            }
+
+            showMessage(
+                    "Victim Contact Information",
+                    "Contact the victim using: " + contact
+            );
+            return;
+        }
+    }
+
+    showMessage(
+            "No Accepted Request",
+            "Accept a relief request before contacting a victim."
+    );
+}
+
+    private void showMessage(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+}
+
 }
