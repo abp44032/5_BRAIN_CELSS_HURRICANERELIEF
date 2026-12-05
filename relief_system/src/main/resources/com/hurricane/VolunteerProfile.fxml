@@ -14,7 +14,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 
-<AnchorPane prefHeight="956.0"
+<AnchorPane prefHeight="1060.0"
       prefWidth="440.0"
       fx:controller="com.controllers.VolunteerProfileController"
       style="-fx-background-color: #F6F8FB;"
