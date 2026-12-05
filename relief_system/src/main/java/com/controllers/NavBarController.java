@@ -94,7 +94,8 @@ public class NavBarController {
     @FXML
     private void gotoCreateRequest() throws IOException {
         activeTab = "plus";
-        App.setRoot("CreateReliefRequest");
+        // volunteers see accepted requests; victims create a new request
+        App.setRoot(isVolunteer() ? "VolunteerAcceptedRequest" : "CreateReliefRequest");
     }
 
     @FXML
