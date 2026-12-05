@@ -91,6 +91,11 @@ public class VictimHomeController {
         alert.showAndWait();
     }
 
+    @FXML
+    private void openMyRequests() throws IOException {
+        App.setRoot("MyRequests");
+    }
+    
     private String formatEnum(String value) {
         String text = value.replace("_", " ").toLowerCase();
         return text.substring(0, 1).toUpperCase() + text.substring(1);

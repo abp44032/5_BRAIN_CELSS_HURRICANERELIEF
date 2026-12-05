@@ -83,13 +83,21 @@ public class ViewReliefRequestController {
                 "29401"
         ); */
 
-        ReliefRequest request = EmergencyReliefApplication.getInstance().getActiveRequest();
-        if(request == null) {
+        ReliefRequest request = EmergencyReliefApplication.getInstance().getSelectedRequest();
+
+        if (request == null) {
+            request = EmergencyReliefApplication.getInstance().getActiveRequest();
+        }
+
+        if (request == null) {
             requestSummaryLabel.setText("No active request");
             requestContent.setVisible(false);
             noRequestLabel.setVisible(true);
             return;
         }
+
+        requestContent.setVisible(true);
+        noRequestLabel.setVisible(false);
 
         // Header (Medical, High severity, Urgency Critical)
         requestSummaryLabel.setText(
@@ -232,6 +240,11 @@ public class ViewReliefRequestController {
                 error.showAndWait();
             }
         }
+    }
+
+   @FXML
+    private void openMyRequests() throws IOException {
+        App.setRoot("MyRequests");
     }
 
     // Turns enum names like "FIRE_PROTECTION" into "Fire protection"

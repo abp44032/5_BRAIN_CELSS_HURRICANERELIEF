@@ -9,18 +9,20 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
 
 <BorderPane prefWidth="440.0"
             prefHeight="956.0"
-            style="-fx-background-color: #FFFFFF;"
+            style="-fx-background-color: #F6F8FB;"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.controllers.ShelterInfoController">
 
     <!-- GO BACK -->
     <top>
-        <Pane prefWidth="440.0" prefHeight="55.0"
-              style="-fx-background-color: white;">
+        <Pane prefWidth="440.0"
+              prefHeight="55.0"
+              style="-fx-background-color: #F6F8FB;">
             <children>
                 <Button layoutX="20.0"
                         layoutY="7.0"
@@ -28,8 +30,8 @@
                         onAction="#goBack"
                         prefWidth="120.0"
                         prefHeight="40.0"
-                        style="-fx-background-color: #0A2540;
-                               -fx-background-radius: 20;
+                        style="-fx-background-color: #5486BA;
+                               -fx-background-radius: 12;
                                -fx-text-fill: white;
                                -fx-font-size: 15px;
                                -fx-font-weight: bold;
@@ -41,47 +43,96 @@
     <center>
         <ScrollPane fitToWidth="true"
                     hbarPolicy="NEVER"
-                    style="-fx-background: white;
-                           -fx-background-color: white;">
+                    style="-fx-background-color: #F6F8FB;
+                           -fx-background: #F6F8FB;
+                           -fx-border-color: transparent;">
 
             <content>
                 <VBox prefWidth="440.0" spacing="0">
 
-                    <!-- HEADER -->
-                    <Pane prefWidth="440.0" prefHeight="180.0">
-                        <children>
-                            <ImageView fitWidth="440.0"
-                                       fitHeight="170.0"
-                                       preserveRatio="false">
-                                <image>
-                                    <Image url="@images/hurricane%20image%20Header.png"/>
-                                </image>
-                            </ImageView>
+                    
+        <!-- HURRICANE HEADER -->
+        <Pane layoutX="0.0"
+              layoutY="0.0"
+              prefWidth="440.0"
+              prefHeight="165.0">
 
-                            <Label layoutX="20.0"
-                                   layoutY="48.0"
-                                   text="Shelter Information"
-                                   style="-fx-font-family: 'Georgia';
-                                          -fx-font-size: 30px;
-                                          -fx-font-weight: bold;
-                                          -fx-text-fill: white;"/>
+            <clip>
+                <Rectangle width="440.0" height="165.0"/>
+            </clip>
 
-                            <Label fx:id="shelterNameLabel"
-                                   layoutX="20.0"
-                                   layoutY="95.0"
-                                   prefWidth="400.0"
-                                   style="-fx-font-size: 17px;
-                                          -fx-text-fill: white;"/>
-                        </children>
-                    </Pane>
+            <children>
 
-                    <!-- BEDS -->
+                <ImageView fitWidth="440.0"
+                           fitHeight="153.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="147.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="141.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="136.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <ImageView fitWidth="440.0"
+                           fitHeight="130.0"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/hurricane%20image%20Header.png"/>
+                    </image>
+                </ImageView>
+
+                <Label fx:id="shelterNameLabel"
+                            layoutX="17.0"
+                            layoutY="15.0"
+                            prefWidth="405.0"
+                            prefHeight="45.0"
+                            wrapText="false"
+                            style="-fx-font-family: 'Georgia';
+                                    -fx-font-size: 25px;
+                                    -fx-font-weight: bold;
+                                    -fx-text-fill: white;"/>
+
+                <Label layoutX="17.0"
+                            layoutY="68.0"
+                            prefWidth="405.0"
+                            prefHeight="25.0"
+                            text="Shelter information and available resources"
+                            style="-fx-font-size: 14px;
+                                    -fx-text-fill: white;"/>
+
+            </children>
+        </Pane>
+        <!-- END HEADER -->
+
+                    <!-- SHELTER CAPACITY -->
                     <VBox spacing="12"
-                          style="-fx-padding: 10 20 20 20;">
+                          style="-fx-padding: 15 20 20 20;">
 
-                        <Label text="Shelter capacity"
+                        <Label text="Shelter Capacity"
                                style="-fx-font-family: 'Georgia';
-                                      -fx-font-size: 20px;
+                                      -fx-font-size: 22px;
                                       -fx-font-weight: bold;
                                       -fx-text-fill: #0A2540;"/>
 
@@ -89,13 +140,13 @@
                               style="-fx-padding: 20;
                                      -fx-background-color: white;
                                      -fx-background-radius: 18;
-                                     -fx-border-color: #E0E0E0;
+                                     -fx-border-color: #D5DDE5;
                                      -fx-border-radius: 18;">
 
                             <Label fx:id="bedsLabel"
                                    text="40 of 100 beds in use"
                                    style="-fx-font-family: 'Georgia';
-                                          -fx-font-size: 25px;
+                                          -fx-font-size: 23px;
                                           -fx-font-weight: bold;
                                           -fx-text-fill: #0A2540;"/>
 
@@ -104,7 +155,7 @@
                                          prefWidth="390"
                                          prefHeight="18"
                                          maxWidth="Infinity"
-                                         style="-fx-accent: #0A3555;"/>
+                                         style="-fx-accent: #5486BA;"/>
                         </VBox>
                     </VBox>
 
@@ -112,31 +163,31 @@
                     <VBox spacing="12"
                           style="-fx-padding: 0 20 22 20;">
 
-                        <Label text="Shelter status"
+                        <Label text="Shelter Status"
                                style="-fx-font-family: 'Georgia';
-                                      -fx-font-size: 20px;
+                                      -fx-font-size: 22px;
                                       -fx-font-weight: bold;
                                       -fx-text-fill: #0A2540;"/>
 
                         <Label fx:id="statusLabel"
                                text="Open"
-                               prefWidth="390"
+                               prefWidth="400"
                                prefHeight="48"
                                alignment="CENTER"
                                style="-fx-background-color: #E5F2E8;
-                                      -fx-background-radius: 20;
+                                      -fx-background-radius: 14;
                                       -fx-text-fill: #246B3D;
                                       -fx-font-size: 18px;
                                       -fx-font-weight: bold;"/>
                     </VBox>
 
-                    <!-- SUPPLIES -->
+                    <!-- AVAILABLE SUPPLIES -->
                     <VBox spacing="12"
-                          style="-fx-padding: 0 20 22 20;">
+                          style="-fx-padding: 0 20 25 20;">
 
-                        <Label text="Available supplies"
+                        <Label text="Available Supplies"
                                style="-fx-font-family: 'Georgia';
-                                      -fx-font-size: 20px;
+                                      -fx-font-size: 22px;
                                       -fx-font-weight: bold;
                                       -fx-text-fill: #0A2540;"/>
 
@@ -144,14 +195,14 @@
                               style="-fx-padding: 16 12;
                                      -fx-background-color: white;
                                      -fx-background-radius: 18;
-                                     -fx-border-color: #E0E0E0;
+                                     -fx-border-color: #D5DDE5;
                                      -fx-border-radius: 18;">
 
                             <Pane prefHeight="46">
                                 <children>
                                     <Label layoutX="0"
                                            layoutY="10"
-                                           text="Bottled water"
+                                           text="Bottled Water"
                                            style="-fx-font-size: 19px;
                                                   -fx-font-weight: bold;
                                                   -fx-text-fill: #0A2540;"/>
@@ -162,7 +213,7 @@
                                            text="100"
                                            style="-fx-font-size: 20px;
                                                   -fx-font-weight: bold;
-                                                  -fx-text-fill: #0A2540;"/>
+                                                  -fx-text-fill: #5486BA;"/>
                                 </children>
                             </Pane>
 
@@ -170,7 +221,7 @@
                                 <children>
                                     <Label layoutX="0"
                                            layoutY="10"
-                                           text="First aid kits"
+                                           text="First Aid Kits"
                                            style="-fx-font-size: 19px;
                                                   -fx-font-weight: bold;
                                                   -fx-text-fill: #0A2540;"/>
@@ -181,7 +232,7 @@
                                            text="50"
                                            style="-fx-font-size: 20px;
                                                   -fx-font-weight: bold;
-                                                  -fx-text-fill: #0A2540;"/>
+                                                  -fx-text-fill: #5486BA;"/>
                                 </children>
                             </Pane>
 
@@ -200,7 +251,7 @@
                                            text="100"
                                            style="-fx-font-size: 20px;
                                                   -fx-font-weight: bold;
-                                                  -fx-text-fill: #0A2540;"/>
+                                                  -fx-text-fill: #5486BA;"/>
                                 </children>
                             </Pane>
 
