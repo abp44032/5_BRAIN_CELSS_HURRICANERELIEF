@@ -4,10 +4,13 @@ import java.io.IOException;
 import com.hurricane.App;
 import com.model.EmergencyReliefApplication;
 import com.model.User;
+import com.model.DataWriter;
+import com.model.Location;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert;
 
 public class VolunteerProfileController {
 
@@ -21,6 +24,9 @@ public class VolunteerProfileController {
     private Label usernameLabel;
 
     @FXML
+    private Label reviewLabel;
+
+    @FXML
     private TextField fullNameField;
 
     @FXML
@@ -29,12 +35,15 @@ public class VolunteerProfileController {
     @FXML
     private TextField addressField;
 
+    private EmergencyReliefApplication app;
+    private User currentUser;
+
     @FXML
     public void initialize() {
-        EmergencyReliefApplication app =
-                EmergencyReliefApplication.getInstance();
+       app = EmergencyReliefApplication.getInstance();
+       currentUser = app.getCurrentUser();
 
-        User user = app.getCurrentUser();
+        User user = currentUser;
 
         if (user == null) {
             initialsLabel.setText("--");
@@ -49,6 +58,11 @@ public class VolunteerProfileController {
         String firstName = user.getFirstName();
         String lastName = user.getLastName();
         String fullName = firstName + " " + lastName;
+
+        reviewLabel.setText(
+                "jsmith: " + firstName
+              + " was a great help to me and my wife!"
+        );
 
         String initials = "";
 
@@ -74,7 +88,67 @@ public class VolunteerProfileController {
     }
 
     @FXML
+    private void saveChanges() {
+        if (currentUser == null) {
+            return;
+        }
+
+        String[] nameParts = fullNameField.getText().trim().split("\\s+", 2);
+
+        if (nameParts.length < 2) {
+            showMessage(
+                    Alert.AlertType.ERROR,
+                    "Name Needed",
+                    "Please enter both a first and last name."
+            );
+            return;
+        }
+
+        currentUser.setFirstName(nameParts[0]);
+        currentUser.setLastName(nameParts[1]);
+        currentUser.setEmail(emailField.getText().trim());
+
+        String address = addressField.getText().trim();
+
+        if (!address.isEmpty() && !address.equals("No address provided")) {
+            currentUser.setLocation(new Location(address, "", "", ""));
+        }
+
+        boolean saved = DataWriter.saveUsers();
+
+        if (saved) {
+            profileNameLabel.setText(
+                    currentUser.getFirstName() + " "
+                    + currentUser.getLastName()
+            );
+
+            initialsLabel.setText(
+                    (currentUser.getFirstName().substring(0, 1)
+                    + currentUser.getLastName().substring(0, 1))
+                    .toUpperCase()
+            );
+
+            showMessage(
+                    Alert.AlertType.INFORMATION,
+                    "Changes Saved",
+                    "Your profile information was saved."
+        );
+    }
+}
+
+    private void showMessage(
+        Alert.AlertType type, String title, String message) {
+
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+}
+
+    @FXML
     private void handleLogout() throws IOException {
+        app.logout();
         App.setRoot("Welcome");
     }
 }

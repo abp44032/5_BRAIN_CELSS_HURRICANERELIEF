@@ -321,7 +321,8 @@
             </font>
         </Label>
 
-        <Label layoutX="38.0"
+        <Label fx:id="reviewLabel"
+               layoutX="38.0"
                layoutY="667.0"
                prefWidth="295.0"
                text="jsmith: Ben was a great help to me and my wife!"
@@ -354,6 +355,7 @@
                 layoutY="780.0"
                 prefWidth="420.0"
                 prefHeight="55.0"
+                onAction="#saveChanges"
                 text="Save Changes"
                 style="-fx-background-color: #5486BA;
                        -fx-background-radius: 15;

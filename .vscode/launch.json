@@ -2,19 +2,26 @@
   "version": "0.2.0",
   "configurations": [
     {
-        "type": "java",
-        "name": "App",
-        "request": "launch",
-        "mainClass": "com.hurricane/com.hurricane.App",
-        "projectName": "demo"
+      "type": "java",
+      "name": "User",
+      "request": "launch",
+      "mainClass": "com.hurricane/com.model.User",
+      "projectName": "demo"
     },
     {
-        "type": "java",
-        "name": "App",
-        "request": "launch",
-        "mainClass": "com.hurricane/com.hurricane.App",
-        "projectName": "relief_system",
-        "envFile": "${workspaceFolder}/.env"
+      "type": "java",
+      "name": "App",
+      "request": "launch",
+      "mainClass": "com.hurricane/com.hurricane.App",
+      "projectName": "demo"
+    },
+    {
+      "type": "java",
+      "name": "App",
+      "request": "launch",
+      "mainClass": "com.hurricane/com.hurricane.App",
+      "projectName": "relief_system",
+      "envFile": "${workspaceFolder}/.env"
     }
   ]
 }

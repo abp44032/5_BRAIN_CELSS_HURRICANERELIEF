@@ -247,6 +247,18 @@ public void setEmergencyContactPhone(String emergencyContactPhone) {
     this.emergencyContactPhone = emergencyContactPhone;
 }
 
+public void setFirstName(String firstName) {
+    this.firstName = firstName;
+}
+
+public void setLastName(String lastName) {
+    this.lastName = lastName;
+}
+
+public void setEmail(String email) {
+    this.email = email;
+}
+
     @Override
     public String toString() {
         return firstName + " " + lastName + " (" + username + ")";
