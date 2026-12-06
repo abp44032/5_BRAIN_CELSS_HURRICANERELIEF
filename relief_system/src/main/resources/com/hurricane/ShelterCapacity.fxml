@@ -10,12 +10,25 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 
-<BorderPane prefHeight="956.0" prefWidth="440.0" style="-fx-background-color: white;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ShelterCapacityController">
+<BorderPane prefHeight="956.0" 
+            prefWidth="440.0" 
+            style="-fx-background-color: white;" 
+            stylesheets="@styles.css" 
+            xmlns="http://javafx.com/javafx/26" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.controllers.ShelterCapacityController">
 
    <center>
-    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent;" vbarPolicy="AS_NEEDED">
+    <ScrollPane fitToWidth="true" 
+                hbarPolicy="NEVER" 
+                style="-fx-background-color: transparent;" 
+                vbarPolicy="AS_NEEDED">
         <content>
-            <Pane minHeight="860.0" minWidth="0.0" prefHeight="860.0" prefWidth="440.0" style="-fx-background-color: white;">
+            <Pane minHeight="860.0" 
+                  minWidth="0.0" 
+                  prefHeight="860.0" 
+                  prefWidth="440.0" 
+                  style="-fx-background-color: white;">
 
                 <children>
 

@@ -11,7 +11,17 @@
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.shape.Rectangle?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="956.0" prefWidth="440.0" styleClass="welcome-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.WelcomeController">
+<Pane maxHeight="-Infinity" 
+      maxWidth="-Infinity" 
+      minHeight="-Infinity" 
+      minWidth="-Infinity" 
+      prefHeight="956.0" 
+      prefWidth="440.0" 
+      styleClass="welcome-root" 
+      stylesheets="@styles.css" 
+      xmlns="http://javafx.com/javafx/26" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.controllers.WelcomeController">
 
     <children>
 

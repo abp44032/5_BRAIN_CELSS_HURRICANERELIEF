@@ -14,6 +14,11 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
+/**
+ * Controller for the Volunteer Accepted Request screen.
+ * It displays the details of the accepted relief request and allows
+ * the volunteer to mark it as completed or browse for new requests.
+ */
 public class VolunteerAcceptedRequestController {
 
     @FXML private Label summaryLabel;
@@ -31,6 +36,11 @@ public class VolunteerAcceptedRequestController {
     private EmergencyReliefApplication app;
     private ReliefRequest request;
 
+    /**
+     * Initializes the controller by loading the accepted relief request
+     * and updating the display accordingly. If there is no accepted request,
+     * it shows a message indicating that.
+     */
     @FXML
     public void initialize() {
         app = EmergencyReliefApplication.getInstance();
@@ -60,6 +70,10 @@ public class VolunteerAcceptedRequestController {
         contactLabel.setManaged(hasContact);
     }
 
+    /**
+     * Shows or hides the request card and empty state based on the provided flag.
+     * @param show true to show the request card, false to show the empty state
+     */
     private void showCard(boolean show) {
         requestCard.setVisible(show);
         requestCard.setManaged(show);
@@ -69,6 +83,11 @@ public class VolunteerAcceptedRequestController {
         completeButton.setManaged(show);
     }
 
+    /**
+     * Handles the action for marking the accepted request as completed.
+     * Displays a confirmation dialog and updates the request status if confirmed.
+     * @throws IOException if navigation fails
+     */
     @FXML 
     private void markCompleted() throws IOException {
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
@@ -97,6 +116,10 @@ public class VolunteerAcceptedRequestController {
         }
     }
 
+    /**
+     * Navigates the user to the Browse Relief Requests screen.
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void browseRequests() throws IOException {
         App.setRoot("BrowseReliefRequest");

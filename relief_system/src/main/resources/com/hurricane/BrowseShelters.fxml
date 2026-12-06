@@ -26,7 +26,10 @@
             <children>
 
         <!-- HEADER -->
-        <Pane layoutX="0.0" layoutY="0.0" prefWidth="440.0" prefHeight="216.0">
+        <Pane layoutX="0.0" 
+              layoutY="0.0" 
+              prefWidth="440.0" 
+              prefHeight="216.0">
             <clip>
                 <Rectangle width="440.0" height="216.0"/>
             </clip>

@@ -399,6 +399,11 @@ public class EmergencyReliefApplication {
         return saved;
     }
 
+    /**
+     * Deletes a relief request from the system if it is still pending and was created by the current user.
+     * @param request the relief request to be deleted
+     * @return true if the request was successfully deleted, false otherwise
+     */
     public boolean deleteRequest(ReliefRequest request) {
         if (request == null || currentUser == null) {
             return false;
@@ -423,6 +428,14 @@ public class EmergencyReliefApplication {
         // TODO
     }
 
+    /**
+     * Submits a review for a completed relief request that the current user created.
+     * The review includes a rating and an optional text review.
+     * @param request the relief request being reviewed
+     * @param rating the rating given to the volunteer (1-5)
+     * @param review an optional text review of the volunteer
+     * @return true if the review was submitted successfully, false otherwise
+     */
     public boolean submitVolunteerReview(ReliefRequest request, int rating, String review) {
 
         if (request == null || currentUser == null) {
@@ -464,6 +477,12 @@ public class EmergencyReliefApplication {
         return true;
     }
 
+    /**
+     * Checks if a volunteer is the assigned volunteer for a given request.
+     * @param request the relief request
+     * @param volunteer the volunteer to check
+     * @return true if the volunteer is assigned to the request, false otherwise
+     */
     private boolean isAssignedVolunteer(ReliefRequest request, User volunteer) {
 
         if (request == null || volunteer == null) {
@@ -479,6 +498,10 @@ public class EmergencyReliefApplication {
         return volunteerName.equalsIgnoreCase(request.getAcceptedBy());
     }
 
+    /**
+     * Returns a list of completed requests for the current volunteer that have reviews.
+     * @return a list of completed requests with reviews
+     */
     public ArrayList<ReliefRequest> getVolunteerReviews() {
         ArrayList<ReliefRequest> reviews = new ArrayList<>();
 
@@ -499,6 +522,10 @@ public class EmergencyReliefApplication {
         return reviews;
     }
 
+    /**
+     * Returns the average rating of the current volunteer based on completed requests.
+     * @return the average rating, or 0.0 if there are no reviews
+     */
     public double getVolunteerAverageRating() {
         ArrayList<ReliefRequest> reviews = getVolunteerReviews();
 
@@ -515,6 +542,10 @@ public class EmergencyReliefApplication {
         return total / reviews.size();
     }
 
+    /**
+     * Returns the number of completed requests for the current volunteer.
+     * @return the count of completed requests
+     */
     public int getVolunteerCompletedRequestCount() {
         int count = 0;
 

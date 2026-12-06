@@ -12,35 +12,68 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
+/**
+ * Controller for the victim profile screen.
+ * It allows victims to view and edit their profile information,
+ * including emergency contact details, and to log out of the application.
+ */
 public class VictimProfileController {
 
+    /**
+     * Label to display the user's initials.
+     */
     @FXML
     private Label initialsLabel;
 
+    /**
+     * Label to display the user's full name.
+     */
     @FXML
     private Label nameLabel;
 
+    /**
+     * Label to display the user's username.
+     */
     @FXML
     private Label usernameLabel;
 
+    /**
+     * TextField for the user's full name.
+     */
     @FXML
     private TextField fullNameField;
 
+    /**
+     * TextField for the user's email address.
+     */
     @FXML
     private TextField emailField;
 
+    /**
+     * TextField for the user's emergency contact name.
+     */
     @FXML
     private TextField addressField;
 
+    /**
+     * TextField for the user's emergency contact name.
+     */
     @FXML
     private TextField emergencyContactNameField;
 
+    /**
+     * TextField for the user's emergency contact phone number.
+     */
     @FXML
     private TextField emergencyContactPhoneField;
 
     private EmergencyReliefApplication app;
     private User currentUser;
 
+    /**
+     * Initializes the controller by loading the current user's profile information
+     * and displaying it in the appropriate fields and labels.
+     */
     @FXML
     public void initialize() {
         app = EmergencyReliefApplication.getInstance();
@@ -81,6 +114,11 @@ public class VictimProfileController {
         }
     }
 
+    /**
+     * Adds an emergency contact for the user. Validates that both the contact name
+     * and phone number are provided, saves the information, and displays an alert
+     * indicating success or failure.
+     */
     @FXML
     private void addEmergencyContact() {
         String contactName = emergencyContactNameField.getText().trim();
@@ -123,6 +161,10 @@ public class VictimProfileController {
         alert.showAndWait();
     }
 
+    /**
+     * Saves any changes made to the user's profile, including emergency contact information.
+     * Displays an alert indicating whether the save was successful or not.
+     */
     @FXML
     private void saveChanges() {
         currentUser.setEmergencyContactName(emergencyContactNameField.getText().trim());
@@ -152,6 +194,10 @@ public class VictimProfileController {
         alert.showAndWait();
     }
 
+    /**
+     * Logs the user out of the application and navigates back to the login screen.
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void handleLogout() throws IOException {
         App.logout();

@@ -12,6 +12,10 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
+/**
+ * Controller for displaying the details of a selected relief request to volunteers.
+ * It provides functionality to accept the request and navigate back to the previous screen.
+ */
 public class VolunteerRequestDetailsController {
 
     public static String backScreen = "VolunteerHome";
@@ -27,6 +31,12 @@ public class VolunteerRequestDetailsController {
     private EmergencyReliefApplication app;
     private ReliefRequest request;
 
+    /**
+     * Initializes the controller by loading the selected relief request
+     * and updating the display with its details. It also manages the state
+     * of the accept button based on the request's status and whether the
+     * volunteer has already accepted another request.
+     */
     @FXML
     public void initialize() {
         app = EmergencyReliefApplication.getInstance();
@@ -54,6 +64,12 @@ public class VolunteerRequestDetailsController {
         }
     }
 
+    /**
+     * Attempts to accept the displayed relief request for the current volunteer.
+     * It checks if the request can be accepted and provides feedback through an alert dialog.
+     * If the acceptance is successful, it navigates back to the previous screen.
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void acceptRequest() throws IOException {
         boolean accepted = app.acceptRequest(request, app.getCurrentUser());
@@ -78,6 +94,10 @@ public class VolunteerRequestDetailsController {
         }
     }
 
+    /**
+     * Navigates back to the previous screen, which is determined by the static backScreen variable.
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void goBack() throws IOException {
         App.setRoot(backScreen);

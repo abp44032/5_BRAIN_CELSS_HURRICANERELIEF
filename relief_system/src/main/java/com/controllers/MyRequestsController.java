@@ -18,16 +18,28 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.Alert;
 import com.model.RequestStatus;
 
+/**
+ * Controller for managing and displaying the user's relief requests.
+ * It provides functionality to view request details, submit reviews for
+ * completed requests, and navigate back to the victim home screen.
+ */
 public class MyRequestsController {
 
     @FXML private VBox requestsContainer;
     @FXML private Label noRequestsLabel;
 
+    /**
+     * Initializes the controller by loading the user's relief requests.
+     */
     @FXML
     public void initialize() {
         loadRequests();
     }
 
+    /**
+     * Loads the user's relief requests and updates the display.
+     * If there are no requests, it shows a message indicating that.
+     */
     private void loadRequests() {
         requestsContainer.getChildren().clear();
 
@@ -46,6 +58,11 @@ public class MyRequestsController {
         }
     }
 
+    /**
+     * Creates a visual card representation of a relief request.
+     * @param request the relief request to display
+     * @return a VBox containing the request information and actions
+     */
     private VBox createRequestCard(ReliefRequest request) {
         VBox card = new VBox(10);
         card.setStyle(
@@ -102,6 +119,7 @@ public class MyRequestsController {
             title, status, severity, urgency, description, viewButton
         );
 
+        // If the request is completed and has an accepted volunteer, show the review button
         if (request.getStatus() == RequestStatus.COMPLETED
         && request.getAcceptedBy() != null
         && !request.getAcceptedBy().isBlank()) {
@@ -115,7 +133,6 @@ public class MyRequestsController {
                 );
 
                 card.getChildren().add(reviewedLabel);
-
             } else {
                  Button reviewButton = new Button("Review Volunteer");
 
@@ -137,11 +154,21 @@ public class MyRequestsController {
         return card;
     }
 
+    /**
+     * Navigates the user back to the victim home screen.
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void goBack() throws IOException {
         App.setRoot("VictimHome");
     }
 
+    /**
+     * Displays a dialog for the user to submit a review for a completed
+     * relief request. The user can select a rating and optionally write
+     * a review. The review is saved if submitted successfully.
+     * @param request the relief request for which the review is being submitted
+     */
     private void showReviewDialog(ReliefRequest request) {
         Dialog<ButtonType> dialog = new Dialog<>();
 
@@ -161,6 +188,7 @@ public class MyRequestsController {
 
         Label ratingLabel = new Label("Select a rating:");
 
+        
         ComboBox<Integer> ratingBox = new ComboBox<>();
         ratingBox.getItems().addAll(1, 2, 3, 4, 5);
         ratingBox.setPromptText("Select 1–5 stars");
@@ -197,6 +225,7 @@ public class MyRequestsController {
                         reviewArea.getText()
                     );
 
+                // Show an alert based on whether the review was saved successfully
                 if (saved) {
                     Alert alert = new Alert(
                         Alert.AlertType.INFORMATION

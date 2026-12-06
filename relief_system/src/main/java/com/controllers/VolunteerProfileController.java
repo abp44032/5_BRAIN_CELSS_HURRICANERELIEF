@@ -6,7 +6,6 @@ import com.hurricane.App;
 import com.model.DataWriter;
 import com.model.EmergencyReliefApplication;
 import com.model.User;
-import com.model.DataWriter;
 import com.model.Location;
 import com.model.ReliefRequest;
 
@@ -20,47 +19,93 @@ import javafx.scene.layout.VBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.ButtonType;
 
+/**
+ * Controller for the volunteer profile screen.
+ * It allows volunteers to view and edit their profile information,
+ * including specialty, vehicle, and location, as well as view reviews
+ * from completed relief requests.
+ */
 public class VolunteerProfileController {
 
+    /**
+     * Label to display the user's initials.
+     */
     @FXML
     private Label initialsLabel;
 
+    /**
+     * Label to display the user's full name.
+     */
     @FXML
     private Label profileNameLabel;
 
+    /**
+     * Label to display the user's username.
+     */
     @FXML
     private Label usernameLabel;
 
+    /**
+     * Label to display the user's average rating from reviews.
+     */
     @FXML
     private Label reviewLabel;
 
+    /**
+     * Label to display the user's average rating from reviews.
+     */
     @FXML
     private Label averageRatingLabel;
 
+    /**
+     * Label to display the user's completed request count.
+     */
     @FXML
     private Label completedRequestsLabel;
     
+    /**
+     * TextField for individual rating from reviews.
+     */
     @FXML
     private Label individualRatingLabel;
 
+    /**
+     * TextField for the volunteers full name.
+     */
     @FXML
     private TextField fullNameField;
 
+    /**
+     * TextField for the user's email address.
+     */
     @FXML
     private TextField emailField;
 
+    /**
+     * TextField for the user's address.
+     */
     @FXML
     private TextField addressField;
 
     private EmergencyReliefApplication app;
     private User currentUser;
 
+    /**
+     * text field for the user's specialty.
+     */
     @FXML
     private TextField specialtyField;
 
+    /**
+     * text field for the user's vehicle.
+     */
     @FXML
     private TextField vehicleField;
 
+    /**
+     * Initializes the controller by loading the current user's profile information
+     * and displaying it in the appropriate fields and labels.
+     */
     @FXML
     public void initialize() {
        app = EmergencyReliefApplication.getInstance();
@@ -115,6 +160,11 @@ public class VolunteerProfileController {
                 user.getVehicle() == null ? "" : user.getVehicle());
     }
 
+    /**
+     * Loads the volunteer's reviews and ratings from completed relief requests
+     * and updates the display accordingly. If there are no reviews, it shows
+     * appropriate messages indicating that.
+     */
     private void loadVolunteerReviews() {
         EmergencyReliefApplication app = EmergencyReliefApplication.getInstance();
 
@@ -152,6 +202,11 @@ public class VolunteerProfileController {
         individualRatingLabel.setText(review.getVolunteerRating() + " / 5 ★");
     }
 
+    /**
+     * Displays a dialog with all reviews for the volunteer, including the reviewer's
+     * username, rating, and written review. If there are no reviews, it shows a message
+     * indicating that.
+     */
     @FXML
     private void viewMoreReviews() {
         EmergencyReliefApplication app = EmergencyReliefApplication.getInstance();
@@ -220,7 +275,12 @@ public class VolunteerProfileController {
         dialog.showAndWait();
     }
 
-    @FXML 
+    /**
+     * handles the action for saving changes made to the volunteer's profile.
+     * It updates the user's specialty and vehicle information, saves the changes,
+     * and refreshes the profile name label to reflect any changes.
+     */
+    @FXML
     private void handleSaveChanges() {
         User user = EmergencyReliefApplication.getInstance().getCurrentUser();
 
@@ -237,6 +297,12 @@ public class VolunteerProfileController {
                 user.getFirstName() + " " + user.getLastName());
     }
 
+
+    /**
+     * Saves changes made to the volunteer's profile.
+     * Validates the full name, updates the user's information,
+     * saves the changes, and refreshes the profile labels.
+     */
     @FXML
     private void saveChanges() {
         if (currentUser == null) {
@@ -284,10 +350,17 @@ public class VolunteerProfileController {
                     Alert.AlertType.INFORMATION,
                     "Changes Saved",
                     "Your profile information was saved."
-        );
+                );
+        }
     }
-}
 
+
+    /**
+     * Displays a dialog with the specified message and title.
+     * @param type the type of alert (e.g., INFORMATION, ERROR)
+     * @param title the title of the alert dialog
+     * @param message the message content of the alert dialog
+     */
     private void showMessage(
         Alert.AlertType type, String title, String message) {
 
@@ -296,8 +369,13 @@ public class VolunteerProfileController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
-}
+    }
 
+    /**
+     * Handles the action for logging out the current user.
+     * It clears the current user from the application and navigates back to the welcome screen.
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void handleLogout() throws IOException {
         app.logout();

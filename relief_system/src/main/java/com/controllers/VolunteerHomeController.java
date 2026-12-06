@@ -15,11 +15,16 @@ import javafx.scene.Group;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 
+/**
+ * Controller for the Volunteer Home screen.
+ * It displays open relief requests and provides functionality for
+ * volunteers to accept requests, view details, and contact victims.
+ */
 public class VolunteerHomeController {
 
     private EmergencyReliefApplication app;
     private ArrayList<ReliefRequest> openRequests;
-
+    
     @FXML private Group card1;
     @FXML private Label card1TypeLabel;
     @FXML private Label card1ColonLabel;
@@ -49,6 +54,11 @@ public class VolunteerHomeController {
 
     @FXML private Label noRequestsLabel;
 
+    /**
+     * Initializes the controller by loading open relief requests
+     * and updating the display with the first three requests.
+     * If there are no open requests, it shows a message indicating that.
+     */
     @FXML
     public void initialize() {
         app = EmergencyReliefApplication.getInstance();
@@ -63,6 +73,19 @@ public class VolunteerHomeController {
         noRequestsLabel.setVisible(openRequests.isEmpty());
     }
 
+    /**
+     * Fills the specified card with the details of the relief request at the given index.
+     * If there are fewer requests than cards, the remaining cards will be hidden.
+     * @param index the index of the relief request to display
+     * @param card the Group representing the card to fill
+     * @param type the Label for the request type
+     * @param colon the Label for the colon separator
+     * @param severity the Label for the request severity
+     * @param name the Label for the requester name
+     * @param address the Label for the request location
+     * @param people the Label for the number of people affected
+     * @param pets the Label for pet information
+     */
     private void fillCard(int index, Group card, Label type, Label colon, Label severity,
             Label name, Label address, Label people, Label pets) {
         if (index >= openRequests.size()) {
@@ -82,21 +105,44 @@ public class VolunteerHomeController {
         pets.setText("· " + request.getPetsText());
     }
 
+    /**
+     * Opens the details screen for the relief request displayed
+     * in the corresponding home screen card.
+     *
+     * @throws IOException if navigation fails
+     */
     @FXML 
     private void openCard1() throws IOException {
         openRequest(0);
     }
 
+    /**
+     * Opens the details screen for the relief request displayed
+     * in the corresponding home screen card.
+     *
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void openCard2() throws IOException {
         openRequest(1);
     }
 
+    /**
+     * Opens the details screen for the relief request displayed
+     * in the corresponding home screen card.
+     *
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void openCard3() throws IOException {
         openRequest(2);
     }
 
+    /**
+     * Navigates to the screen displaying all available relief requests.
+     *
+     * @throws IOException if navigation fails
+     */
     private void openRequest(int index) throws IOException {
         if (index >= openRequests.size()) {
             return;
@@ -106,11 +152,21 @@ public class VolunteerHomeController {
         App.setRoot("VolunteerRequestDetails");
     }
 
+    /**
+     * Navigates the user to the Browse Relief Requests screen.
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void viewMoreRequests() throws IOException {
         App.setRoot("BrowseReliefRequest");
     }
 
+    /**
+     * Quickly accepts the first available relief request.
+     * Checks whether a volunteer is logged in, finds the first
+     * received request, and attempts to accept it.
+     * Displays an alert with the result.
+     */
     @FXML
     private void quickAccept() {
     User volunteer = app.getCurrentUser();
@@ -145,7 +201,12 @@ public class VolunteerHomeController {
             "There are no open relief requests to accept right now."
     );
 }
-
+    /**
+     * Finds an accepted request belonging to the current volunteer
+     * and displays the victim's contact information.
+     * Displays an appropriate message if no request is available
+     * or contact information has not been provided.
+     */
     @FXML
     private void callVictim() {
     User volunteer = app.getCurrentUser();
@@ -182,6 +243,11 @@ public class VolunteerHomeController {
     );
 }
 
+    /**
+     * Displays an informational message to the user in an alert dialog.
+     * @param title the title of the alert dialog
+     * @param message the message content of the alert dialog
+     */
     private void showMessage(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);

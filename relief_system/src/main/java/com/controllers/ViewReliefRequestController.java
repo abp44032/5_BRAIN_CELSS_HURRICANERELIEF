@@ -29,16 +29,20 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import java.util.Optional;
 import javafx.scene.control.TextInputDialog;
-import javafx.scene.control.Alert;
-import java.util.Optional;
 import com.model.DataWriter;
 import com.model.User;
 import com.model.UserList;
-import javafx.scene.control.Alert;
 
+/**
+ * Controller for viewing the details of a relief request.
+ * It displays the request's status, location, description, and volunteer information,
+ * and provides functionality to add comments or delete the request.
+ */
 public class ViewReliefRequestController {
 
-    // Map
+    /**
+     * WebView for displaying the map with the request's location and route.
+     */
     @FXML 
     private WebView webView;
      private MapLocation[] locationsToShow;
@@ -76,6 +80,11 @@ public class ViewReliefRequestController {
     @FXML private Label descriptionLabel;
     @FXML private Label volunteerUpdateLabel;
     
+    /**
+     * Initializes the controller by loading the selected or active relief request
+     * and updating the display with its details, including status, location,
+     * description, and volunteer information.
+     */
     @FXML
     private void initialize() {
 
@@ -144,7 +153,7 @@ public class ViewReliefRequestController {
             volunteerUpdateLabel.setText("No volunteer has accepted your request yet.");
         }
 
-        // Map
+        // Map loading
         webView.getEngine().getLoadWorker().stateProperty().addListener(
                 (observable, oldState, newState) -> {
                     if (newState == Worker.State.SUCCEEDED) {
@@ -162,7 +171,6 @@ public class ViewReliefRequestController {
         );
 
         //showAddressOnMap(userAddress);
-
         if (location != null && location.getAddress() != null && !location.getAddress().isBlank()) {
             showAddressOnMap(new Address(
                     location.getAddress(),
@@ -172,7 +180,10 @@ public class ViewReliefRequestController {
             ));
         }
     }
-
+    /**
+     * Displays an alert with information about the volunteer who accepted the request.
+     * If no volunteer has accepted the request, it informs the user accordingly.
+     */
     @FXML
     private void showVolunteerInfo() {
 
@@ -236,7 +247,10 @@ public class ViewReliefRequestController {
         }
 
         alert.showAndWait();
-}
+    }
+    /**
+     * Handles the action for adding a comment to the relief request.
+     */
     @FXML
     private void handleAddComment() {
 
@@ -273,6 +287,11 @@ public class ViewReliefRequestController {
             }
         }
     }
+
+    /**
+     * Handles the action for deleting the relief request.
+     * Displays a confirmation dialog and deletes the request if confirmed.
+     */
     @FXML
     private void handleDeleteRequest() {
         Alert confirmation = new Alert(AlertType.CONFIRMATION);
@@ -309,6 +328,10 @@ public class ViewReliefRequestController {
         }
     }
 
+    /**
+     * Navigates the user back to the Victim Home screen.
+     * @throws IOException if navigation fails
+     */
    @FXML
     private void openMyRequests() throws IOException {
         App.setRoot("MyRequests");
@@ -386,6 +409,9 @@ public class ViewReliefRequestController {
         backgroundThread.start();
     }
 
+    /**
+     * Loads the map page into the WebView and displays the specified locations.
+     */
     private void loadMapPage() {
         String mapPage = App.class
                 .getResource("map.html")
@@ -394,6 +420,11 @@ public class ViewReliefRequestController {
         webView.getEngine().load(mapPage);
     }
 
+    /**
+     * Displays the specified locations on the map using JavaScript.
+     * This method constructs a JavaScript command to show the locations
+     * and executes it in the WebView's engine.
+     */
     private void showLocationsOnMap() {
         if (locationsToShow == null) {
             return;
@@ -429,6 +460,11 @@ public class ViewReliefRequestController {
         webView.getEngine().executeScript(javascript.toString());
     }
 
+    /**
+     * Escapes a string for use in JavaScript by replacing backslashes and single quotes.
+     * @param text the input string to escape
+     * @return the escaped string suitable for JavaScript
+     */
     private String makeJavaScriptString(String text) {
         return "'" + text
                 .replace("\\", "\\\\")
@@ -472,6 +508,11 @@ public class ViewReliefRequestController {
         backgroundThread.start();
     }
 
+    /**
+     * Draws the route on the map using the points obtained from the DrivingRoute.
+     * This method constructs a JavaScript command to show the route and executes it
+     * in the WebView's engine.
+     */
     private void drawRouteOnMap() {
         if (routePointsToShow == null) {
             return;

@@ -14,41 +14,64 @@ import com.hurricane.App;
 import com.model.EmergencyReliefApplication;
 import com.model.User;
 
+/**
+ * Handles user registration, role selection, location selection,
+ * input validation, and account creation.
+ */
 public class CreateAccountController {
 
+    /**
+     * Minimum number of characters required for a user password.
+     */
     private static final int MIN_PASSWORD_LENGTH = 4;
 
+    /** Text field for the user's email address. */
     @FXML
     private TextField emailField;
 
+    /** Text field for the user's first name. */
     @FXML
     private TextField firstNameField;
 
+    /** Text field for the user's last name. */
     @FXML
     private TextField lastNameField;
 
+    /** Password field for the user's password. */
     @FXML
     private PasswordField passwordField;
 
+    /** Text field for the user's chosen username. */
     @FXML
     private TextField usernameField;
 
+    /** Button used to select the victim role. */
     @FXML 
     private Button victimButton;
 
+    /** Button used to select the volunteer role. */
     @FXML 
     private Button volunteerButton;
 
+    /** Label used to display account creation errors. */
     @FXML 
     private Label lbl_error;
 
+    /** Stores the role selected by the user. */
     private String selectedRole;
 
+    /** Label displaying the user's selected location. */
     @FXML
     private Label locationStatusLabel;
 
+    /** Stores the location selected during account creation. */
     private Location selectedLocation;
 
+    /**
+     * Opens a dialog allowing the user to manually enter an address.
+     * Saves the entered address as the selected location and updates
+     * the location status label.
+     */
     @FXML
     private void enterAddressManually() {
     TextInputDialog dialog = new TextInputDialog();
@@ -66,6 +89,11 @@ public class CreateAccountController {
     }
 }
 
+    /**
+     * Displays a message explaining that GPS location is unavailable
+     * in the desktop version and directs the user to enter an address
+     * manually.
+     */
     @FXML
     private void useCurrentLocation() {
     Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -78,16 +106,30 @@ public class CreateAccountController {
     alert.showAndWait();
 }
 
+    /**
+     * Selects the victim role for the new account.
+     */
     @FXML
     private void pickVictim() {
         selectRole(User.RESIDENT, victimButton, volunteerButton);
     }
 
+    /**
+     * Selects the volunteer role for the new account.
+     */
     @FXML
     private void pickVolunteer() {
         selectRole(User.VOLUNTEER, volunteerButton, victimButton);
     }
 
+    /**
+    * Updates the selected account role and changes the button
+     * appearance to indicate which role is selected.
+     *
+     * @param role the role selected by the user
+     * @param picked the button representing the selected role
+     * @param other the button representing the unselected role
+     */
     private void selectRole(String role, Button picked, Button other) {
         selectedRole = role;
         other.getStyleClass().remove("role-button-selected");
@@ -96,6 +138,13 @@ public class CreateAccountController {
         }
     }
 
+    /**
+     * Validates the registration information and creates a new user
+     * account. Checks required fields, email format, password length,
+     * and role selection before registering and logging in the user.
+     *
+     * @throws IOException if navigation to the user's home screen fails
+     */
     @FXML
     private void createAccount() throws IOException {
         String firstName = firstNameField.getText().trim();

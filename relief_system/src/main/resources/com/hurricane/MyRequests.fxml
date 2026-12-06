@@ -15,7 +15,7 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.controllers.MyRequestsController">
 
-    <children>
+        <children>
 
         <!-- HURRICANE HEADER -->
         <Pane prefWidth="440.0" prefHeight="216.0">

@@ -21,6 +21,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Allows users to search for shelters, filter them by availability and accommodations, and view all shelter's information.
+ */
 public class BrowseSheltersController {
 
     @FXML private TextField searchField;
@@ -39,6 +42,11 @@ public class BrowseSheltersController {
 
     public static Shelter selectedShelter;
 
+    /**
+     * Represents an emergency shelter and stores its information,
+     * including location, capacity, operating hours, accommodations,
+     * availability, and available supplies.
+     */
     public static class Shelter {
 
         public String name;
@@ -62,6 +70,19 @@ public class BrowseSheltersController {
         public int firstAidKits = 50;
         public int blankets = 100;
 
+        /**
+        * @param name the name of the shelter
+        * @param address the street address of the shelter
+        * @param city the city where the shelter is located
+        * @param state the state where the shelter is located
+        * @param zip the shelter's ZIP code
+        * @param capacity the total shelter capacity
+        * @param available the number of available spaces
+        * @param open the shelter's opening time
+        * @param close the shelter's closing time
+        * @param accommodations the accommodations offered by the shelter
+        * @param currentlyOpen whether the shelter is currently open
+        */
         public Shelter(String name, String address, String city,
                 String state, String zip, int capacity,
                 int available, String open, String close,
@@ -80,6 +101,12 @@ public class BrowseSheltersController {
             this.currentlyOpen = currentlyOpen;
         }
     }
+
+    /**
+     * Initializes the Browse Shelters screen.
+     * Loads shelter information, configures the search listener
+     * and scrolling behavior, and displays the shelters.
+     */
 
     @FXML
     public void initialize() {
@@ -101,6 +128,10 @@ public class BrowseSheltersController {
         updateFilterAppearance();
     }
 
+    /**
+     * Loads the available shelter information into the shelter list.
+     * Prevents duplicate loading if the list already contains shelters.
+     */
     private void loadShelters() {
 
         if (!shelters.isEmpty()) {
@@ -180,37 +211,57 @@ public class BrowseSheltersController {
 
     // Filter button actions
 
+    /**
+     * Displays all shelters.
+     */
     @FXML
     private void selectAll() {
         selectFilter("All");
     }
 
+    /**
+     * Displays shelters that are currently open.
+     */
     @FXML
     private void selectOpen() {
         selectFilter("Open");
     }
-
+    /**
+     * Displays shelters that provide medical accommodations.
+     */
     @FXML
     private void selectMedical() {
         selectFilter("Medical");
     }
 
+    /**
+     * Displays shelters that allow pets.
+     */
     @FXML
     private void selectPets() {
         selectFilter("Pets");
     }
-
+    /**
+     * Displays shelters that provide accessibility accommodations.
+     */
     @FXML
     private void selectAccessible() {
         selectFilter("Accessible");
     }
 
+    /**
+     * Updates the selected filter and refreshes the shelter display.
+     * @param filter the filter category selected by the user
+     */
     private void selectFilter(String filter) {
         selectedFilter = filter;
         updateFilterAppearance();
         displayShelters();
     }
 
+    /**
+     * Updates the appearance of the filter buttons to indicate which filter is currently selected.
+     */
     private void updateFilterAppearance() {
 
         Button[] buttons = {
@@ -246,8 +297,10 @@ public class BrowseSheltersController {
         }
     }
 
-    // Display shelters matching the search and selected filter
-
+    /**
+     * Displays the shelters that match the current search and filter criteria.
+     * Clears the existing shelter list and adds matching shelters to the display.
+     */
     private void displayShelters() {
 
         shelterList.getChildren().clear();
@@ -274,7 +327,11 @@ public class BrowseSheltersController {
         }
     }
 
-    // Create an individual shelter card
+    /**
+     * Creates a visual card for a shelter, displaying its image, information, and a button to view more details.
+     * @param shelter the shelter to create a card for
+     * @return an HBox containing the shelter's card
+     */
 
     private HBox createShelterCard(Shelter shelter) {
 

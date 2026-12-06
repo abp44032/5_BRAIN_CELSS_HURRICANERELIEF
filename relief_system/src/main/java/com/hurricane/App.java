@@ -19,6 +19,10 @@ public class App extends Application {
 
     public static String currentPage = "Welcome";
 
+    /**
+     * Returns the current page being displayed in the application.
+     * @return the name of the current page
+     */
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("Welcome"), 440, 956);
@@ -29,6 +33,11 @@ public class App extends Application {
         stage.show();
     }
 
+    /**
+     * Sets the root of the scene to the specified FXML file.
+     * @param fxml the name of the FXML file (without the .fxml extension)
+     * @throws IOException if loading the FXML file fails
+     */
     public static void setRoot(String fxml) throws IOException {
         currentPage = fxml;
         scene.setRoot(loadFXML(fxml));
@@ -48,12 +57,23 @@ public class App extends Application {
             setRoot("VictimHome");
         }
     }
+
+    /**
+     * Logs the user out of the application and navigates back to the welcome screen.
+     * @throws IOException if navigation fails
+     */
    public static void logout() throws IOException {
         App.role = null;
         setRoot("Welcome");
     }
 
-  private static Parent loadFXML(String fxml) throws IOException {
+    /**
+     * Loads the specified FXML file and returns the corresponding Parent node.
+     * @param fxml the name of the FXML file (without the .fxml extension)
+     * @return the Parent node loaded from the FXML file
+     * @throws IOException if loading the FXML file fails
+     */
+    private static Parent loadFXML(String fxml) throws IOException {
         var resource = App.class.getResource(fxml + ".fxml");
 
         System.out.println("Loading FXML: " + resource);
@@ -66,6 +86,10 @@ public class App extends Application {
         return fxmlLoader.load();
     }
 
+    /**
+     * The main entry point for the application. Launches the JavaFX application.
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
         launch();
     }
