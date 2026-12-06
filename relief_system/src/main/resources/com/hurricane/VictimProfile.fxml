@@ -303,7 +303,7 @@
         <!-- Save Changes -->
         <Button layoutX="15.0"
                 layoutY="780.0"
-                prefWidth="420.0"
+                prefWidth="400.0"
                 onAction="#saveChanges"
                 prefHeight="55.0"
                 text="Save Changes"
