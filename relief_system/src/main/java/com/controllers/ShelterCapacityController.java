@@ -180,11 +180,7 @@ public class ShelterCapacityController {
     }
 
     @FXML
-    private void goBack() {
-        try {
-            App.setRoot("BrowseShelters");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    private void goBack() throws IOException {
+        App.setRoot("BrowseShelters"); 
     }
 }

@@ -58,17 +58,45 @@
                             </image>
                         </ImageView>
 
-                        <Label layoutX="17.0" layoutY="29.0" prefHeight="55.0" prefWidth="400.0" style="-fx-font-family: 'Georgia';                                       -fx-font-size: 34px;                                       -fx-font-weight: bold;                                       -fx-text-fill: white;" text="Shelter capacity" />
+                        <Label layoutX="17.0" 
+                                layoutY="29.0" 
+                                prefHeight="55.0" 
+                                prefWidth="400.0" 
+                                style="-fx-font-family: 'Georgia';
+                                -fx-font-size: 34px;                                       
+                                -fx-font-weight: bold;                                      
+                                -fx-text-fill: white;" 
+                                text="Shelter capacity" />
 
-                        <Label fx:id="shelterNameLabel" layoutX="17.0" layoutY="78.0" prefHeight="30.0" prefWidth="400.0" style="-fx-font-size: 17px;                                       -fx-text-fill: white;" text="Columbia Community Shelter" />
-
+                        <Label fx:id="shelterNameLabel" 
+                                layoutX="17.0" 
+                                layoutY="78.0" 
+                                prefHeight="30.0" 
+                                prefWidth="400.0" 
+                                style="-fx-font-size: 17px;                                       
+                                -fx-text-fill: white;" 
+                                text="Columbia Community Shelter" />
                     </children>
                 </Pane>
 
+                <Button layoutX="20.0"
+                        layoutY="160.0"
+                        onAction="#goBack"
+                        prefWidth="100.0"
+                        prefHeight="25.0"
+                        text="← Back"
+                        style="-fx-background-color: white;
+                            -fx-background-radius: 18;
+                            -fx-border-color: #5486BA;
+                            -fx-border-radius: 18;
+                            -fx-text-fill: #0A2540;
+                            -fx-font-size: 14px;
+                            -fx-font-weight: bold;
+                            -fx-cursor: hand;"/>
                 <!-- BEDS -->
-                <Label layoutX="20.0" layoutY="172.0" style="-fx-font-family: 'Georgia';                               -fx-font-size: 22px;                               -fx-font-weight: bold;                               -fx-text-fill: #0A2540;" text="Beds" />
+                <Label layoutX="20.0" layoutY="210.0" style="-fx-font-family: 'Georgia';                               -fx-font-size: 22px;                               -fx-font-weight: bold;                               -fx-text-fill: #0A2540;" text="Beds" />
 
-                <Pane layoutX="15.0" layoutY="206.0" prefHeight="185.0" prefWidth="404.0" style="-fx-background-color: white;                              -fx-background-radius: 18;                              -fx-border-color: #E0E0E0;                              -fx-border-radius: 18;                              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 3);">
+                <Pane layoutX="15.0" layoutY="236.0" prefHeight="185.0" prefWidth="404.0" style="-fx-background-color: white;                              -fx-background-radius: 18;                              -fx-border-color: #E0E0E0;                              -fx-border-radius: 18;                              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 3);">
 
                     <children>
 

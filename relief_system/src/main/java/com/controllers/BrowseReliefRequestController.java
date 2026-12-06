@@ -16,6 +16,11 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
+/**
+ * Controller for browsing available relief requests.
+ * Displays open requests and allows volunteers to view request details.
+ */
+
 public class BrowseReliefRequestController {
 
     @FXML private Label openCountLabel;
@@ -23,6 +28,10 @@ public class BrowseReliefRequestController {
 
     private EmergencyReliefApplication app;
 
+    /**
+     * Initializes the screen by loading all open relief requests
+     * Updates the open request count and displays an empty message if there are no requests available
+     */
     @FXML
     public void initialize() {
         app = EmergencyReliefApplication.getInstance();
@@ -43,6 +52,11 @@ public class BrowseReliefRequestController {
         }
     }
 
+    /**
+     * Shows the requester name, urgency, request type, people, pets, and location.
+     * @param request the relief request to display
+     * @return a VBox containing the request information
+     */
     private VBox makeCard(ReliefRequest request) {
         Label name = new Label(app.getRequesterName(request));
         name.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0A2540;");
@@ -78,6 +92,11 @@ public class BrowseReliefRequestController {
         return card;
     }
 
+    /**
+     * Returns the visual style for an urgency label.
+     * @param urgency the urgency level of the request
+     * @return the CSS style string for the urgency label
+     */
     private String getUrgencyStyle(UrgencyLevel urgency) {
         boolean low = urgency == UrgencyLevel.LOW;
         return "-fx-background-color: " + (low ? "#D7E8D0" : "#E9C1C5") + ";" +
@@ -89,6 +108,11 @@ public class BrowseReliefRequestController {
                "-fx-font-size: 11px;";
     }
     
+    /**
+     * Opens the selected relief request's details screen.
+     * Stores the selected request and sets the screen to return to.
+     * @param request the relief request selected by the volunteer
+     */
     private void openRequest(ReliefRequest request) {
         app.setSelectedRequest(request);
         VolunteerRequestDetailsController.backScreen = "BrowseReliefRequest";
