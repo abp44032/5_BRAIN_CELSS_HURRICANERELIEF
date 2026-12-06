@@ -67,6 +67,27 @@
 
         <!-- REQUEST LIST (cards are added by BrowseReliefRequestController) -->
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutY="225.0" prefHeight="641.0" prefWidth="440.0" style="-fx-background-color: transparent; -fx-background: #F8FAFD;" AnchorPane.bottomAnchor="90.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="225.0">
+        <!-- END HEADER -->
+
+        <!-- OPEN REQUESTS HEADING -->
+       <Label fx:id="openCountLabel"
+            layoutX="27.0"
+            layoutY="185.0"
+            text="Open Requests (2)"
+            style="-fx-font-family: 'System';
+                    -fx-font-size: 19px;
+                    -fx-font-weight: bold;
+                    -fx-text-fill: #0A2540;"/>
+
+
+        <!-- REQUEST LIST (cards are added by BrowseReliefRequestController) -->
+        <ScrollPane AnchorPane.topAnchor="215.0"
+                    AnchorPane.bottomAnchor="90.0"
+                    AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0"
+                    fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent; -fx-background: #F8FAFD;">
             <content>
                 <VBox fx:id="requestList" spacing="14.0">
                     <padding>

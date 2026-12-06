@@ -180,7 +180,20 @@
         <Button layoutX="61.0" layoutY="690.0" onAction="#addEmergencyContact" prefHeight="60.0" prefWidth="318.0" style="-fx-background-color: #C7D9EA;                        -fx-background-radius: 20;                        -fx-border-color: #7898B5;                        -fx-border-radius: 20;                        -fx-text-fill: #0A2540;                        -fx-font-family: 'Agency FB';                        -fx-font-size: 17;                        -fx-font-weight: bold;" text="Add Emergency Contact" />
 
         <!-- Save Changes -->
-        <Button layoutX="20.0" layoutY="780.0" onAction="#saveChanges" prefHeight="55.0" prefWidth="400.0" style="-fx-background-color: #5486BA;                        -fx-background-radius: 15;                        -fx-border-color: #1E4D7B;                        -fx-border-radius: 15;                        -fx-text-fill: #0A2540;                        -fx-font-family: 'Agency FB';                        -fx-font-size: 20;                        -fx-font-weight: bold;" text="Save Changes">
+        <Button layoutX="15.0"
+                layoutY="780.0"
+                prefWidth="400.0"
+                onAction="#saveChanges"
+                prefHeight="55.0"
+                text="Save Changes"
+                style="-fx-background-color: #5486BA;
+                       -fx-background-radius: 15;
+                       -fx-border-color: #1E4D7B;
+                       -fx-border-radius: 15;
+                       -fx-text-fill: #0A2540;
+                       -fx-font-family: 'Agency FB';
+                       -fx-font-size: 20;
+                       -fx-font-weight: bold;">
             <effect>
                 <DropShadow color="#30000000" offsetY="3.0" radius="6.0" />
             </effect>

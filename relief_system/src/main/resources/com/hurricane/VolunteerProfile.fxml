@@ -160,8 +160,18 @@
         <!-- SPECIALTY ROW -->
         <Rectangle arcHeight="22.0" arcWidth="22.0" fill="WHITE" height="43.0" layoutX="31.0" layoutY="554.0" stroke="#9AAFC0" width="378.0" />
 
-        <Label layoutX="48.0" layoutY="564.0" text="Specialty" textFill="#0A2540">
-            <font><Font name="Agency FB Bold" size="15.0" /></font>
+        <ImageView layoutX="48.0" layoutY="564.0"
+                   fitWidth="20.0" fitHeight="20.0"
+                   preserveRatio="true">
+            <image>
+                <Image url="@images/Specialist%20icon.png"/>
+            </image>
+        </ImageView>        
+
+        <Label layoutX="82.0" layoutY="564.0"
+            text="Specialty"
+            textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="15.0"/></font>
         </Label>
 
         <TextField fx:id="specialtyField" layoutX="165.0" layoutY="554.0" prefHeight="43.0" prefWidth="225.0" promptText="e.g. First Aid" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-padding: 0;                         -fx-font-size: 12px;                         -fx-text-fill: #34495E;" />
@@ -169,8 +179,18 @@
         <!-- VEHICLE ROW -->
         <Rectangle arcHeight="22.0" arcWidth="22.0" fill="WHITE" height="43.0" layoutX="31.0" layoutY="609.0" stroke="#9AAFC0" width="378.0" />
 
-        <Label layoutX="48.0" layoutY="619.0" text="Vehicle" textFill="#0A2540">
-            <font><Font name="Agency FB Bold" size="15.0" /></font>
+        <ImageView layoutX="48.0" layoutY="619.0"
+                   fitWidth="20.0" fitHeight="20.0"
+                   preserveRatio="true">
+            <image>
+                <Image url="@images/Car%20icon.png"/>
+            </image>
+        </ImageView>         
+
+        <Label layoutX="82.0" layoutY="619.0"
+            text="Vehicle"
+            textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="15.0"/></font>
         </Label>
 
         <TextField fx:id="vehicleField" layoutX="165.0" layoutY="609.0" prefHeight="43.0" prefWidth="225.0" promptText="e.g. Truck, Car, None" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-padding: 0;                         -fx-font-size: 12px;                         -fx-text-fill: #34495E;" />
@@ -229,14 +249,37 @@
         </Label>
 
         <!-- SAVE CHANGES -->
-        <Button layoutX="15.0" layoutY="875.0" onAction="#saveChanges" prefHeight="55.0" prefWidth="410.0" style="-fx-background-color: #5486BA;                        -fx-background-radius: 15;                        -fx-border-color: #1E4D7B;                        -fx-border-radius: 15;                        -fx-text-fill: #0A2540;                        -fx-font-family: 'Agency FB';                        -fx-font-size: 20;                        -fx-font-weight: bold;" text="Save Changes">
+        <Button layoutX="15.0"
+                layoutY="869.0"
+                prefWidth="400.0"
+                prefHeight="55.0"
+                onAction="#saveChanges"
+                text="Save Changes"
+                style="-fx-background-color: #5486BA;
+                       -fx-background-radius: 15;
+                       -fx-border-color: #1E4D7B;
+                       -fx-border-radius: 15;
+                       -fx-text-fill: #0A2540;
+                       -fx-font-family: 'Agency FB';
+                       -fx-font-size: 20;
+                       -fx-font-weight: bold;">
             <effect>
                 <DropShadow color="#30000000" offsetY="3.0" radius="6.0" />
             </effect>
         </Button>
 
         <!-- LOG OUT -->
-        <Button layoutX="61.0" layoutY="915.0" onAction="#handleLogout" prefHeight="60.0" prefWidth="336.0" style="-fx-background-color: transparent;                     -fx-text-fill: #315F7C;                     -fx-font-family: 'Agency FB';                     -fx-font-size: 19;                     -fx-font-weight: bold;" text="Log out" />
+        <Button layoutX="61.0"
+                layoutY="909.0"
+                prefWidth="336.0"
+                prefHeight="60.0"
+                text="Log out"
+                onAction="#handleLogout"
+                style="-fx-background-color: transparent;
+                    -fx-text-fill: #315F7C;
+                    -fx-font-family: 'Agency FB';
+                    -fx-font-size: 19;
+                    -fx-font-weight: bold;"/>
 
 
                 </children>
