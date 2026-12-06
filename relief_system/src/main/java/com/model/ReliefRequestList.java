@@ -12,7 +12,7 @@ public class ReliefRequestList {
     private ArrayList<ReliefRequest> requests;
 
     /**
-     * Private constructor to prevent instantiation from outside the class.
+     * Initializes the relief request list by loading requests from the JSON file.
      */
     public ReliefRequestList() {
         requests = DataLoader.getReliefRequests();
@@ -74,7 +74,7 @@ public class ReliefRequestList {
     }
 
     /**
-     * Adds a new relief request to the list.
+     * Adds a new relief request to the list and saves changes.
      * @param request the relief request to add
      * @return true if the request was added successfully, false otherwise
      */
@@ -88,7 +88,7 @@ public class ReliefRequestList {
     }
 
     /**
-     * Removes a relief request from the list.
+     * Removes a relief request from the list and saves changes.
      * @param request the relief request to remove
      * @return true if the request was removed successfully, false otherwise
      */

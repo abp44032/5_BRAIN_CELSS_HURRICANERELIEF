@@ -57,14 +57,26 @@ public class ReliefRequest {
         this.comments = new ArrayList<>();
     }
 
+    /**
+     * Returns the name of the volunteer who accepted the request.
+     * @return the name of the assigned volunteer
+     */
     public String getAcceptedBy() {
     return acceptedBy;
     }
 
+    /**
+     * Sets the name of the volunteer who accepted the request.
+     * @param acceptedBy the name of the volunteer
+     */
     public void setAcceptedBy(String acceptedBy) {
         this.acceptedBy = acceptedBy;
     }
 
+    /**
+     * Returns the unique ID of the relief request.
+     * @return the request ID
+     */
     public UUID getRequestId() {
         return requestId;
     }
@@ -77,42 +89,82 @@ public class ReliefRequest {
         return requestId;
     }
 
+    /**
+     * Returns the current status of the relief request.
+     * @return the request status
+     */
     public RequestStatus getStatus() {
         return status;
     }
 
+    /**
+     * Returns the type of relief request.
+     * @return the request type
+     */
     public RequestType getType() {
         return type;
     }
 
+    /**
+     * Returns the severity level of the relief request.
+     * @return the severity level
+     */
     public SeverityLevel getSeverity() {
         return severity;
     }
 
+    /**
+     * Returns the urgency level of the relief request.
+     * @return the urgency level
+     */
     public UrgencyLevel getUrgency() {
         return urgency;
     }
 
+    /**
+     * Returns the description of the relief request.
+     * @return the request description
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Returns the location of the relief request.
+     * @return the request location
+     */
     public Location getLocation() {
         return location;
     }
 
+    /**
+     * Sets the location of the relief request.
+     * @param location the location to set
+     */
     public void setLocation(Location location) {
         this.location = location;
     }
 
+    /**
+     * Returns the total number of people involved in the request.
+     * @return the total number of people
+     */
     public int getTotalPeople() {
         return totalPeople;
     }
 
+    /**
+     * Returns the list of pets associated with the relief request.
+     * @return the list of pets
+     */
     public ArrayList<Pet> getPets() {
         return pets;
     }
 
+    /**
+     * Returns the contact information associated with the request.
+     * @return the contact information
+     */
     public String getContactInformation() {
         return contactInformation;
     }
@@ -179,14 +231,28 @@ public class ReliefRequest {
         this.createdBy = createdBy;
     }
 
+    /**
+     * Returns the rating given to the volunteer.
+     * @return the volunteer rating, or 0 if no rating exists
+     */
     public int getVolunteerRating() {
         return volunteerRating;
     }
 
+    /**
+     * Returns the written review given to the volunteer.
+     * @return the volunteer review
+     */
     public String getVolunteerReview() {
         return volunteerReview;
     }
 
+    /**
+     * Sets the volunteer's rating and written review.
+     * @param rating the rating between 1 and 5
+     * @param review the written review of the volunteer
+     * @throws IllegalArgumentException if the rating is outside the valid range
+     */
     public void setVolunteerReview(int rating, String review) {
         if (rating < 1 || rating > 5) {
             throw new IllegalArgumentException(
@@ -198,31 +264,58 @@ public class ReliefRequest {
         this.volunteerReview = review;
     }
 
+    /**
+     * Checks whether the request has a valid volunteer rating.
+     * @return true if a valid rating exists, false otherwise
+     */
     public boolean hasVolunteerReview() {
         return volunteerRating >= 1 && volunteerRating <= 5;
     }
 
+    /**
+     * Clears the volunteer's rating and written review.
+     */
     public void clearVolunteerReview() {
         volunteerRating = 0;
         volunteerReview = null;
     }
 
+    /**
+     * Returns the unique ID of the volunteer who accepted the request.
+     * @return the volunteer ID
+     */
     public UUID getAcceptedVolunteerId() {
         return acceptedVolunteerId;
     }
 
+    /**
+     * Sets the unique ID of the volunteer who accepted the request.
+     * @param acceptedVolunteerId the volunteer ID to set
+     */
     public void setAcceptedVolunteerId(UUID acceptedVolunteerId) {
         this.acceptedVolunteerId = acceptedVolunteerId;
     }
 
+    /**
+     * Returns the unique ID of the shelter assigned to the request.
+     * @return the assigned shelter ID
+     */
     public UUID getAssignedShelterId() {
         return assignedShelterId;
     }
 
+    /**
+     * Sets the unique ID of the shelter assigned to the request.
+     * @param assignedShelterId the shelter ID to set
+     */
     public void setAssignedShelterId(UUID assignedShelterId) {
         this.assignedShelterId = assignedShelterId;
     }
     
+    /**
+     * Returns the list of comments associated with the relief request.
+     * @return the list of comments
+     */
     public ArrayList<String> getComments() {
         return comments;
     }
@@ -325,6 +418,11 @@ public class ReliefRequest {
         return text.isEmpty() ? "No location given" : text;
     }
 
+    /**
+     * Formats an enum value into readable text for display.
+     * @param value the enum value as a string
+     * @return the formatted text
+     */
     public static String formatEnum(String value) {
         String text = value.replace("_", " ").toLowerCase();
         return text.substring(0, 1).toUpperCase() + text.substring(1);

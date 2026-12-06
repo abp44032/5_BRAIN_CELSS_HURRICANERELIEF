@@ -1,7 +1,5 @@
 package com.model;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -197,68 +195,116 @@ public class User {
         return this.shareLocation;
     }
 
-    public List<Shelter> viewShelters() {
-        return new ArrayList<>();
-    }
-
+    /**
+     *Checks whether the provided password matches the user's password.
+     * @param password the password to check
+     * @return true if the passwords match, false otherwise
+     */
     public boolean checkPassword(String password) {
         return this.password != null && this.password.equals(password);
     }
 
-    public  ArrayList<Service> viewServices() {
-        ArrayList<Service> services = new ArrayList<>();
-        return services;
-    }
-
+    /**
+     * Adds a comment to a relief request with the user's username.
+     * @param request the relief request to comment on
+     * @param comment the comment to add
+     */
     public void commentOnRequest(ReliefRequest request, String comment) {
         request.addComment(username + ": " + comment);
     }
 
-    // fulfilling rosas request
+    /**
+     *Returns the user's specialty.
+     * @return the user's specialty
+     */
     public String getSpecialty() {
     return specialty;
     }
 
+    /**
+     * Sets the user's specialty.
+     * @param specialty the specialty to set
+     */
     public void setSpecialty(String specialty) {
         this.specialty = specialty;
     }
 
+ /**
+     * Returns the user's vehicle information.
+     * @return the user's vehicle information
+     */
     public String getVehicle() {
         return vehicle;
     }
 
+    /**
+     * Sets the user's vehicle information.
+     * @param vehicle the vehicle information to set
+     */
     public void setVehicle(String vehicle) {
         this.vehicle = vehicle;
     }
 
+    /**
+     *Returns the name of the user's emergency contact.
+     * @return the emergency contact name
+     */
     public String getEmergencyContactName() {
-    return emergencyContactName;
-}
+        return emergencyContactName;
+    }
 
-public void setEmergencyContactName(String emergencyContactName) {
-    this.emergencyContactName = emergencyContactName;
-}
+    /**
+     * Sets the name of the user's emergency contact.
+     * @param emergencyContactName the emergency contact name to set
+     */
+    public void setEmergencyContactName(String emergencyContactName) {
+        this.emergencyContactName = emergencyContactName;
+    }
 
-public String getEmergencyContactPhone() {
-    return emergencyContactPhone;
-}
+    /**
+     * Returns the phone number of the user's emergency contact.
+     * @return the emergency contact phone number
+     */
+    public String getEmergencyContactPhone() {
+        return emergencyContactPhone;
+    }
 
-public void setEmergencyContactPhone(String emergencyContactPhone) {
-    this.emergencyContactPhone = emergencyContactPhone;
-}
+    /**
+     * Sets the phone number of the user's emergency contact.
+     * @param emergencyContactPhone the emergency contact phone number to set
+     */
+    public void setEmergencyContactPhone(String emergencyContactPhone) {
+        this.emergencyContactPhone = emergencyContactPhone;
+    }
 
-public void setFirstName(String firstName) {
-    this.firstName = firstName;
-}
+    /**
+     * Sets the user's first name.
+     * @param firstName the first name to set
+     */
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
 
-public void setLastName(String lastName) {
-    this.lastName = lastName;
-}
+    /**
+     *Sets the user's last name.
+     * @param lastName the last name to set
+     */
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
 
-public void setEmail(String email) {
-    this.email = email;
-}
+    /**
+     * Sets the user's email address.
+     * @param email the email address to set
+     */
+    public void setEmail(String email) {
+        this.email = email;
+    }  
 
+    /**
+     * Returns a string representation of the user.
+     * @return a string containing the user's full name and username
+     */
     @Override
     public String toString() {
         return firstName + " " + lastName + " (" + username + ")";

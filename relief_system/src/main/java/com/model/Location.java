@@ -3,7 +3,9 @@ package com.model;
 import com.location.Address;
 import com.location.Coordinates;
 
-/** Stores an address and uses the provided map package to find coordinates. */
+/** 
+ * Stores an address and uses the provided map package to find coordinates. 
+ */
 public class Location {
     private String address;
     private String city;

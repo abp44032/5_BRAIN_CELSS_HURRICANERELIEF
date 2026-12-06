@@ -57,38 +57,59 @@ public class Hurricane {
     }
 
     /**
-     * @returns list of hurricane objects
+     * Returns the list of hurricanes in the system.
+     * @return list of hurricane objects
      */
     public ArrayList<Hurricane> getHurricane() {
         return hurricanes;
     }
 
+    /**
+     * Returns the name of the hurricane.
+     * @return the hurricane name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the unique identifier of the hurricane.
+     * @return the hurricane ID
+     */
     public UUID getId() {
         return id;
     }
 
+    /**
+     * Returns the ZIP codes affected by the hurricane.
+     * @return the list of affected ZIP codes
+     */
     public ArrayList<String> getZipCodes() {
         return hurricaneZipCodes;
     }
 
+    /**
+     * Returns the current status of the hurricane.
+     * @return the hurricane status
+     */
     public HurricaneStatus getStatus() {
         return hurricaneStatus;
     }
 
+    /**
+     * Returns the evacuation steps for the hurricane.
+     * @return the list of evacuation steps
+     */
     public ArrayList<String> getEvacuationSteps() {
         return evacuationSteps;
     }
 
+    /**
+     * Returns the emergency supplies for the hurricane.
+     * @return the list of emergency supplies
+     */
     public ArrayList<Resource> getEmergencySupplies() {
         return emergencySupplies;
-    }
-
-    public void reportDamage() {
-        //TODO
     }
 
     /**
@@ -110,11 +131,6 @@ public class Hurricane {
             sb.append("  - ").append(supply.getName()).append("\n");
         }
         return sb.toString();
-    }
-
-
-    public void attachDamagePhoto(String photo) {
-        //TODO
     }
 
     /**

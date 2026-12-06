@@ -265,8 +265,13 @@ public class DataLoader extends DataConstants {
         return requests;
     }
 
-    //builds a location object from a JSON object containing address, city, state, and zip code.
-    private static Location toLocation(JSONObject locationJSON) {
+    /**
+     * Creates a Location object from a JSON object containing
+     * address, city, state, and zip code.
+     * @param locationJSON the JSON object containing location details
+     * @return the Location object, or null if no location is provided
+     */
+     private static Location toLocation(JSONObject locationJSON) {
         if (locationJSON == null) {
             return null;
         }
@@ -280,8 +285,8 @@ public class DataLoader extends DataConstants {
 
 
     /**
-     * Main method for testing getHurricanes() 
-     * @param args
+     * Main method for testing getHurricanes() by loading and printing hurricanes.
+     * @param args command line arguments.
      */
     public static void main(String[] args) {
         ArrayList<Hurricane> hurricanes = DataLoader.getHurricanes();

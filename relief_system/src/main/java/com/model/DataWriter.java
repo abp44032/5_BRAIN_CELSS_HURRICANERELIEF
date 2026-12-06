@@ -20,7 +20,6 @@ public class DataWriter extends DataConstants {
      * Saves users to the user's JSON file
      * @return true if user is successfully saved
      */
-    
 	public static boolean saveUsers() {
 
 		JSONArray jsonUsers = new JSONArray();
@@ -82,7 +81,11 @@ public class DataWriter extends DataConstants {
 
 	}
 	
-    //data constants
+    /**
+     *Converts a User object into a JSON object.
+     * @param user the user to convert
+     * @return a JSON object containing the user's information
+     */
 	public static JSONObject getUserJSON(User user) {
 		JSONObject userDetails = new JSONObject();
 
@@ -142,7 +145,12 @@ public class DataWriter extends DataConstants {
             return false;
         }
 	}
-	//data constants
+
+	/**
+     * Converts a Shelter object into a JSON object.
+     * @param shelter the shelter to convert
+     * @return a JSON object containing the shelter's information
+     */
 	public static JSONObject getShelterJSON(Shelter shelter) {
 		JSONObject shelterDetails = new JSONObject();
 
@@ -260,7 +268,11 @@ public class DataWriter extends DataConstants {
         }
     }
 
-    //data constants
+    /**
+     * Converts a ReliefRequest object into a JSON object.
+     * @param request the relief request to convert
+     * @return a JSON object containing the relief request's information
+     */
 	public static JSONObject getReliefRequestJSON(ReliefRequest request) {
 		JSONObject requestDetails = new JSONObject();
 		requestDetails.put(REQUEST_ID_KEY, request.getId().toString());
@@ -336,7 +348,12 @@ public class DataWriter extends DataConstants {
             return false;
         }
 	}
-    //data constants
+
+    /**
+     * Converts a Hurricane object into a JSON object.
+     * @param hurricane the hurricane to convert
+     * @return a JSON object containing the hurricane's information
+     */
 	public static JSONObject getHurricaneJSON(Hurricane hurricane) {
 		JSONObject hurricaneDetails = new JSONObject();
 		hurricaneDetails.put(HURRICANE_ID_KEY, hurricane.getId().toString());
@@ -391,7 +408,11 @@ public class DataWriter extends DataConstants {
 		}
 	}
 
-    //main method that tests if the data writer saved all instances to JSON files
+    /**
+     * Tests the data writer by saving all data to JSON files
+     * and printing the results.
+     * @param args command-line arguments
+     */
     public static void main(String[] args){
 		System.out.println("Saving users: " + saveUsers());
         System.out.println("Saving shelters: " + saveShelters());

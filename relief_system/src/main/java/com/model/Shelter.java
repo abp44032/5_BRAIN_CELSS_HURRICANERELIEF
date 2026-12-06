@@ -235,27 +235,44 @@ public class Shelter {
     }
 
     /**
-     * caches the current location of the shelter.
-     */ 
-    public void cacheLocation() {
-    }
-
+     *Returns the current occupancy of the shelter.
+     * @return the number of people currently in the shelter
+     */
     public int getCurrentOccupancy() {
         return currentOccupancy;
     }
-
+ 
+    /**
+     * Calculates the number of available spaces in the shelter.
+     * @return the shelter capacity minus the current occupancy
+     */
     public int getAvailableSpaces() {
         return capacity - currentOccupancy;
     }
 
+    /**
+     * Returns the list of occupants currently in the shelter.
+     * @return the list of occupant names
+     */
     public ArrayList<String> getOccupants() {
         return occupants;
     }
 
+    /**
+     * Returns the list of pets accompanying shelter occupants.
+     * @return the list of accompanying pets
+     */
     public ArrayList<String> getAccompanyingPets() {
         return accompanyingPets;
     }
 
+    /**
+     * Checks a family and their pets into the shelter if enough space is available.
+     * Updates the current occupancy and lists of occupants and pets.
+     * @param familyMembers the list of family members checking in
+     * @param pets the list of accompanying pets
+     * @return true if the check-in was successful, false otherwise
+     */
     public boolean checkInFamily(
             ArrayList<String> familyMembers,
             ArrayList<String> pets) {
@@ -285,18 +302,32 @@ public class Shelter {
         }
     }
     
+    /**
+     *Sets the current occupancy if it is within the shelter's capacity.
+     * @param currentOccupancy the new number of occupants
+     */
     public void setCurrentOccupancy(int currentOccupancy) {
         if (currentOccupancy >= 0 && currentOccupancy <= capacity) {
             this.currentOccupancy = currentOccupancy;
         }
     }
 
+    /**
+     *Sets the list of occupants in the shelter.
+     * Creates an empty list if no occupants are provided.
+     * @param occupants the new list of occupants
+     */
     public void setOccupants(ArrayList<String> occupants) {
         this.occupants = occupants == null
             ? new ArrayList<>()
             : new ArrayList<>(occupants);
     }
 
+    /**
+     *Sets the list of accompanying pets in the shelter.
+     * Creates an empty list if no pets are provided.
+     * @param accompanyingPets the new list of accompanying pets
+     */
     public void setAccompanyingPets(ArrayList<String> accompanyingPets) {
         this.accompanyingPets = accompanyingPets == null
             ? new ArrayList<>()
@@ -304,8 +335,9 @@ public class Shelter {
     }
 
     
-    /**   
-     * returns a readable string representation of the shelter.
+    /**    
+     * Returns a readable string representation of the shelter.
+     * @return a string containing the shelter's information
      */
     @Override
     public String toString() {

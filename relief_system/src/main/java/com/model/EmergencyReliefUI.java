@@ -8,11 +8,19 @@ public class EmergencyReliefUI {
     private EmergencyReliefApplication app;
     private Scanner scanner;
 
+    /**
+     * Constructs the emergency relief UI and initializes the
+     * application instance and scanner.
+     */
     public EmergencyReliefUI() {
         app = EmergencyReliefApplication.getInstance();
         scanner = new Scanner(System.in);
     }
 
+    /**
+     * Displays the main menu and handles user input until
+     * the user chooses to exit the system.
+     */
     public void run() {
         boolean running = true;
 
@@ -72,7 +80,6 @@ public class EmergencyReliefUI {
     }
 
     // Main menu shown after a successful login
-    
     private void mainMenu() {
         User user = app.getCurrentUser();
 
@@ -737,6 +744,11 @@ public class EmergencyReliefUI {
         app.submitRequest(request);
 
     }
+
+    /**
+    * Allows a shelter manager to check a family and their pets
+    * into the assigned shelter.
+    */
     private void checkInFamilyMenu() {
     ArrayList<ReliefRequest> requests = DataLoader.getReliefRequests();
     ArrayList<ReliefRequest> assignedRequests = new ArrayList<>();
@@ -821,6 +833,10 @@ public class EmergencyReliefUI {
         }
     }
 
+    /**
+     * Allows a shelter manager to mark an assigned relief request
+     * as completed and save the updated request.
+     */
     private void completeReliefRequestMenu() {
     ArrayList<ReliefRequest> requests = DataLoader.getReliefRequests();
     ArrayList<ReliefRequest> assignedRequests = new ArrayList<>();
@@ -874,6 +890,10 @@ public class EmergencyReliefUI {
         }
     }
 
+    /**
+     * Allows the user to select a shelter for a relief request.
+     * @param request the relief request to assign a shelter to
+     */
     private void assignShelterToRequest(ReliefRequest request) {
     ArrayList<Shelter> shelters = app.getShelters();
 
@@ -914,6 +934,7 @@ public class EmergencyReliefUI {
             System.out.println("Could not assign shelter.");
         }
     }
+
     // EXPORT TRIP SCENARIO
     private void exportTripInformation() {
     User volunteer = app.getCurrentUser();
@@ -1001,6 +1022,11 @@ public class EmergencyReliefUI {
             System.out.println("Trip export failed.");
         }
     }
+
+    /**
+     * Main method that starts the command-line relief system.
+     * @param args command-line arguments
+     */
     public static void main(String[] args) {
         EmergencyReliefUI emergencyReliefUI =
             new EmergencyReliefUI();

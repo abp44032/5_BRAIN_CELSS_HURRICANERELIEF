@@ -6,6 +6,17 @@ import java.io.PrintWriter;
 
 public class TripExporter {
 
+    /**
+     *Exports a relief request's trip plan to a text file.
+     * @param request the relief request associated with the trip
+     * @param volunteer the volunteer assigned to the request
+     * @param shelter the selected shelter
+     * @param familyMembers the family members included in the trip
+     * @param medicalNote the medical information for the family
+     * @param directionsToFamily the directions from the volunteer to the family
+     * @param directionsToShelter the directions from the family to the shelter
+     * @return true if the export completes without an IOException, false otherwise
+     */
     public static boolean exportTrip(
             ReliefRequest request,
             User volunteer,

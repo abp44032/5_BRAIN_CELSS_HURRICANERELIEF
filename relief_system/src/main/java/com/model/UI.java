@@ -5,6 +5,9 @@ import com.location.MapTools;
 
 public class UI {
 
+    /**
+     * Finds the closest shelter to an example user address and prints the shelter information and driving directions.
+     */
     public void run() {
         // A Charleston address near the waterfront
         Address userAddress = new Address(
@@ -70,6 +73,10 @@ public class UI {
         }
     }
 
+    /**
+     * Main method for testing shelter locations and driving directions.
+     * @param args command-line arguments
+     */
     public static void main(String[] args) {
         new UI().run();
     }
