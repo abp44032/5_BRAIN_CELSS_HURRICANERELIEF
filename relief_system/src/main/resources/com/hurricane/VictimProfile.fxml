@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Pos?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
@@ -8,330 +7,187 @@
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.layout.BorderPane?>
 
-<BorderPane fx:controller="com.controllers.VictimProfileController"
-            prefHeight="956.0"
-            prefWidth="440.0"
-            style="-fx-background-color: #F6F8FB;"
-            stylesheets="@styles.css"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="956.0" prefWidth="440.0" style="-fx-background-color: #F6F8FB;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VictimProfileController">
     <center>
-        <ScrollPane fitToWidth="true"
-                    fitToHeight="false"
-                    hbarPolicy="NEVER"
-                    vbarPolicy="AS_NEEDED">
+        <ScrollPane fitToHeight="false" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
             <content>
-                <Pane prefHeight="910.0"
-                      prefWidth="440.0"
-                      style="-fx-background-color: #F6F8FB;">
+                <Pane prefHeight="910.0" prefWidth="440.0" style="-fx-background-color: #F6F8FB;">
                     <children>
 
         <!-- Header -->
-        <Pane layoutX="0.0"
-              layoutY="0.0"
-              prefWidth="440.0"
-              prefHeight="216.0">
+        <Pane layoutX="0.0" layoutY="0.0" prefHeight="216.0" prefWidth="440.0">
 
             <clip>
-                <Rectangle width="440.0" height="216.0"/>
+                <Rectangle height="216.0" width="440.0" />
             </clip>
 
             <children>
-                <ImageView fitWidth="440.0" fitHeight="153.0" preserveRatio="false">
+                <ImageView fitHeight="153.0" fitWidth="440.0" preserveRatio="false">
                     <image>
-                        <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                        <Image url="@images/light%20blue%20Create%20Account%20Header.png" />
                     </image>
                 </ImageView>
 
-                <ImageView fitWidth="440.0" fitHeight="147.0" preserveRatio="false">
+                <ImageView fitHeight="147.0" fitWidth="440.0" preserveRatio="false">
                     <image>
-                        <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                        <Image url="@images/ocean%20blue%20Create%20Account%20Header.png" />
                     </image>
                 </ImageView>
 
-                <ImageView fitWidth="440.0" fitHeight="141.0" preserveRatio="false">
+                <ImageView fitHeight="141.0" fitWidth="440.0" preserveRatio="false">
                     <image>
-                        <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                        <Image url="@images/deep%20blue%20Create%20Account%20Header.png" />
                     </image>
                 </ImageView>
 
-                <ImageView fitWidth="440.0" fitHeight="136.0" preserveRatio="false">
+                <ImageView fitHeight="136.0" fitWidth="440.0" preserveRatio="false">
                     <image>
-                        <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                        <Image url="@images/dark%20navy%20Create%20Account%20Header.png" />
                     </image>
                 </ImageView>
 
-                <ImageView fitWidth="440.0" fitHeight="130.0" preserveRatio="false">
+                <ImageView fitHeight="130.0" fitWidth="440.0" preserveRatio="false">
                     <image>
-                        <Image url="@images/hurricane%20image%20Header.png"/>
+                        <Image url="@images/hurricane%20image%20Header.png" />
                     </image>
                 </ImageView>
 
-                <Label layoutX="17.0"
-                       layoutY="29.0"
-                       prefWidth="410.0"
-                       prefHeight="55.0"
-                       text="My Profile"
-                       styleClass="create-header-title"/>
+                <Label layoutX="17.0" layoutY="29.0" prefHeight="55.0" prefWidth="410.0" styleClass="create-header-title" text="My Profile" />
 
-                <Label layoutX="17.0"
-                       layoutY="78.0"
-                       prefWidth="390.0"
-                       prefHeight="30.0"
-                       text="Manage your contact info &amp; emergency preferences"
-                       styleClass="create-header-subtitle"/>
+                <Label layoutX="17.0" layoutY="78.0" prefHeight="30.0" prefWidth="390.0" styleClass="create-header-subtitle" text="Manage your contact info &amp; emergency preferences" />
             </children>
         </Pane>
 
         <!-- Profile Card -->
-        <Rectangle layoutX="28.0"
-                   layoutY="210.0"
-                   width="384.0"
-                   height="88.0"
-                   arcWidth="20.0"
-                   arcHeight="20.0"
-                   fill="#C7D9EA"
-                   stroke="#C7D9EA">
+        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#C7D9EA" height="88.0" layoutX="28.0" layoutY="210.0" stroke="#C7D9EA" width="384.0">
             <effect>
-                <DropShadow offsetY="3.0" radius="5.0" color="#30000000"/>
+                <DropShadow color="#30000000" offsetY="3.0" radius="5.0" />
             </effect>
         </Rectangle>
 
-        <Circle layoutX="83.0"
-                layoutY="254.0"
-                radius="24.0"
-                fill="#0A2540"/>
+        <Circle fill="#0A2540" layoutX="83.0" layoutY="254.0" radius="24.0" />
 
-        <Label fx:id="initialsLabel" 
-               layoutX="73.0"
-               layoutY="242.0"
-               prefWidth="30.0"
-               text="JS"
-               textFill="WHITE">
+        <Label fx:id="initialsLabel" layoutX="73.0" layoutY="242.0" prefWidth="30.0" text="JS" textFill="WHITE">
             <font>
-                <Font name="Agency FB Bold" size="18.0"/>
+                <Font name="Agency FB Bold" size="18.0" />
             </font>
         </Label>
 
-        <Label fx:id="nameLabel" 
-               layoutX="121.0"
-               layoutY="225.0"
-               text="FirstName LastName"
-               textFill="#0A2540">
+        <Label fx:id="nameLabel" layoutX="121.0" layoutY="225.0" text="FirstName LastName" textFill="#0A2540">
             <font>
-                <Font name="Agency FB Bold" size="23.0"/>
+                <Font name="Agency FB Bold" size="23.0" />
             </font>
         </Label>
 
-        <Label fx:id="usernameLabel" 
-               layoutX="121.0"
-               layoutY="255.0"
-               text="username"
-               textFill="#0A2540">
+        <Label fx:id="usernameLabel" layoutX="121.0" layoutY="255.0" text="username" textFill="#0A2540">
             <font>
-                <Font name="Agency FB" size="18.0"/>
+                <Font name="Agency FB" size="18.0" />
             </font>
         </Label>
 
         <!-- Personal Information -->
-        <Label layoutX="28.0"
-               layoutY="349.0"
-               text="Personal &amp; Location Info"
-               textFill="#0A2540">
+        <Label layoutX="28.0" layoutY="349.0" text="Personal &amp; Location Info" textFill="#0A2540">
             <font>
-                <Font name="Agency FB Bold" size="23.0"/>
+                <Font name="Agency FB Bold" size="23.0" />
             </font>
         </Label>
 
         <!-- Full Name -->
-        <Rectangle layoutX="31.0" layoutY="389.0"
-                   width="378.0" height="43.0"
-                   arcWidth="22.0" arcHeight="22.0"
-                   fill="WHITE" stroke="#9AAFC0"/>
+        <Rectangle arcHeight="22.0" arcWidth="22.0" fill="WHITE" height="43.0" layoutX="31.0" layoutY="389.0" stroke="#9AAFC0" width="378.0" />
 
-        <ImageView layoutX="48.0" layoutY="398.0"
-                fitWidth="20.0" fitHeight="20.0"
-                preserveRatio="true">
+        <ImageView fitHeight="20.0" fitWidth="20.0" layoutX="48.0" layoutY="398.0" preserveRatio="true">
             <image>
-                <Image url="@images/person.png"/>
+                <Image url="@images/person.png" />
             </image>
         </ImageView>
 
-        <Label layoutX="82.0" layoutY="399.0"
-               text="Full Name" textFill="#0A2540">
-            <font><Font name="Agency FB Bold" size="15.0"/></font>
+        <Label layoutX="82.0" layoutY="399.0" text="Full Name" textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="15.0" /></font>
         </Label>
 
-        <TextField fx:id="fullNameField" layoutX="165.0" layoutY="393.0"
-                   prefWidth="180.0" prefHeight="34.0"
-                   text="FirstName LastName"
-                   style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12;"/>
+        <TextField fx:id="fullNameField" layoutX="165.0" layoutY="393.0" prefHeight="34.0" prefWidth="180.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12;" text="FirstName LastName" />
 
-        <Label layoutX="371.0" layoutY="399.0"
-               text="Edit" textFill="#5486BA">
-            <font><Font name="Agency FB Bold" size="14.0"/></font>
+        <Label layoutX="371.0" layoutY="399.0" text="Edit" textFill="#5486BA">
+            <font><Font name="Agency FB Bold" size="14.0" /></font>
         </Label>
 
         <!-- Email -->
-        <Rectangle layoutX="31.0" layoutY="444.0"
-                   width="378.0" height="43.0"
-                   arcWidth="22.0" arcHeight="22.0"
-                   fill="WHITE" stroke="#9AAFC0"/>
+        <Rectangle arcHeight="22.0" arcWidth="22.0" fill="WHITE" height="43.0" layoutX="31.0" layoutY="444.0" stroke="#9AAFC0" width="378.0" />
 
-        <ImageView layoutX="48.0" layoutY="453.0"
-                fitWidth="18.0" fitHeight="18.0"
-                preserveRatio="true">
+        <ImageView fitHeight="18.0" fitWidth="18.0" layoutX="48.0" layoutY="453.0" preserveRatio="true">
             <image>
-                <Image url="@images/Email%20icon.png"/>
+                <Image url="@images/Email%20icon.png" />
             </image>
         </ImageView>
 
-        <Label layoutX="82.0" layoutY="454.0"
-               text="Email" textFill="#0A2540">
-            <font><Font name="Agency FB Bold" size="15.0"/></font>
+        <Label layoutX="82.0" layoutY="454.0" text="Email" textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="15.0" /></font>
         </Label>
 
-        <TextField fx:id="emailField" layoutX="165.0" layoutY="448.0"
-                   prefWidth="180.0" prefHeight="34.0"
-                   text="email@example.com"
-                   style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12;"/>
+        <TextField fx:id="emailField" layoutX="165.0" layoutY="448.0" prefHeight="34.0" prefWidth="180.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12;" text="email@example.com" />
 
-        <Label layoutX="371.0" layoutY="454.0"
-               text="Edit" textFill="#5486BA">
-            <font><Font name="Agency FB Bold" size="14.0"/></font>
+        <Label layoutX="371.0" layoutY="454.0" text="Edit" textFill="#5486BA">
+            <font><Font name="Agency FB Bold" size="14.0" /></font>
         </Label>
 
         <!-- Address -->
-        <Rectangle layoutX="31.0" layoutY="499.0"
-                   width="378.0" height="43.0"
-                   arcWidth="22.0" arcHeight="22.0"
-                   fill="WHITE" stroke="#9AAFC0"/>
+        <Rectangle arcHeight="22.0" arcWidth="22.0" fill="WHITE" height="43.0" layoutX="31.0" layoutY="499.0" stroke="#9AAFC0" width="378.0" />
 
-        <ImageView layoutX="48.0" layoutY="508.0"
-                fitWidth="20.0" fitHeight="20.0"
-                preserveRatio="true">
+        <ImageView fitHeight="20.0" fitWidth="20.0" layoutX="48.0" layoutY="508.0" preserveRatio="true">
             <image>
-                <Image url="@images/clearlocation_on.png"/>
+                <Image url="@images/clearlocation_on.png" />
             </image>
         </ImageView>
 
-        <Label layoutX="82.0" layoutY="509.0"
-               text="Address" textFill="#0A2540">
-            <font><Font name="Agency FB Bold" size="15.0"/></font>
+        <Label layoutX="82.0" layoutY="509.0" text="Address" textFill="#0A2540">
+            <font><Font name="Agency FB Bold" size="15.0" /></font>
         </Label>
 
-        <TextField fx:id="addressField" layoutX="165.0" layoutY="503.0"
-                   prefWidth="180.0" prefHeight="34.0"
-                   text="123 Assembly St, Columbia, SC"
-                   style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 11;"/>
+        <TextField fx:id="addressField" layoutX="165.0" layoutY="503.0" prefHeight="34.0" prefWidth="180.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 11;" text="123 Assembly St, Columbia, SC" />
 
-        <Label layoutX="371.0" layoutY="509.0"
-               text="Edit" textFill="#5486BA">
-            <font><Font name="Agency FB Bold" size="14.0"/></font>
+        <Label layoutX="371.0" layoutY="509.0" text="Edit" textFill="#5486BA">
+            <font><Font name="Agency FB Bold" size="14.0" /></font>
         </Label>
 
         <!-- Emergency Contacts -->
-        <Label layoutX="28.0"
-               layoutY="575.0"
-               text="Emergency Contacts"
-               textFill="#0A2540">
+        <Label layoutX="28.0" layoutY="575.0" text="Emergency Contacts" textFill="#0A2540">
             <font>
-                <Font name="Agency FB Bold" size="23.0"/>
+                <Font name="Agency FB Bold" size="23.0" />
             </font>
         </Label>
 
-        <Rectangle layoutX="31.0"
-                   layoutY="610.0"
-                   width="378.0"
-                   height="67.0"
-                   arcWidth="18.0"
-                   arcHeight="18.0"
-                   fill="WHITE"
-                   stroke="#9AAFC0"/>
+        <Rectangle arcHeight="18.0" arcWidth="18.0" fill="WHITE" height="67.0" layoutX="31.0" layoutY="610.0" stroke="#9AAFC0" width="378.0" />
 
-       <ImageView layoutX="49.0"
-                layoutY="621.0"
-                fitWidth="22.0"
-                fitHeight="22.0"
-                preserveRatio="true">
+       <ImageView fitHeight="22.0" fitWidth="22.0" layoutX="49.0" layoutY="621.0" preserveRatio="true">
             <image>
-                <Image url="@images/groupcontact.png"/>
+                <Image url="@images/groupcontact.png" />
             </image>
         </ImageView>
 
-       <TextField fx:id="emergencyContactNameField"
-           layoutX="83.0"
-           layoutY="614.0"
-           prefWidth="230.0"
-           prefHeight="28.0"
-           promptText="Emergency contact name"
-           style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 17;"/>
+       <TextField fx:id="emergencyContactNameField" layoutX="83.0" layoutY="614.0" prefHeight="28.0" prefWidth="230.0" promptText="Emergency contact name" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 17;" />
         
 
-        <TextField fx:id="emergencyContactPhoneField"
-           layoutX="83.0"
-           layoutY="640.0"
-           prefWidth="230.0"
-           prefHeight="25.0"
-           promptText="Emergency contact phone"
-           style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 15;"/>
+        <TextField fx:id="emergencyContactPhoneField" layoutX="83.0" layoutY="640.0" prefHeight="25.0" prefWidth="230.0" promptText="Emergency contact phone" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 15;" />
            
 
         <!-- Add Emergency Contact -->
-        <Button layoutX="61.0"
-                layoutY="690.0"
-                prefWidth="318.0"
-                prefHeight="60.0"
-                onAction="#addEmergencyContact"
-                text="Add Emergency Contact"
-                style="-fx-background-color: #C7D9EA;
-                       -fx-background-radius: 20;
-                       -fx-border-color: #7898B5;
-                       -fx-border-radius: 20;
-                       -fx-text-fill: #0A2540;
-                       -fx-font-family: 'Agency FB';
-                       -fx-font-size: 17;
-                       -fx-font-weight: bold;"/>
+        <Button layoutX="61.0" layoutY="690.0" onAction="#addEmergencyContact" prefHeight="60.0" prefWidth="318.0" style="-fx-background-color: #C7D9EA;                        -fx-background-radius: 20;                        -fx-border-color: #7898B5;                        -fx-border-radius: 20;                        -fx-text-fill: #0A2540;                        -fx-font-family: 'Agency FB';                        -fx-font-size: 17;                        -fx-font-weight: bold;" text="Add Emergency Contact" />
 
         <!-- Save Changes -->
-        <Button layoutX="15.0"
-                layoutY="780.0"
-                prefWidth="420.0"
-                onAction="#saveChanges"
-                prefHeight="55.0"
-                text="Save Changes"
-                style="-fx-background-color: #5486BA;
-                       -fx-background-radius: 15;
-                       -fx-border-color: #1E4D7B;
-                       -fx-border-radius: 15;
-                       -fx-text-fill: #0A2540;
-                       -fx-font-family: 'Agency FB';
-                       -fx-font-size: 20;
-                       -fx-font-weight: bold;">
+        <Button layoutX="20.0" layoutY="780.0" onAction="#saveChanges" prefHeight="55.0" prefWidth="400.0" style="-fx-background-color: #5486BA;                        -fx-background-radius: 15;                        -fx-border-color: #1E4D7B;                        -fx-border-radius: 15;                        -fx-text-fill: #0A2540;                        -fx-font-family: 'Agency FB';                        -fx-font-size: 20;                        -fx-font-weight: bold;" text="Save Changes">
             <effect>
-                <DropShadow offsetY="3.0" radius="6.0" color="#30000000"/>
+                <DropShadow color="#30000000" offsetY="3.0" radius="6.0" />
             </effect>
         </Button>
 
         <!-- Log Out -->
-       <Button  layoutX="61.0"
-                layoutY="820.0"
-                prefWidth="318.0"
-                prefHeight="60.0"
-                text="Log Out"
-                onAction="#handleLogout"
-                style="-fx-background-color: transparent;
-                       -fx-text-fill: #315F7C;
-                       -fx-font-family: 'Agency FB';
-                       -fx-font-size: 19;
-                       -fx-font-weight: bold;"/>
+       <Button layoutX="61.0" layoutY="820.0" onAction="#handleLogout" prefHeight="60.0" prefWidth="318.0" style="-fx-background-color: transparent;                        -fx-text-fill: #315F7C;                        -fx-font-family: 'Agency FB';                        -fx-font-size: 19;                        -fx-font-weight: bold;" text="Log Out" />
         <!-- Bottom Navigation -->
                     </children>
                 </Pane>
@@ -340,7 +196,7 @@
     </center>
 
     <bottom>
-        <fx:include source="NavBar.fxml"/>
+        <fx:include source="NavBar.fxml" />
     </bottom>
 
 </BorderPane>
