@@ -129,18 +129,6 @@ public class EmergencyReliefApplication {
         return Shelter.getInstance().getShelters();
     }
 
-    public void sendMessage(User recipient, String message) {
-        // TODO
-    }
-
-    public void shareLocation(Location location) {
-        // TODO
-    }
-
-    public void commentOnRequest(ReliefRequest request, String comment) {
-        // TODO
-    }
-
     /**
      * Allows the volunteer to accept a relief request,
      * Checks that the user is a volunteer and the request is available,
@@ -192,47 +180,10 @@ public class EmergencyReliefApplication {
         return DataWriter.saveReliefRequests();
     }   
 
-    public void updateVolunteerStatus(String status) {
-        // TODO
-    }
-
-    public String getVolunteerStatus() {
-        // TODO
-        return null;
-    }
-
-    public ArrayList<ReliefRequest> viewRequestsNearby(double radius) {
-        // TODO
-        return null;
-    }
-
-    public ArrayList<String> getNeeds() {
-        // TODO
-        return null;
-    }
-
-    public String getLiveLocation() {
-        // TODO
-        return null;
-    }
-
-    public boolean contactEMS() {
-        // TODO
-        return false;
-    }
-
-    public void requestAid(ReliefRequest request) {
-        // TODO
-    }
-
     public void markSafe() {
         // TODO
     }
 
-    public int viewETA() {
-        // TODO
-        return 0;
-    }
 
     public ArrayList<ReliefRequest> getMyRequests() {
         ArrayList<ReliefRequest> myRequests = new ArrayList<>();
@@ -424,10 +375,6 @@ public class EmergencyReliefApplication {
         return DataWriter.saveReliefRequests();
     }
 
-    public void reviewRequest(ReliefRequest request) {
-        // TODO
-    }
-
     /**
      * Submits a review for a completed relief request that the current user created.
      * The review includes a rating and an optional text review.
@@ -561,31 +508,5 @@ public class EmergencyReliefApplication {
         }
 
         return count;
-    }
-
-    public boolean approveRequest(ReliefRequest request) {
-        // TODO
-        return false;
-    }
-
-    public void flagRequest(ReliefRequest request) {
-        // TODO
-    }
-
-    public void updateOutdated() {
-        // TODO
-    }
-
-    public void reportDamage() {
-        // TODO
-    }
-
-    public void attachDamagePhoto(String photo) {
-        // TODO
-    }
-
-    public ArrayList<Resource> viewEmergencySupplies() {
-        // TODO
-        return null;
     }
 }
