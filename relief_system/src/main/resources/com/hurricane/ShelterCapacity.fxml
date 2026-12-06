@@ -3,427 +3,155 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 
-<BorderPane prefWidth="440.0"
-            prefHeight="956.0"
-            style="-fx-background-color: white;"
-            stylesheets="@styles.css"
-            xmlns="http://javafx.com/javafx/26"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.controllers.ShelterCapacityController">
+<BorderPane prefHeight="956.0" prefWidth="440.0" style="-fx-background-color: white;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ShelterCapacityController">
 
-    <center>
-        <Pane prefWidth="440.0"
-              prefHeight="860.0"
-              minWidth="440.0"
-              style="-fx-background-color: white;">
+   <center>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent;" vbarPolicy="AS_NEEDED">
+        <content>
+            <Pane minHeight="860.0" minWidth="0.0" prefHeight="860.0" prefWidth="440.0" style="-fx-background-color: white;">
 
-            <children>
+                <children>
 
                 <!-- HEADER -->
-                <Pane layoutX="0.0"
-                      layoutY="0.0"
-                      prefWidth="440.0"
-                      prefHeight="155.0">
+                <Pane layoutX="0.0" layoutY="0.0" prefHeight="155.0" prefWidth="440.0">
 
                     <clip>
-                        <Rectangle width="440.0" height="155.0"/>
+                        <Rectangle height="155.0" width="440.0" />
                     </clip>
 
                     <children>
 
-                        <ImageView fitWidth="440.0" fitHeight="153.0" preserveRatio="false">
+                        <ImageView fitHeight="153.0" fitWidth="440.0" preserveRatio="false">
                             <image>
-                                <Image url="@images/light%20blue%20Create%20Account%20Header.png"/>
+                                <Image url="@images/light%20blue%20Create%20Account%20Header.png" />
                             </image>
                         </ImageView>
 
-                        <ImageView fitWidth="440.0" fitHeight="147.0" preserveRatio="false">
+                        <ImageView fitHeight="147.0" fitWidth="440.0" preserveRatio="false">
                             <image>
-                                <Image url="@images/ocean%20blue%20Create%20Account%20Header.png"/>
+                                <Image url="@images/ocean%20blue%20Create%20Account%20Header.png" />
                             </image>
                         </ImageView>
 
-                        <ImageView fitWidth="440.0" fitHeight="141.0" preserveRatio="false">
+                        <ImageView fitHeight="141.0" fitWidth="440.0" preserveRatio="false">
                             <image>
-                                <Image url="@images/deep%20blue%20Create%20Account%20Header.png"/>
+                                <Image url="@images/deep%20blue%20Create%20Account%20Header.png" />
                             </image>
                         </ImageView>
 
-                        <ImageView fitWidth="440.0" fitHeight="136.0" preserveRatio="false">
+                        <ImageView fitHeight="136.0" fitWidth="440.0" preserveRatio="false">
                             <image>
-                                <Image url="@images/dark%20navy%20Create%20Account%20Header.png"/>
+                                <Image url="@images/dark%20navy%20Create%20Account%20Header.png" />
                             </image>
                         </ImageView>
 
-                        <ImageView fitWidth="440.0" fitHeight="130.0" preserveRatio="false">
+                        <ImageView fitHeight="130.0" fitWidth="440.0" preserveRatio="false">
                             <image>
-                                <Image url="@images/hurricane%20image%20Header.png"/>
+                                <Image url="@images/hurricane%20image%20Header.png" />
                             </image>
                         </ImageView>
 
-                        <Label layoutX="17.0"
-                               layoutY="29.0"
-                               prefWidth="400.0"
-                               prefHeight="55.0"
-                               text="Shelter capacity"
-                               style="-fx-font-family: 'Georgia';
-                                      -fx-font-size: 34px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: white;"/>
+                        <Label layoutX="17.0" layoutY="29.0" prefHeight="55.0" prefWidth="400.0" style="-fx-font-family: 'Georgia';                                       -fx-font-size: 34px;                                       -fx-font-weight: bold;                                       -fx-text-fill: white;" text="Shelter capacity" />
 
-                        <Label fx:id="shelterNameLabel"
-                               layoutX="17.0"
-                               layoutY="78.0"
-                               prefWidth="400.0"
-                               prefHeight="30.0"
-                               text="Columbia Community Shelter"
-                               style="-fx-font-size: 17px;
-                                      -fx-text-fill: white;"/>
+                        <Label fx:id="shelterNameLabel" layoutX="17.0" layoutY="78.0" prefHeight="30.0" prefWidth="400.0" style="-fx-font-size: 17px;                                       -fx-text-fill: white;" text="Columbia Community Shelter" />
 
                     </children>
                 </Pane>
 
                 <!-- BEDS -->
-                <Label layoutX="20.0"
-                       layoutY="172.0"
-                       text="Beds"
-                       style="-fx-font-family: 'Georgia';
-                              -fx-font-size: 22px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: #0A2540;"/>
+                <Label layoutX="20.0" layoutY="172.0" style="-fx-font-family: 'Georgia';                               -fx-font-size: 22px;                               -fx-font-weight: bold;                               -fx-text-fill: #0A2540;" text="Beds" />
 
-                <Pane layoutX="18.0"
-                      layoutY="207.0"
-                      prefWidth="404.0"
-                      prefHeight="185.0"
-                      style="-fx-background-color: white;
-                             -fx-background-radius: 18;
-                             -fx-border-color: #E0E0E0;
-                             -fx-border-radius: 18;
-                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 3);">
+                <Pane layoutX="15.0" layoutY="206.0" prefHeight="185.0" prefWidth="404.0" style="-fx-background-color: white;                              -fx-background-radius: 18;                              -fx-border-color: #E0E0E0;                              -fx-border-radius: 18;                              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 3);">
 
                     <children>
 
-                        <Label fx:id="bedsLabel"
-                               layoutX="12.0"
-                               layoutY="22.0"
-                               prefWidth="245.0"
-                               text="40 of 100"
-                               style="-fx-font-family: 'Georgia';
-                                      -fx-font-size: 30px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: #0A2540;"/>
+                        <Label fx:id="bedsLabel" layoutX="12.0" layoutY="22.0" prefWidth="245.0" style="-fx-font-family: 'Georgia';                                       -fx-font-size: 30px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #0A2540;" text="40 of 100" />
 
-                        <Label fx:id="bedProgressLabel"
-                               layoutX="282.0"
-                               layoutY="34.0"
-                               prefWidth="110.0"
-                               text="Beds in use"
-                               style="-fx-font-size: 14px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: #0A2540;"/>
+                        <Label fx:id="bedProgressLabel" layoutX="282.0" layoutY="34.0" prefWidth="110.0" style="-fx-font-size: 14px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #0A2540;" text="Beds in use" />
 
-                        <ProgressBar fx:id="bedProgressBar"
-                                     layoutX="10.0"
-                                     layoutY="77.0"
-                                     progress="0.4"
-                                     prefWidth="384.0"
-                                     prefHeight="18.0"
-                                     style="-fx-accent: #0A3555;"/>
+                        <ProgressBar fx:id="bedProgressBar" layoutX="10.0" layoutY="77.0" prefHeight="18.0" prefWidth="384.0" progress="0.4" style="-fx-accent: #0A3555;" />
 
-                        <Label layoutX="12.0"
-                               layoutY="130.0"
-                               text="Update beds in use"
-                               style="-fx-font-size: 17px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: #0A2540;"/>
+                        <Label layoutX="12.0" layoutY="130.0" style="-fx-font-size: 17px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #0A2540;" text="Update beds in use" />
 
-                        <Button layoutX="264.0"
-                                layoutY="119.0"
-                                text="−"
-                                onAction="#decreaseBeds"
-                                prefWidth="58.0"
-                                prefHeight="60.0"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 24;
-                                       -fx-border-color: #0A2540;
-                                       -fx-border-radius: 24;
-                                       -fx-font-size: 22px;
-                                       -fx-text-fill: #0A2540;"/>
+                        <Button layoutX="257.0" layoutY="119.0" onAction="#decreaseBeds" prefHeight="60.0" prefWidth="58.0" style="-fx-background-color: white;                                        -fx-background-radius: 24;                                        -fx-border-color: #0A2540;                                        -fx-border-radius: 24;                                        -fx-font-size: 22px;                                        -fx-text-fill: #0A2540;" text="−" />
 
-                        <Button layoutX="340.0"
-                                layoutY="119.0"
-                                text="+"
-                                onAction="#increaseBeds"
-                                prefWidth="58.0"
-                                prefHeight="60.0"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 24;
-                                       -fx-border-color: #0A2540;
-                                       -fx-border-radius: 24;
-                                       -fx-font-size: 22px;
-                                       -fx-text-fill: #0A2540;"/>
+                        <Button layoutX="330.0" layoutY="119.0" onAction="#increaseBeds" prefHeight="60.0" prefWidth="58.0" style="-fx-background-color: white;                                        -fx-background-radius: 24;                                        -fx-border-color: #0A2540;                                        -fx-border-radius: 24;                                        -fx-font-size: 22px;                                        -fx-text-fill: #0A2540;" text="+" />
 
                     </children>
                 </Pane>
 
                 <!-- SHELTER STATUS -->
-                <Label layoutX="20.0"
-                       layoutY="414.0"
-                       text="Shelter status"
-                       style="-fx-font-family: 'Georgia';
-                              -fx-font-size: 22px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: #0A2540;"/>
+                <Label layoutX="20.0" layoutY="418.0" style="-fx-font-family: 'Georgia';                               -fx-font-size: 22px;                               -fx-font-weight: bold;                               -fx-text-fill: #0A2540;" text="Shelter status" />
 
-                <Pane layoutX="18.0"
-                      layoutY="450.0"
-                      prefWidth="404.0"
-                      prefHeight="48.0">
+                <Pane layoutX="15.0" layoutY="449.0" prefHeight="48.0" prefWidth="404.0">
 
                     <children>
 
-                        <Button fx:id="openButton"
-                                layoutX="0.0"
-                                layoutY="0.0"
-                                prefWidth="124.0"
-                                prefHeight="44.0"
-                                text="Open"
-                                onAction="#selectOpen"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 22;
-                                       -fx-border-color: #9AA3AA;
-                                       -fx-border-radius: 22;
-                                       -fx-text-fill: #0A2540;
-                                       -fx-font-size: 15px;
-                                       -fx-font-weight: bold;"/>
+                        <Button fx:id="openButton" layoutX="0.0" layoutY="0.0" onAction="#selectOpen" prefHeight="44.0" prefWidth="124.0" style="-fx-background-color: white;                                        -fx-background-radius: 22;                                        -fx-border-color: #9AA3AA;                                        -fx-border-radius: 22;                                        -fx-text-fill: #0A2540;                                        -fx-font-size: 15px;                                        -fx-font-weight: bold;" text="Open" />
 
-                        <Button fx:id="fullButton"
-                                layoutX="140.0"
-                                layoutY="0.0"
-                                prefWidth="124.0"
-                                prefHeight="44.0"
-                                text="Full"
-                                onAction="#selectFull"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 22;
-                                       -fx-border-color: #9AA3AA;
-                                       -fx-border-radius: 22;
-                                       -fx-text-fill: #0A2540;
-                                       -fx-font-size: 15px;
-                                       -fx-font-weight: bold;"/>
+                        <Button fx:id="fullButton" layoutX="140.0" layoutY="0.0" onAction="#selectFull" prefHeight="44.0" prefWidth="124.0" style="-fx-background-color: white;                                        -fx-background-radius: 22;                                        -fx-border-color: #9AA3AA;                                        -fx-border-radius: 22;                                        -fx-text-fill: #0A2540;                                        -fx-font-size: 15px;                                        -fx-font-weight: bold;" text="Full" />
 
-                        <Button fx:id="closedButton"
-                                layoutX="280.0"
-                                layoutY="0.0"
-                                prefWidth="124.0"
-                                prefHeight="44.0"
-                                text="Closed"
-                                onAction="#selectClosed"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 22;
-                                       -fx-border-color: #9AA3AA;
-                                       -fx-border-radius: 22;
-                                       -fx-text-fill: #0A2540;
-                                       -fx-font-size: 15px;
-                                       -fx-font-weight: bold;"/>
+                        <Button fx:id="closedButton" layoutX="280.0" layoutY="0.0" onAction="#selectClosed" prefHeight="44.0" prefWidth="124.0" style="-fx-background-color: white;                                        -fx-background-radius: 22;                                        -fx-border-color: #9AA3AA;                                        -fx-border-radius: 22;                                        -fx-text-fill: #0A2540;                                        -fx-font-size: 15px;                                        -fx-font-weight: bold;" text="Closed" />
 
                     </children>
                 </Pane>
 
                 <!-- SUPPLIES -->
-                <Label layoutX="20.0"
-                       layoutY="516.0"
-                       text="Supplies"
-                       style="-fx-font-family: 'Georgia';
-                              -fx-font-size: 22px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: #0A2540;"/>
+                <Label layoutX="20.0" layoutY="516.0" style="-fx-font-family: 'Georgia';                               -fx-font-size: 22px;                               -fx-font-weight: bold;                               -fx-text-fill: #0A2540;" text="Supplies" />
 
-                <Pane layoutX="18.0"
-                      layoutY="553.0"
-                      prefWidth="404.0"
-                      prefHeight="184.0"
-                      style="-fx-background-color: white;
-                             -fx-background-radius: 18;
-                             -fx-border-color: #E0E0E0;
-                             -fx-border-radius: 18;
-                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 3);">
+                <Pane layoutX="15.0" layoutY="553.0" prefHeight="184.0" prefWidth="404.0" style="-fx-background-color: white;                              -fx-background-radius: 18;                              -fx-border-color: #E0E0E0;                              -fx-border-radius: 18;                              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 3);">
 
                     <children>
 
                         <!-- BOTTLED WATER -->
-                        <Label layoutX="10.0"
-                               layoutY="21.0"
-                               text="Bottled water"
-                               style="-fx-font-size: 19px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: #0A2540;"/>
+                        <Label layoutX="10.0" layoutY="21.0" style="-fx-font-size: 19px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #0A2540;" text="Bottled water" />
 
-                        <Button layoutX="210.0"
-                                layoutY="12.0"
-                                text="−"
-                                onAction="#decreaseWater"
-                                prefWidth="58.0"
-                                prefHeight="38.0"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 22;
-                                       -fx-border-color: #0A2540;
-                                       -fx-border-radius: 22;
-                                       -fx-font-size: 21px;
-                                       -fx-text-fill: #0A2540;"/>
+                        <Button layoutX="210.0" layoutY="12.0" onAction="#decreaseWater" prefHeight="38.0" prefWidth="58.0" style="-fx-background-color: white;                                        -fx-background-radius: 22;                                        -fx-border-color: #0A2540;                                        -fx-border-radius: 22;                                        -fx-font-size: 21px;                                        -fx-text-fill: #0A2540;" text="−" />
 
-                        <Label fx:id="waterLabel"
-                               layoutX="278.0"
-                               layoutY="20.0"
-                               prefWidth="48.0"
-                               alignment="CENTER"
-                               text="100"
-                               style="-fx-font-size: 19px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: black;"/>
+                        <Label fx:id="waterLabel" alignment="CENTER" layoutX="278.0" layoutY="20.0" prefWidth="48.0" style="-fx-font-size: 19px;                                       -fx-font-weight: bold;                                       -fx-text-fill: black;" text="100" />
 
-                        <Button layoutX="338.0"
-                                layoutY="10.0"
-                                text="+"
-                                onAction="#increaseWater"
-                                prefWidth="58.0"
-                                prefHeight="42.0"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 22;
-                                       -fx-border-color: #0A2540;
-                                       -fx-border-radius: 22;
-                                       -fx-font-size: 21px;
-                                       -fx-text-fill: #0A2540;
-                                       -fx-padding: 0;
-                                       -fx-alignment: CENTER;
-                                       -fx-content-display: CENTER;"/>
+                        <Button layoutX="338.0" layoutY="10.0" onAction="#increaseWater" prefHeight="42.0" prefWidth="58.0" style="-fx-background-color: white;                                        -fx-background-radius: 22;                                        -fx-border-color: #0A2540;                                        -fx-border-radius: 22;                                        -fx-font-size: 21px;                                        -fx-text-fill: #0A2540;                                        -fx-padding: 0;                                        -fx-alignment: CENTER;                                        -fx-content-display: CENTER;" text="+" />
 
                         <!-- FIRST AID -->
-                        <Label layoutX="10.0"
-                               layoutY="78.0"
-                               text="First aid kits"
-                               style="-fx-font-size: 19px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: #0A2540;"/>
+                        <Label layoutX="10.0" layoutY="78.0" style="-fx-font-size: 19px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #0A2540;" text="First aid kits" />
 
-                        <Button layoutX="210.0"
-                                layoutY="69.0"
-                                text="−"
-                                onAction="#decreaseFirstAid"
-                                prefWidth="58.0"
-                                prefHeight="38.0"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 22;
-                                       -fx-border-color: #0A2540;
-                                       -fx-border-radius: 22;
-                                       -fx-font-size: 21px;
-                                       -fx-text-fill: #0A2540;"/>
+                        <Button layoutX="210.0" layoutY="69.0" onAction="#decreaseFirstAid" prefHeight="38.0" prefWidth="58.0" style="-fx-background-color: white;                                        -fx-background-radius: 22;                                        -fx-border-color: #0A2540;                                        -fx-border-radius: 22;                                        -fx-font-size: 21px;                                        -fx-text-fill: #0A2540;" text="−" />
 
-                        <Label fx:id="firstAidLabel"
-                               layoutX="278.0"
-                               layoutY="77.0"
-                               prefWidth="48.0"
-                               alignment="CENTER"
-                               text="50"
-                               style="-fx-font-size: 19px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: black;"/>
+                        <Label fx:id="firstAidLabel" alignment="CENTER" layoutX="278.0" layoutY="77.0" prefWidth="48.0" style="-fx-font-size: 19px;                                       -fx-font-weight: bold;                                       -fx-text-fill: black;" text="50" />
 
-                        <Button layoutX="338.0"
-                                layoutY="67.0"
-                                text="+"
-                                onAction="#increaseFirstAid"
-                                prefWidth="58.0"
-                                prefHeight="42.0"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 22;
-                                       -fx-border-color: #0A2540;
-                                       -fx-border-radius: 22;
-                                       -fx-font-size: 21px;
-                                       -fx-text-fill: #0A2540;
-                                       -fx-padding: 0;
-                                       -fx-alignment: CENTER;
-                                       -fx-content-display: CENTER;"/>
+                        <Button layoutX="338.0" layoutY="67.0" onAction="#increaseFirstAid" prefHeight="42.0" prefWidth="58.0" style="-fx-background-color: white;                                        -fx-background-radius: 22;                                        -fx-border-color: #0A2540;                                        -fx-border-radius: 22;                                        -fx-font-size: 21px;                                        -fx-text-fill: #0A2540;                                        -fx-padding: 0;                                        -fx-alignment: CENTER;                                        -fx-content-display: CENTER;" text="+" />
 
                         <!-- BLANKETS -->
-                        <Label layoutX="10.0"
-                               layoutY="135.0"
-                               text="Blankets"
-                               style="-fx-font-size: 19px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: #0A2540;"/>
+                        <Label layoutX="10.0" layoutY="135.0" style="-fx-font-size: 19px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #0A2540;" text="Blankets" />
 
-                        <Button layoutX="210.0"
-                                layoutY="126.0"
-                                text="−"
-                                onAction="#decreaseBlankets"
-                                prefWidth="58.0"
-                                prefHeight="38.0"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 22;
-                                       -fx-border-color: #0A2540;
-                                       -fx-border-radius: 22;
-                                       -fx-font-size: 21px;
-                                       -fx-text-fill: #0A2540;"/>
+                        <Button layoutX="210.0" layoutY="126.0" onAction="#decreaseBlankets" prefHeight="38.0" prefWidth="58.0" style="-fx-background-color: white;                                        -fx-background-radius: 22;                                        -fx-border-color: #0A2540;                                        -fx-border-radius: 22;                                        -fx-font-size: 21px;                                        -fx-text-fill: #0A2540;" text="−" />
 
-                        <Label fx:id="blanketsLabel"
-                               layoutX="278.0"
-                               layoutY="134.0"
-                               prefWidth="48.0"
-                               alignment="CENTER"
-                               text="100"
-                               style="-fx-font-size: 19px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: black;"/>
+                        <Label fx:id="blanketsLabel" alignment="CENTER" layoutX="278.0" layoutY="134.0" prefWidth="48.0" style="-fx-font-size: 19px;                                       -fx-font-weight: bold;                                       -fx-text-fill: black;" text="100" />
 
-                        <Button layoutX="338.0"
-                                layoutY="126.0"
-                                text="+"
-                                onAction="#increaseBlankets"
-                                prefWidth="58.0"
-                                prefHeight="42.0"
-                                style="-fx-background-color: white;
-                                       -fx-background-radius: 22;
-                                       -fx-border-color: #0A2540;
-                                       -fx-border-radius: 22;
-                                       -fx-font-size: 21px;
-                                       -fx-text-fill: #0A2540;
-                                       -fx-padding: 0;
-                                       -fx-alignment: CENTER;
-                                       -fx-content-display: CENTER;"/>
+                        <Button layoutX="338.0" layoutY="126.0" onAction="#increaseBlankets" prefHeight="42.0" prefWidth="58.0" style="-fx-background-color: white;                                        -fx-background-radius: 22;                                        -fx-border-color: #0A2540;                                        -fx-border-radius: 22;                                        -fx-font-size: 21px;                                        -fx-text-fill: #0A2540;                                        -fx-padding: 0;                                        -fx-alignment: CENTER;                                        -fx-content-display: CENTER;" text="+" />
 
                     </children>
                 </Pane>
 
                 <!-- SAVE CHANGES -->
-                <Button layoutX="18.0"
-                        layoutY="765.0"
-                        text="Save changes"
-                        onAction="#saveChanges"
-                        prefWidth="404.0"
-                        prefHeight="65.0"
-                        style="-fx-background-color: #5486BA;
-                               -fx-background-radius: 18;
-                               -fx-border-color: #1E4D7B;
-                               -fx-border-radius: 18;
-                               -fx-text-fill: #0A2540;
-                               -fx-font-size: 22px;
-                               -fx-font-weight: bold;"/>
+                <Button layoutX="15.0" layoutY="765.0" onAction="#saveChanges" prefHeight="65.0" prefWidth="404.0" style="-fx-background-color: #5486BA;                                -fx-background-radius: 18;                                -fx-border-color: #1E4D7B;                                -fx-border-radius: 18;                                -fx-text-fill: #0A2540;                                -fx-font-size: 22px;                                -fx-font-weight: bold;" text="Save changes" />
 
             </children>
-        </Pane>
-    </center>
+            </Pane>
+        </content>
+    </ScrollPane>
+</center>
 
-    <!-- NAVIGATION -->
-    <bottom>
-        <fx:include source="NavBar.fxml"/>
-    </bottom>
+<!-- NAVIGATION -->
+<bottom>
+       <fx:include source="NavBar.fxml" />
+</bottom>
 
 </BorderPane>
