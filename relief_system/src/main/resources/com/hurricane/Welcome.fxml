@@ -99,17 +99,17 @@
         <!-- USERNAME -->
         <Label layoutX="35.0" layoutY="392.0" styleClass="field-label" text="Username" />
 
-        <TextField fx:id="txt_user_name" layoutX="29.0" layoutY="418.0" prefHeight="60.0" prefWidth="372.0" promptText="e.g. jsmith" styleClass="welcome-input" />
+        <TextField fx:id="txt_user_name" layoutX="30.0" layoutY="418.0" prefHeight="60.0" prefWidth="372.0" promptText="e.g. jsmith" styleClass="welcome-input" />
 
 
         <!-- PASSWORD -->
         <Label layoutX="37.0" layoutY="492.0" styleClass="field-label" text="Password" />
 
-        <PasswordField fx:id="txt_password" layoutX="29.0" layoutY="518.0" prefHeight="60.0" prefWidth="372.0" promptText="Your Password" styleClass="welcome-input" />
+        <PasswordField fx:id="txt_password" layoutX="30.0" layoutY="518.0" prefHeight="60.0" prefWidth="372.0" promptText="Your Password" styleClass="welcome-input" />
 
 
         <!-- LOGIN BUTTON -->
-        <Button layoutX="29.0" layoutY="660.0" mnemonicParsing="false" onAction="#login" prefHeight="82.0" prefWidth="372.0" styleClass="login-button" text="Log in">
+        <Button layoutX="30.0" layoutY="660.0" mnemonicParsing="false" onAction="#login" prefHeight="82.0" prefWidth="372.0" styleClass="login-button" text="Log in">
             <effect>
                 <DropShadow height="24.33" offsetY="4.0" radius="10.2475" width="18.66">
                     <color>
@@ -123,7 +123,7 @@
         <Label fx:id="lbl_error" alignment="CENTER" layoutX="34.0" layoutY="742.0" prefHeight="18.0" prefWidth="372.0" style="-fx-text-fill: #c0392b; -fx-font-size: 13px;" />
 
         <!-- CREATE ACCOUNT BUTTON -->
-        <Button layoutX="34.0" layoutY="760.0" mnemonicParsing="false" onAction="#createAccount" prefHeight="82.0" prefWidth="372.0" styleClass="create-account-button" text="Create an account">
+        <Button layoutX="30.0" layoutY="760.0" mnemonicParsing="false" onAction="#createAccount" prefHeight="82.0" prefWidth="372.0" styleClass="create-account-button" text="Create an account">
             <effect>
                 <DropShadow height="19.5" offsetY="4.0" radius="8.875" width="18.0">
                     <color>
