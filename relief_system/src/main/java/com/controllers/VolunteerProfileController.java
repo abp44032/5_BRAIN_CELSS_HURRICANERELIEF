@@ -17,6 +17,8 @@ import javafx.scene.control.Alert;
 import java.util.ArrayList;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.ButtonType;
 
 public class VolunteerProfileController {
 
@@ -148,6 +150,74 @@ public class VolunteerProfileController {
         reviewLabel.setText(review.getCreatedBy() + ": " + reviewText);
 
         individualRatingLabel.setText(review.getVolunteerRating() + " / 5 ★");
+    }
+
+    @FXML
+    private void viewMoreReviews() {
+        EmergencyReliefApplication app = EmergencyReliefApplication.getInstance();
+
+        ArrayList<ReliefRequest> reviews = app.getVolunteerReviews();
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Volunteer Reviews");
+        dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+
+        if (reviews.isEmpty()) {
+            dialog.setHeaderText("No reviews yet");
+            dialog.setContentText("You have not received any reviews yet.");
+            dialog.showAndWait();
+            return;
+        }
+
+        dialog.setHeaderText(String.format("★ %.1f / 5 ★  |  %d reviews",
+            app.getVolunteerAverageRating(), reviews.size()));
+
+        VBox reviewsContainer = new VBox(12);
+        reviewsContainer.setStyle("-fx-padding: 10;");
+
+        for (ReliefRequest review : reviews) {
+            VBox card = new VBox(8);
+
+            card.setStyle(
+                "-fx-background-color: #EDF3F9;" +
+                "-fx-background-radius: 12;" +
+                "-fx-padding: 15;"
+            );
+
+            Label username = new Label(review.getCreatedBy());
+            username.setStyle(
+                "-fx-font-weight: bold;" +
+                "-fx-font-size: 15px;" +
+                "-fx-text-fill: #0A2540;"
+            );
+
+            Label rating = new Label(review.getVolunteerRating() + " / 5 ★");
+            rating.setStyle(
+                "-fx-text-fill: #5486BA;" +
+                "-fx-font-weight: bold;"
+            );
+
+            String reviewText = review.getVolunteerReview();
+
+            if (reviewText == null || reviewText.isBlank()) {
+                reviewText = "No written review.";
+            }
+
+            Label description = new Label(reviewText);
+            description.setWrapText(true);
+
+            card.getChildren().addAll(username, rating, description);
+            reviewsContainer.getChildren().add(card);
+        }
+
+        ScrollPane scrollPane = new ScrollPane(reviewsContainer);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setPrefViewportHeight(300);
+
+        dialog.getDialogPane().setContent(scrollPane);
+        dialog.getDialogPane().setPrefWidth(400);
+
+        dialog.showAndWait();
     }
 
     @FXML 

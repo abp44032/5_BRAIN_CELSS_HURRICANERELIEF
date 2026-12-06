@@ -243,6 +243,8 @@
         </Label>
 
         <Label layoutX="267.0" layoutY="797.0" 
+               onMouseClicked="#viewMoreReviews"
+               style="-fx-cursor: hand;"
                text="View More Reviews  →" 
                textFill="#0A2540">
             <font>
