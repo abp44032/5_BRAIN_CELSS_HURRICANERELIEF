@@ -464,6 +464,74 @@ public class EmergencyReliefApplication {
         return true;
     }
 
+    private boolean isAssignedVolunteer(ReliefRequest request, User volunteer) {
+
+        if (request == null || volunteer == null) {
+            return false;
+        }
+
+        if (request.getAcceptedVolunteerId() != null) {
+            return request.getAcceptedVolunteerId().equals(volunteer.getId());
+        }
+
+        String volunteerName = volunteer.getFirstName() + " " + volunteer.getLastName();
+
+        return volunteerName.equalsIgnoreCase(request.getAcceptedBy());
+    }
+
+    public ArrayList<ReliefRequest> getVolunteerReviews() {
+        ArrayList<ReliefRequest> reviews = new ArrayList<>();
+
+        if (currentUser == null || !User.VOLUNTEER.equals(currentUser.getRole())) {
+            return reviews;
+        }
+
+        for (ReliefRequest request:ReliefRequestList.getInstance().getRequests()) {
+
+            if (isAssignedVolunteer(request, currentUser)
+                && request.getStatus() == RequestStatus.COMPLETED
+                && request.hasVolunteerReview()) {
+
+                reviews.add(request);
+                }
+        }
+
+        return reviews;
+    }
+
+    public double getVolunteerAverageRating() {
+        ArrayList<ReliefRequest> reviews = getVolunteerReviews();
+
+        if (reviews.isEmpty()) {
+            return 0.0;
+        }
+
+        double total = 0;
+
+        for (ReliefRequest request : reviews) {
+            total += request.getVolunteerRating();
+        }
+
+        return total / reviews.size();
+    }
+
+    public int getVolunteerCompletedRequestCount() {
+        int count = 0;
+
+        if (currentUser == null || !User.VOLUNTEER.equals(currentUser.getRole())) {
+            return count;
+        }
+
+        for (ReliefRequest request:ReliefRequestList.getInstance().getRequests()) {
+
+            if (isAssignedVolunteer(request, currentUser) && request.getStatus() == RequestStatus.COMPLETED) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
     public boolean approveRequest(ReliefRequest request) {
         // TODO
         return false;

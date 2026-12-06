@@ -82,79 +82,75 @@ public class VictimProfileController {
     }
 
     @FXML
-private void addEmergencyContact() {
-    String contactName = emergencyContactNameField.getText().trim();
-    String contactPhone = emergencyContactPhoneField.getText().trim();
+    private void addEmergencyContact() {
+        String contactName = emergencyContactNameField.getText().trim();
+        String contactPhone = emergencyContactPhoneField.getText().trim();
 
-    Alert alert;
+            Alert alert;
 
-    if (contactName.isEmpty() || contactPhone.isEmpty()) {
-        alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Missing Contact Information");
-        alert.setHeaderText(null);
-        alert.setContentText(
+        if (contactName.isEmpty() || contactPhone.isEmpty()) {
+            alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Missing Contact Information");
+            alert.setHeaderText(null);
+            alert.setContentText(
                 "Please enter both an emergency contact name and phone number."
-        );
-        alert.showAndWait();
-        return;
-    }
+            );
+            alert.showAndWait();
+            return;
+        }
 
-    currentUser.setEmergencyContactName(contactName);
-    currentUser.setEmergencyContactPhone(contactPhone);
+        currentUser.setEmergencyContactName(contactName);
+        currentUser.setEmergencyContactPhone(contactPhone);
 
-    boolean saved = DataWriter.saveUsers();
+        boolean saved = DataWriter.saveUsers();
 
-    if (saved) {
-        alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Emergency Contact Added");
-        alert.setHeaderText(null);
-        alert.setContentText(
+        if (saved) {
+            alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Emergency Contact Added");
+            alert.setHeaderText(null);
+            alert.setContentText(
                 "Your emergency contact was added and saved successfully."
-        );
-    } else {
-        alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Save Failed");
-        alert.setHeaderText(null);
-        alert.setContentText(
+            );
+        } else {
+            alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Save Failed");
+            alert.setHeaderText(null);
+            alert.setContentText(
                 "Your emergency contact could not be saved."
-        );
-    }
+            );
+        }
 
-    alert.showAndWait();
-}
+        alert.showAndWait();
+    }
 
     @FXML
-private void saveChanges() {
-    currentUser.setEmergencyContactName(
-            emergencyContactNameField.getText().trim()
-    );
+    private void saveChanges() {
+        currentUser.setEmergencyContactName(emergencyContactNameField.getText().trim());
 
-    currentUser.setEmergencyContactPhone(
-            emergencyContactPhoneField.getText().trim()
-    );
+        currentUser.setEmergencyContactPhone(emergencyContactPhoneField.getText().trim());
 
-    boolean saved = DataWriter.saveUsers();
+        boolean saved = DataWriter.saveUsers();
 
-    Alert alert;
+        Alert alert;
 
-    if (saved) {
-        alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Changes Saved");
-        alert.setHeaderText(null);
-        alert.setContentText(
-                "Your emergency contact was added and your profile changes were saved."
-        );
-    } else {
-        alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Save Failed");
-        alert.setHeaderText(null);
-        alert.setContentText(
+        if (saved) {
+            alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Changes Saved");
+            alert.setHeaderText(null);
+            alert.setContentText(
+                    "Your emergency contact was added and your profile changes were saved."
+            );
+        } else {
+            alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Save Failed");
+            alert.setHeaderText(null);
+            alert.setContentText(
                 "Your changes could not be saved. Please try again."
-        );
-    }
+            );
+        }
 
-    alert.showAndWait();
-}
+        alert.showAndWait();
+    }
 
     @FXML
     private void handleLogout() throws IOException {

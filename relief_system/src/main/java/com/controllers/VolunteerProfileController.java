@@ -8,11 +8,15 @@ import com.model.EmergencyReliefApplication;
 import com.model.User;
 import com.model.DataWriter;
 import com.model.Location;
+import com.model.ReliefRequest;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert;
+import java.util.ArrayList;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
 
 public class VolunteerProfileController {
 
@@ -27,6 +31,15 @@ public class VolunteerProfileController {
 
     @FXML
     private Label reviewLabel;
+
+    @FXML
+    private Label averageRatingLabel;
+
+    @FXML
+    private Label completedRequestsLabel;
+    
+    @FXML
+    private Label individualRatingLabel;
 
     @FXML
     private TextField fullNameField;
@@ -69,10 +82,7 @@ public class VolunteerProfileController {
         String lastName = user.getLastName();
         String fullName = firstName + " " + lastName;
 
-        reviewLabel.setText(
-                "jsmith: " + firstName
-              + " was a great help to me and my wife!"
-        );
+        loadVolunteerReviews();
 
         String initials = "";
 
@@ -103,7 +113,44 @@ public class VolunteerProfileController {
                 user.getVehicle() == null ? "" : user.getVehicle());
     }
 
-    @FXML
+    private void loadVolunteerReviews() {
+        EmergencyReliefApplication app = EmergencyReliefApplication.getInstance();
+
+        ArrayList<ReliefRequest> reviews = app.getVolunteerReviews();
+
+        int completedCount = app.getVolunteerCompletedRequestCount();
+
+        completedRequestsLabel.setText("You have completed " + completedCount + " requests!");
+
+        if (reviews.isEmpty()) {
+            averageRatingLabel.setText("No ratings yet");
+            reviewLabel.setText("No reviews yet.");
+            individualRatingLabel.setText("");
+            return;
+        }
+
+        double average = app.getVolunteerAverageRating();
+
+        averageRatingLabel.setText(String.format("★ %.1f / 5 ★", average));
+
+        ReliefRequest review = reviews.get(reviews.size() - 1);
+
+        String reviewText = review.getVolunteerReview();
+
+        if (reviewText == null || reviewText.isBlank()) {
+            reviewText = "No written review.";
+        }
+
+        if (reviewText.length() > 40) {
+            reviewText = reviewText.substring(0, 40) + "...";
+        }
+
+        reviewLabel.setText(review.getCreatedBy() + ": " + reviewText);
+
+        individualRatingLabel.setText(review.getVolunteerRating() + " / 5 ★");
+    }
+
+    @FXML 
     private void handleSaveChanges() {
         User user = EmergencyReliefApplication.getInstance().getCurrentUser();
 

@@ -209,13 +209,13 @@
         </Rectangle>
 
         <!-- RATING -->
-        <Label layoutX="39.0" layoutY="710.0" text="★  4.7 / 5  ★" textFill="#5486BA">
+        <Label fx:id="averageRatingLabel" layoutX="39.0" layoutY="710.0" text="★  4.7 / 5  ★" textFill="#5486BA">
             <font>
                 <Font name="Agency FB Bold" size="20.0" />
             </font>
         </Label>
 
-        <Label layoutX="170.0" layoutY="717.0" text="You have responded to 100 requests!" textFill="#0A2540">
+        <Label fx:id="completedRequestsLabel" layoutX="170.0" layoutY="717.0" text="You have responded to 100 requests!" textFill="#0A2540">
             <font>
                 <Font name="Agency FB" size="15.0" />
             </font>
@@ -236,13 +236,15 @@
             </font>
         </Label>
 
-        <Label layoutX="348.0" layoutY="762.0" text="5 / 5 ★" textFill="#5486BA">
+        <Label fx:id="individualRatingLabel" layoutX="348.0" layoutY="762.0" text="5 / 5 ★" textFill="#5486BA">
             <font>
                 <Font name="Agency FB Bold" size="15.0" />
             </font>
         </Label>
 
-        <Label layoutX="267.0" layoutY="797.0" text="View More Reviews  →" textFill="#0A2540">
+        <Label layoutX="267.0" layoutY="797.0" 
+               text="View More Reviews  →" 
+               textFill="#0A2540">
             <font>
                 <Font name="Agency FB Bold" size="15.0" />
             </font>
