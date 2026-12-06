@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.image.Image?>
@@ -9,9 +10,8 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.control.PasswordField?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="956.0" prefWidth="440.0" styleClass="welcome-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.WelcomeController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="956.0" prefWidth="440.0" styleClass="welcome-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.WelcomeController">
 
     <children>
 
@@ -68,7 +68,7 @@
 
 
         <!-- IMMEDIATE DANGER WARNING -->
-        <Rectangle arcHeight="25.0" arcWidth="25.0" height="107.0" layoutX="12.0" layoutY="173.0" styleClass="danger-card" width="413.0">
+        <Rectangle arcHeight="25.0" arcWidth="25.0" height="92.0" layoutX="12.0" layoutY="173.0" styleClass="danger-card" width="413.0">
             <effect>
                 <DropShadow color="#00000040" height="0.0" offsetY="4.0" radius="8.875" width="18.0" />
             </effect>
@@ -78,7 +78,7 @@
         <Label layoutX="60.0" layoutY="172.0" prefHeight="41.0" prefWidth="300.0" styleClass="danger-heading" text="In immediate danger?" />
 
         <!-- Warning message -->
-        <Label layoutX="58.0" layoutY="219.9" prefHeight="49.84" prefWidth="314.0" styleClass="danger-message" text="Call 911 first. This app does not replace emergency services." wrapText="true" />
+        <Label layoutX="58.0" layoutY="202.0" prefHeight="49.84" prefWidth="314.0" styleClass="danger-message" text="Call 911 first. This app does not replace emergency services." wrapText="true" />
 
         <!-- Warning icon -->
         <ImageView fitHeight="35.0" fitWidth="37.0" layoutX="23.0" layoutY="179.0" pickOnBounds="true" preserveRatio="true">
@@ -89,27 +89,27 @@
 
 
         <!-- WELCOME HEADING -->
-        <Label layoutX="15.0" layoutY="365.0" prefHeight="60.0" prefWidth="400.0" styleClass="welcome-title" text="Welcome!" />
+        <Label layoutX="15.0" layoutY="292.0" prefHeight="60.0" prefWidth="400.0" styleClass="welcome-title" text="Welcome!" />
 
 
         <!-- ACCOUNT SECTION -->
-        <Label layoutX="34.0" layoutY="435.0" styleClass="account-heading" text="Your Account" />
+        <Label layoutX="29.0" layoutY="360.0" styleClass="account-heading" text="Your Account" />
 
 
         <!-- USERNAME -->
-        <Label layoutX="34.0" layoutY="472.0" styleClass="field-label" text="Username" />
+        <Label layoutX="35.0" layoutY="392.0" styleClass="field-label" text="Username" />
 
-        <TextField fx:id="txt_user_name" layoutX="34.0" layoutY="497.0" prefHeight="60.0" prefWidth="372.0" promptText="e.g. jsmith" styleClass="welcome-input" />
+        <TextField fx:id="txt_user_name" layoutX="29.0" layoutY="418.0" prefHeight="60.0" prefWidth="372.0" promptText="e.g. jsmith" styleClass="welcome-input" />
 
 
         <!-- PASSWORD -->
-        <Label layoutX="34.0" layoutY="563.0" styleClass="field-label" text="Password" />
+        <Label layoutX="37.0" layoutY="492.0" styleClass="field-label" text="Password" />
 
-        <PasswordField fx:id="txt_password" layoutX="34.0" layoutY="589.0" prefHeight="60.0" prefWidth="372.0" promptText="Your Password" styleClass="welcome-input" />
+        <PasswordField fx:id="txt_password" layoutX="29.0" layoutY="518.0" prefHeight="60.0" prefWidth="372.0" promptText="Your Password" styleClass="welcome-input" />
 
 
         <!-- LOGIN BUTTON -->
-        <Button layoutX="34.0" layoutY="660.0" mnemonicParsing="false" onAction="#login" prefHeight="82.0" prefWidth="372.0" styleClass="login-button" text="Log in">
+        <Button layoutX="29.0" layoutY="660.0" mnemonicParsing="false" onAction="#login" prefHeight="82.0" prefWidth="372.0" styleClass="login-button" text="Log in">
             <effect>
                 <DropShadow height="24.33" offsetY="4.0" radius="10.2475" width="18.66">
                     <color>
