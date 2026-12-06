@@ -9,10 +9,18 @@ public class EmergencyReliefApplication {
     private User currentUser;
     private ReliefRequest selectedRequest;
 
+    /**
+     * Initializes the emergency relief application and retrieves the user list.
+     */
     private EmergencyReliefApplication() {
         userList = UserList.getInstance();
     }
 
+    /**
+     * Returns the singleton instance of the emergency relief application.
+     * Creates an instance if one does not already exist.
+     * @return the emergency relief application instance
+     */
     public static EmergencyReliefApplication getInstance() {
         if (instance == null) {
            instance = new EmergencyReliefApplication();
@@ -22,7 +30,7 @@ public class EmergencyReliefApplication {
     }
 
     /**
-     * Logs a user into the emergency releif system.
+     * Logs a user into the emergency relief system.
      * @param username the username of the user
      * @param password the password of the user
      * @return true if successful login, otherwise false
@@ -77,7 +85,7 @@ public class EmergencyReliefApplication {
      * @param password the password of the user
      * @param email the email of the user
      * @param role the role of the user
-     * @return the created user, otherwise null if unsiccessful
+     * @return the created user, otherwise null if unsuccessful
      */
     public User createAccount(String firstName, String lastName,
             String username, String password, String email, String role) {
@@ -165,6 +173,13 @@ public class EmergencyReliefApplication {
         return DataWriter.saveReliefRequests();
     }
 
+    /**
+     * Assigns a shelter to an accepted relief request.
+     * Updates the request status and saves the changes.
+     * @param request the relief request being assigned
+     * @param shelter the shelter assigned to the request
+     * @return true if the shelter was assigned and saved successfully, false otherwise
+     */
     public boolean assignShelter(ReliefRequest request, Shelter shelter) {
         if (request == null || shelter == null) {
             return false;
@@ -184,7 +199,10 @@ public class EmergencyReliefApplication {
         // TODO
     }
 
-
+    /**
+     * Returns all relief requests created by the currently logged in user.
+     * @return a list of the user's relief requests, or an empty list if none exist
+     */
     public ArrayList<ReliefRequest> getMyRequests() {
         ArrayList<ReliefRequest> myRequests = new ArrayList<>();
 
@@ -201,6 +219,7 @@ public class EmergencyReliefApplication {
 
         return myRequests;
     }
+
     /**
      * Returns the user's most recent request that is not completed or cancelled
      * @return the active request or null if there is none
@@ -229,11 +248,7 @@ public class EmergencyReliefApplication {
         ArrayList<ReliefRequest> open = new ArrayList<>();
         for (ReliefRequest request : ReliefRequestList.getInstance().getRequestsSortedByPriority()) {
             boolean notAccepted = request.getAcceptedBy() == null || request.getAcceptedBy().isBlank();
-            System.out.println("Total requests in system: "
-        + ReliefRequestList.getInstance().getRequests().size());
-
-        System.out.println("Total requests in system: "
-                + ReliefRequestList.getInstance().getRequests().size());
+            System.out.println("Total requests in system: " + ReliefRequestList.getInstance().getRequests().size());
 
             for (ReliefRequest request1 : ReliefRequestList.getInstance().getRequests()) {
                 System.out.println("Request: " + request1.getTitleText()
@@ -273,7 +288,7 @@ public class EmergencyReliefApplication {
     }
 
     /**
-     * Returns the request a volunteer has accepted and is still wroking on
+     * Returns the request a volunteer has accepted and is still working on
      * Requests store the volunteer's full name
      * @param volunteer volunteer
      * @return the volunteer's accepted request, or null
@@ -330,6 +345,7 @@ public class EmergencyReliefApplication {
      * Submits a new relief request to the system,
      * Adds the request to the request list and saves it.
      * @param request the relief request being submitted
+     * @return true if the request was saved successfully, false otherwise.
      */
     public boolean submitRequest(ReliefRequest request) {
         if (request == null || currentUser == null) {
