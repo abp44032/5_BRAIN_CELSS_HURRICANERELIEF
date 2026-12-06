@@ -68,6 +68,7 @@ public class NavBarController {
                 return "home";
 
             case "CreateReliefRequest":
+            case "VolunteerAcceptedRequest":
                 return "plus";
 
             case "BrowseReliefRequest":
