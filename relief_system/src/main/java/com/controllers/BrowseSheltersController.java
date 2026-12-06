@@ -283,7 +283,7 @@ public class BrowseSheltersController {
         card.setPadding(new Insets(9));
         card.setPrefWidth(404);
         card.setMinHeight(145);
-        card.setMaxHeight(145);
+        card.setMaxHeight(Double.MAX_VALUE);
 
         card.setStyle(
             "-fx-background-color: white;" +
@@ -325,10 +325,13 @@ public class BrowseSheltersController {
         // SHELTER INFORMATION
         VBox information = new VBox(3);
         information.setAlignment(Pos.CENTER_LEFT);
+        information.setMinWidth(0);
         HBox.setHgrow(information, Priority.ALWAYS);
 
         Label name = new Label(shelter.name);
         name.setWrapText(true);
+        name.setMinHeight(Region.USE_PREF_SIZE);
+        name.setMaxWidth(Double.MAX_VALUE);
         name.setStyle(
             "-fx-font-family: 'Agency FB';" +
             "-fx-font-size: 18;" +
@@ -343,6 +346,8 @@ public class BrowseSheltersController {
             shelter.zip
         );
         address.setWrapText(true);
+        address.setMinHeight(Region.USE_PREF_SIZE);
+        address.setMaxWidth(Double.MAX_VALUE);
         address.setStyle(
             "-fx-font-family: 'Agency FB';" +
             "-fx-font-size: 14;" +
