@@ -21,9 +21,9 @@
 
     <!-- HURRICANE HEADER -->
     <top>
-        <Pane prefWidth="440.0" prefHeight="150.0">
+        <Pane prefWidth="440.0" prefHeight="180.0">
             <clip>
-                <Rectangle width="440.0" height="150.0"/>
+                <Rectangle width="440.0" height="180.0"/>
             </clip>
             <children>
                 <ImageView fitWidth="440.0" fitHeight="153.0" preserveRatio="false">

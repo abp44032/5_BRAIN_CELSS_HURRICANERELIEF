@@ -271,7 +271,15 @@
                 arcWidth="22.0" arcHeight="22.0"
                 fill="WHITE" stroke="#9AAFC0"/>
 
-        <Label layoutX="48.0" layoutY="564.0"
+        <ImageView layoutX="48.0" layoutY="564.0"
+                   fitWidth="20.0" fitHeight="20.0"
+                   preserveRatio="true">
+            <image>
+                <Image url="@images/Specialist%20icon.png"/>
+            </image>
+        </ImageView>        
+
+        <Label layoutX="82.0" layoutY="564.0"
             text="Specialty"
             textFill="#0A2540">
             <font><Font name="Agency FB Bold" size="15.0"/></font>
@@ -295,7 +303,15 @@
                 arcWidth="22.0" arcHeight="22.0"
                 fill="WHITE" stroke="#9AAFC0"/>
 
-        <Label layoutX="48.0" layoutY="619.0"
+        <ImageView layoutX="48.0" layoutY="619.0"
+                   fitWidth="20.0" fitHeight="20.0"
+                   preserveRatio="true">
+            <image>
+                <Image url="@images/Car%20icon.png"/>
+            </image>
+        </ImageView>         
+
+        <Label layoutX="82.0" layoutY="619.0"
             text="Vehicle"
             textFill="#0A2540">
             <font><Font name="Agency FB Bold" size="15.0"/></font>
@@ -401,8 +417,8 @@
 
         <!-- SAVE CHANGES -->
         <Button layoutX="15.0"
-                layoutY="875.0"
-                prefWidth="420.0"
+                layoutY="869.0"
+                prefWidth="400.0"
                 prefHeight="55.0"
                 onAction="#saveChanges"
                 text="Save Changes"
@@ -421,7 +437,7 @@
 
         <!-- LOG OUT -->
         <Button layoutX="61.0"
-                layoutY="915.0"
+                layoutY="909.0"
                 prefWidth="336.0"
                 prefHeight="60.0"
                 text="Log out"

@@ -97,7 +97,7 @@
         <!-- OPEN REQUESTS HEADING -->
        <Label fx:id="openCountLabel"
             layoutX="27.0"
-            layoutY="285.0"
+            layoutY="185.0"
             text="Open Requests (2)"
             style="-fx-font-family: 'System';
                     -fx-font-size: 19px;
@@ -106,7 +106,7 @@
 
 
         <!-- REQUEST LIST (cards are added by BrowseReliefRequestController) -->
-        <ScrollPane AnchorPane.topAnchor="325.0"
+        <ScrollPane AnchorPane.topAnchor="215.0"
                     AnchorPane.bottomAnchor="90.0"
                     AnchorPane.leftAnchor="0.0"
                     AnchorPane.rightAnchor="0.0"
