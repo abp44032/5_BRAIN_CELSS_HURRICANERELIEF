@@ -233,6 +233,24 @@ public class DataLoader extends DataConstants {
 
                 request.setAcceptedBy(acceptedBy);
                 request.setCreatedBy((String) requestJSON.get("createdBy"));
+                String acceptedVolunteerId =
+                        (String) requestJSON.get("acceptedVolunteerId");
+
+                if (acceptedVolunteerId != null) {
+                    request.setAcceptedVolunteerId(UUID.fromString(acceptedVolunteerId));
+                }
+
+                Object ratingValue = requestJSON.get("volunteerRating");
+
+                if (ratingValue instanceof Number) {
+                    int rating = ((Number) ratingValue).intValue();
+
+                    if (rating >= 1 && rating <= 5) {
+                        request.setVolunteerReview(rating,
+                        (String) requestJSON.get("volunteerReview"));
+                    }
+                }
+
                 String assignedShelterId = (String) requestJSON.get("assignedShelterId");
 
                 if (assignedShelterId != null) {

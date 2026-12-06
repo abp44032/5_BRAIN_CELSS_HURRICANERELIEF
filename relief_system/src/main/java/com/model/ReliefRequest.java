@@ -21,6 +21,9 @@ public class ReliefRequest {
     private String acceptedBy;
     private UUID assignedShelterId;
     private String createdBy;
+    private int volunteerRating;
+    private String volunteerReview;
+    private UUID acceptedVolunteerId;
 
     /**
      * Constructs a new ReliefRequest with the specified details.
@@ -176,8 +179,44 @@ public class ReliefRequest {
         this.createdBy = createdBy;
     }
 
+    public int getVolunteerRating() {
+        return volunteerRating;
+    }
+
+    public String getVolunteerReview() {
+        return volunteerReview;
+    }
+
+    public void setVolunteerReview(int rating, String review) {
+        if (rating < 1 || rating > 5) {
+            throw new IllegalArgumentException(
+                "Rating must be between 1 and 5."
+            );
+        }
+
+        this.volunteerRating = rating;
+        this.volunteerReview = review;
+    }
+
+    public boolean hasVolunteerReview() {
+        return volunteerRating >= 1 && volunteerRating <= 5;
+    }
+
+    public void clearVolunteerReview() {
+        volunteerRating = 0;
+        volunteerReview = null;
+    }
+
+    public UUID getAcceptedVolunteerId() {
+        return acceptedVolunteerId;
+    }
+
+    public void setAcceptedVolunteerId(UUID acceptedVolunteerId) {
+        this.acceptedVolunteerId = acceptedVolunteerId;
+    }
+
     public UUID getAssignedShelterId() {
-    return assignedShelterId;
+        return assignedShelterId;
     }
 
     public void setAssignedShelterId(UUID assignedShelterId) {

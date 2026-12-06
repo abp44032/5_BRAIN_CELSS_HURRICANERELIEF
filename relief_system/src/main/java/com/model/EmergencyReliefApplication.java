@@ -170,6 +170,8 @@ public class EmergencyReliefApplication {
         volunteer.getFirstName() + " " + volunteer.getLastName()
         );
 
+        request.setAcceptedVolunteerId(volunteer.getId());
+
         request.updateStatus(RequestStatus.ACCEPTED);
 
         return DataWriter.saveReliefRequests();
@@ -419,6 +421,47 @@ public class EmergencyReliefApplication {
 
     public void reviewRequest(ReliefRequest request) {
         // TODO
+    }
+
+    public boolean submitVolunteerReview(ReliefRequest request, int rating, String review) {
+
+        if (request == null || currentUser == null) {
+            return false;
+        }
+
+        if (!User.RESIDENT.equals(currentUser.getRole())) {
+            return false;
+        }
+
+        if (!currentUser.getUsername().equalsIgnoreCase(request.getCreatedBy())) {
+            return false;
+        }
+
+        if (request.getStatus() != RequestStatus.COMPLETED) {
+            return false;
+        }
+
+        if (request.getAcceptedBy() == null || request.getAcceptedBy().isBlank()) {
+            return false;
+        }
+
+        if (request.hasVolunteerReview()) {
+            return false;
+        }
+
+        if (rating < 1 || rating > 5) {
+            return false;
+        }
+
+        request.setVolunteerReview(rating,
+            review == null ? "" : review.trim());
+
+        if (!DataWriter.saveReliefRequests()) {
+            request.clearVolunteerReview();
+            return false;
+        }
+
+        return true;
     }
 
     public boolean approveRequest(ReliefRequest request) {

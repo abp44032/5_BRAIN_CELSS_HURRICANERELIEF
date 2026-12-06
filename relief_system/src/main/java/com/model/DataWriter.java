@@ -285,6 +285,19 @@ public class DataWriter extends DataConstants {
         }
         requestDetails.put("pets", petsJSON);
         requestDetails.put("acceptedBy", request.getAcceptedBy());
+        if (request.getAcceptedVolunteerId() != null) {
+            requestDetails.put("acceptedVolunteerId",
+            request.getAcceptedVolunteerId().toString());
+        }
+
+        if (request.hasVolunteerReview()) {
+            requestDetails.put("volunteerRating",
+            request.getVolunteerRating());
+
+            requestDetails.put("volunteerReview",
+            request.getVolunteerReview());
+        }
+
         if (request.getCreatedBy() != null) {
             requestDetails.put("createdBy", request.getCreatedBy());
         }

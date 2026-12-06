@@ -10,6 +10,13 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.Alert;
+import com.model.RequestStatus;
 
 public class MyRequestsController {
 
@@ -95,11 +102,128 @@ public class MyRequestsController {
             title, status, severity, urgency, description, viewButton
         );
 
+        if (request.getStatus() == RequestStatus.COMPLETED
+        && request.getAcceptedBy() != null
+        && !request.getAcceptedBy().isBlank()) {
+
+            if (request.hasVolunteerReview()) {
+                Label reviewedLabel = new Label("Review Submitted ✓");
+
+                reviewedLabel.setStyle(
+                    "-fx-text-fill: #5486BA;" +
+                    "-fx-font-weight: bold;"
+                );
+
+                card.getChildren().add(reviewedLabel);
+
+            } else {
+                 Button reviewButton = new Button("Review Volunteer");
+
+                reviewButton.setStyle(
+                    "-fx-background-color: #5486BA;" +
+                    "-fx-background-radius: 12;" +
+                    "-fx-text-fill: white;" +
+                    "-fx-font-size: 15px;" +
+                    "-fx-font-weight: bold;" +
+                    "-fx-cursor: hand;"
+                );
+
+            reviewButton.setOnAction(event -> showReviewDialog(request)
+            );
+
+            card.getChildren().add(reviewButton);
+            }
+        }
         return card;
     }
 
     @FXML
     private void goBack() throws IOException {
         App.setRoot("VictimHome");
+    }
+
+    private void showReviewDialog(ReliefRequest request) {
+        Dialog<ButtonType> dialog = new Dialog<>();
+
+        dialog.setTitle("Review Volunteer");
+        dialog.setHeaderText(
+            "How was your experience with " +
+            request.getAcceptedBy() + "?"
+        );
+
+        ButtonType submitButton = new ButtonType(
+            "Submit Review", ButtonBar.ButtonData.OK_DONE
+        );
+
+        dialog.getDialogPane().getButtonTypes().addAll(
+            submitButton, ButtonType.CANCEL
+        );
+
+        Label ratingLabel = new Label("Select a rating:");
+
+        ComboBox<Integer> ratingBox = new ComboBox<>();
+        ratingBox.getItems().addAll(1, 2, 3, 4, 5);
+        ratingBox.setPromptText("Select 1–5 stars");
+        ratingBox.setMaxWidth(Double.MAX_VALUE);
+
+        Label reviewLabel = new Label("Write a review (optional):");
+
+        TextArea reviewArea = new TextArea();
+        reviewArea.setPromptText("Share your experience...");
+        reviewArea.setWrapText(true);
+        reviewArea.setPrefRowCount(4);
+
+        VBox content = new VBox(10);
+        content.getChildren().addAll(
+            ratingLabel, ratingBox, reviewLabel, reviewArea
+        );
+
+        dialog.getDialogPane().setContent(content);
+        dialog.getDialogPane().setPrefWidth(380);
+
+        dialog.getDialogPane()
+            .lookupButton(submitButton)
+            .disableProperty()
+            .bind(ratingBox.valueProperty().isNull());
+
+        dialog.showAndWait().ifPresent(result -> {
+            if (result == submitButton) {
+
+                boolean saved = EmergencyReliefApplication
+                    .getInstance()
+                    .submitVolunteerReview(
+                        request,
+                        ratingBox.getValue(),
+                        reviewArea.getText()
+                    );
+
+                if (saved) {
+                    Alert alert = new Alert(
+                        Alert.AlertType.INFORMATION
+                    );
+
+                    alert.setTitle("Review Submitted");
+                    alert.setHeaderText(null);
+                    alert.setContentText(
+                        "Thank you for reviewing your volunteer!"
+                    );
+                    alert.showAndWait();
+
+                    loadRequests();
+
+                } else {
+                    Alert alert = new Alert(
+                        Alert.AlertType.ERROR
+                    );
+
+                    alert.setTitle("Unable to Submit Review");
+                    alert.setHeaderText(null);
+                    alert.setContentText(
+                        "Your review could not be saved."
+                    );
+                alert.showAndWait();
+                }
+            }
+        });
     }
 }
