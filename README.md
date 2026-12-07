@@ -31,6 +31,10 @@ The Hurricane Relief System is an object-oriented hurricane relief platform that
 
 [Project Board](https://github.com/users/abp44032/projects/1)
 
+##GUI Demo Video
+
+[Hurricane Relief GUI Showcase Video](https://www.youtube.com/watch?v=Pi3Zt0c6ekA)
+
 ## Our Team
 
 |   Team Members    |
